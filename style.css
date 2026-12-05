@@ -1,0 +1,1182 @@
+@font-face{font-family:"Montserrat";src:url(fonts/Montserrat-Regular.woff2) format("woff2"),url(fonts/Montserrat-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(fonts/Montserrat-Medium.woff2) format("woff2"),url(fonts/Montserrat-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(fonts/Montserrat-Bold.woff2) format("woff2"),url(fonts/Montserrat-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"PT Root UI";src:url(fonts/PTRootUI-Light.woff2) format("woff2"),url(fonts/PTRootUI-Light.otf) format("opentype");font-weight:300;font-display:swap}
+@font-face{font-family:"PT Root UI";src:url(fonts/PTRootUI-Regular.woff2) format("woff2"),url(fonts/PTRootUI-Regular.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"PT Root UI";src:url(fonts/PTRootUI-Bold.woff2) format("woff2"),url(fonts/PTRootUI-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+:root{--ink:#1a2330;--navy:#083c65;--terra:#d9714a;--terra2:#e88f6b;--cream:#f7f3ee;--line:#e6dfd5;--mute:#6b6f76}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.6 "PT Root UI",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:"Montserrat","PT Root UI",system-ui,sans-serif;font-weight:700;line-height:1.14;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.narrow{max-width:640px}
+
+/* шапка */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,transform .35s,box-shadow .3s;color:#fff}
+.top.solid{background:rgba(31,53,87,.96);backdrop-filter:blur(8px);box-shadow:0 2px 20px rgba(0,0,0,.15)}
+.top.hide{transform:translateY(-100%)}
+.top-in{display:flex;align-items:center;gap:28px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .g{font:700 38px/1 Georgia,serif;color:var(--terra2)}
+.logo .word{font-size:13px;line-height:1.1;letter-spacing:.14em;font-weight:600}
+.logo i{font-style:normal;font-weight:400;letter-spacing:.2em}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.88;position:relative;padding:4px 0;white-space:nowrap}
+nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--terra2);transition:width .3s}
+nav a:hover::after{width:100%}
+.burger{display:none;background:0;border:0;width:40px;height:40px;position:relative;cursor:pointer;margin-left:auto}
+.burger span{position:absolute;left:8px;right:8px;height:2px;background:#fff;transition:.3s}
+.burger span:first-child{top:15px}.burger span:last-child{top:23px}
+.burger.open span:first-child{top:19px;transform:rotate(45deg)}
+.burger.open span:last-child{top:19px;transform:rotate(-45deg)}
+
+/* кнопки */
+.btn{display:inline-block;background:var(--terra);color:#fff;border:0;border-radius:999px;padding:16px 34px;font:600 16px inherit;text-decoration:none;cursor:pointer;transition:background .25s,transform .25s,box-shadow .25s;box-shadow:0 8px 24px rgba(217,113,74,.35)}
+.btn:hover{background:var(--terra2);box-shadow:0 12px 30px rgba(217,113,74,.5)}
+.btn.small{padding:11px 22px;font-size:14px;box-shadow:none}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.7);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+
+/* герой */
+.hero{position:relative;min-height:min(82vh,780px);color:#fff;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#0f5a96 0%,#083c65 50%,#04243f 100%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:0;width:100%;min-height:min(82vh,780px)}
+.hero-tree{width:100%;height:min(82vh,780px);border:0;background:transparent;display:block}
+.city{font-size:14px;opacity:.85;white-space:nowrap}
+@media(max-width:1280px){.city{display:none}nav{gap:18px}.top-in{gap:18px}}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 18s ease-in-out infinite}
+.hero-bg i:nth-child(1){width:52vw;height:52vw;background:#2f4d7e;left:-12vw;top:-18vw}
+.hero-bg i:nth-child(2){width:40vw;height:40vw;background:var(--terra);right:-10vw;bottom:-12vw;opacity:.38;animation-delay:-6s}
+.hero-bg i:nth-child(3){width:30vw;height:30vw;background:#8a5a3c;left:35vw;top:40vh;opacity:.3;animation-delay:-11s}
+.hero.has-video .hero-bg{display:none}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4vw,3vw) scale(1.12)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,24,40,.55),rgba(15,24,40,.25) 40%,rgba(15,24,40,.7))}
+.hero-in{position:relative;padding-top:96px;padding-bottom:56px}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra2);margin:0 0 20px;font-weight:600}
+.eyebrow.dark{color:var(--terra)}
+.hero h1{font-size:clamp(34px,4.6vw,62px);max-width:560px;margin-bottom:24px}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}
+.split .w span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.08s + .15s)}
+@keyframes up{to{transform:none}}
+.lead{font-size:clamp(17px,2vw,21px);max-width:620px;color:#e9e4dc;margin:0 0 34px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.scroll-hint{position:absolute;left:50%;bottom:28px;width:26px;height:44px;margin-left:-13px;border:2px solid rgba(255,255,255,.6);border-radius:14px}
+.scroll-hint span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;background:#fff;border-radius:2px;animation:dot 1.8s infinite}
+@keyframes dot{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+
+/* появление */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* цифры */
+.numbers{background:var(--navy);color:#fff;padding:54px 0}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.num b{display:block;font-size:clamp(38px,5vw,60px);font-weight:600;color:var(--terra2);line-height:1}
+.num span{font-size:15px;opacity:.85}
+
+/* блоки */
+.block{padding:104px 0}
+.block h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:40px}
+.alt{background:var(--cream)}
+.dark-block{background:var(--ink);color:#fff;padding-bottom:90px}
+.note-light{color:#aab2bf;margin:-18px 0 36px;max-width:560px}
+
+/* стили кухонь */
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.style{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px;padding:30px;border-radius:20px;color:#fff;text-decoration:none;overflow:hidden;transform-style:preserve-3d;transition:box-shadow .3s}
+.style::before{content:"";position:absolute;inset:0;transition:transform .8s}
+.style:hover::before{transform:scale(1.07)}
+.style::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,16,26,.82))}
+.style>*{position:relative;z-index:1}
+.s1::before{background:#2a3646 url(media/cat/style-modern.jpg) center/cover}
+.s2::before{background:#6c5646 url(media/cat/style-neoclassic.jpg) center/cover}
+.s3::before{background:#3d2a1f url(media/cat/style-classic.jpg) center/cover}
+.style .tag{position:absolute;top:24px;left:30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.style h3{font-size:32px;margin-bottom:8px}
+.style p{margin:0 0 16px;color:#e4e0da;font-size:15px}
+.style em{font-style:normal;font-weight:600;color:var(--terra2)}
+.style em::after{content:" →";transition:margin .3s}
+.style:hover em::after{margin-left:8px}
+.materials{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:36px;color:var(--mute)}
+.materials b{font-weight:500;border:1px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:999px;transition:.25s}
+.materials b:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* проекты */
+.rail{display:flex;gap:22px;overflow-x:auto;padding:6px 24px 26px;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:thin;scrollbar-color:#445 transparent}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.rail::before{content:"";flex:0 0 max(0px,calc((100vw - 1160px)/2 - 24px))}
+.proj{flex:0 0 min(78vw,360px);scroll-snap-align:start}
+.ph-img{aspect-ratio:4/5;border-radius:18px;margin-bottom:16px;transition:transform .5s;position:relative;overflow:hidden}
+.ph-img::after{content:"Фото";position:absolute;right:14px;top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.proj:hover .ph-img{transform:scale(1.025)}
+.p1 .ph-img{background:linear-gradient(160deg,#6b7a8c,#27313f)}
+.p2 .ph-img{background:linear-gradient(160deg,#c3a994,#6a5342)}
+.p3 .ph-img{background:linear-gradient(160deg,#4d6c63,#1f2f2b)}
+.p4 .ph-img{background:linear-gradient(160deg,#8d7d70,#3a322c)}
+.p5 .ph-img{background:linear-gradient(160deg,#9b6a4a,#40281b)}
+.proj h3{font-size:22px}
+.proj p{margin:4px 0 12px;color:#aab2bf;font-size:14px}
+.proj a{display:inline-block;color:var(--terra2);font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor}
+
+/* шаги */
+.steps{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:0}
+.steps::before{content:"";position:absolute;left:31px;top:20px;bottom:20px;width:2px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:31px;top:20px;width:2px;height:calc((100% - 40px)*var(--p,0));background:var(--terra);transition:height .15s}
+.steps li{display:flex;gap:28px;align-items:flex-start;padding:22px 0}
+.steps li>span{flex:0 0 64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:600;position:relative;z-index:1;transition:.4s}
+.steps li.in>span{border-color:var(--terra);color:var(--terra)}
+.steps h3{font-size:24px;margin:10px 0 6px}
+.steps p{margin:0;color:var(--mute);max-width:560px}
+
+/* салоны */
+.salons{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.salon{background:#fff;border-radius:18px;padding:30px;box-shadow:0 10px 36px rgba(26,35,48,.07);transition:transform .3s,box-shadow .3s}
+.salon:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(26,35,48,.13)}
+.salon h3{font-size:24px;margin-bottom:10px}
+.salon p{margin:0 0 6px;color:var(--mute);font-size:15px}
+.salon .addr{color:var(--ink);font-weight:500}
+.salon a{display:block;text-decoration:none;font-weight:600;margin-top:12px}
+.salon .link{color:var(--terra)}
+
+/* отзывы */
+.quotes{position:relative;max-width:760px;min-height:210px}
+.quotes blockquote{position:absolute;inset:0 0 auto 0;margin:0;font-size:clamp(20px,2.6vw,28px);line-height:1.4;opacity:0;transform:translateX(30px);transition:.7s;pointer-events:none}
+.quotes blockquote.on{opacity:1;transform:none;pointer-events:auto;position:relative}
+.quotes cite{display:block;margin-top:20px;font-size:15px;color:var(--mute);font-style:normal}
+.dots{display:flex;gap:8px;margin-top:30px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);cursor:pointer;transition:.3s}
+.dots i.on{background:var(--terra);width:28px;border-radius:6px}
+
+/* форма */
+.form-block{background:linear-gradient(135deg,var(--navy),#16253f);color:#fff}
+form{display:grid;gap:16px;margin-top:26px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#dfe5ee}
+input,select,textarea{font:inherit;padding:14px 16px;border:1.5px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-weight:400;transition:border-color .25s,background .25s}
+input:focus,select:focus{outline:0;border-color:var(--terra2);background:rgba(255,255,255,.14)}
+select option{color:#111}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px;color:#cdd5e0}
+.check input{margin-top:4px;width:18px;height:18px;flex:0 0 18px;accent-color:var(--terra)}
+.check a{color:var(--terra2)}
+.hp{position:absolute;left:-9999px;opacity:0}
+#status{margin:0;min-height:1.5em;font-size:15px}
+#status.ok{color:#8fe3a7}#status.err{color:#ffb0a8}
+
+.foot{background:#111a28;color:#aab2bf;padding:44px 0 90px}
+.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot b{color:#fff}
+.foot a{text-decoration:none}
+.small{font-size:14px;margin:6px 0 0}
+
+/* плавающая кнопка на телефоне */
+.mbar{display:none}
+
+@media(max-width:900px){
+  .styles,.salons{grid-template-columns:1fr}
+  .style{min-height:340px}
+  .nums{grid-template-columns:repeat(2,1fr);row-gap:34px}
+  .block{padding:72px 0}
+  .burger{display:block}
+  .top .btn.small{display:none}
+  nav{position:fixed;inset:72px 0 auto 0;background:var(--navy);flex-direction:column;gap:0;margin:0;padding:12px 24px 24px;transform:translateY(-130%);transition:transform .35s;z-index:-1}
+  nav.open{transform:none}
+  nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:17px}
+  .mbar{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:25;background:var(--terra);color:#fff;text-align:center;font-weight:600;padding:16px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .35s}
+  .mbar.show{transform:none}
+}
+/* скидка месяца + видео модели */
+.offer{background:linear-gradient(180deg,#05294a,#083c65);color:#fff;padding:72px 0}
+.offer-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.deal-tag{display:inline-block;background:var(--terra);color:#fff;font:700 13px "Montserrat",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
+.deal-num{font-family:"Montserrat",sans-serif;font-weight:700;line-height:.95;margin:18px 0 10px;display:flex;align-items:flex-start;
+  background:linear-gradient(180deg,#FFE0C8 0%,#F6A582 35%,#D0622B 70%,#F6A582 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.deal-num b{font-size:clamp(96px,13vw,170px)}
+.deal-num span{font-size:clamp(40px,5vw,72px);margin-top:.15em}
+.deal h2{font-size:clamp(22px,2.6vw,32px);margin-bottom:12px}
+.deal p{color:#bcd0e2;margin:0 0 14px;max-width:460px}
+.deal-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:6px}
+.deal-list li::before{content:"✓ ";color:var(--terra2);font-weight:700}
+.reel{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#0f5a96,#06263f);box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.1)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fc0dc;font-size:16px;text-align:center;padding:20px}
+.reel.has-video .reel-ph{display:none}
+.reel-cap{position:absolute;left:18px;bottom:16px;background:rgba(4,24,42,.7);padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;backdrop-filter:blur(6px)}
+/* три флагманских салона */
+.flagships{background:var(--cream);padding:64px 0}
+.fl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:6px}
+.fl{background:#fff;border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(8,60,101,.08);transition:transform .3s,box-shadow .3s}
+.fl:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(8,60,101,.16)}
+.fl-n{display:block;font:700 13px "Montserrat",sans-serif;letter-spacing:.14em;color:var(--terra);text-transform:uppercase;margin-bottom:8px}
+.fl h3{font-size:22px;margin-bottom:8px}
+.fl p{margin:0 0 6px;color:var(--mute);font-size:15px}
+.fl .addr{color:var(--ink);font-weight:700}
+.fl .link{display:block;margin-top:14px;color:var(--terra);font-weight:700;text-decoration:none}
+.fl-contact{background:linear-gradient(135deg,#0f5a96,#083c65);color:#fff}
+.fl-contact p{color:#bcd0e2}
+.big-tel{display:block;font:700 22px "Montserrat",sans-serif;color:#fff;text-decoration:none;margin:4px 0 10px;white-space:nowrap}
+/* акции, каталог, преимущества, подвал */
+.promos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.promo{display:block;padding:28px;border-radius:18px;background:#fff;text-decoration:none;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.promo:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(8,60,101,.14)}
+.promo .until{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:10px}
+.promo h3{font-size:21px;margin-bottom:8px}
+.promo p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.promo em,.cat em{font-style:normal;font-weight:700;color:var(--terra)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:46px}
+.cat{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;padding:26px;border-radius:18px;color:#fff;text-decoration:none;overflow:hidden;transition:transform .3s}
+.cat:hover{transform:translateY(-5px)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(4,24,42,.78))}
+.cat>*{position:relative;z-index:1}
+.cat h3{font-size:28px}
+.cat span{color:#d8e4ef;font-size:15px;margin:4px 0 12px}
+.c1{background:linear-gradient(135deg,#0f5a96,#083c65)}
+.c2{background:linear-gradient(135deg,#7d8a98,#2b3a4a)}
+.c3{background:linear-gradient(135deg,#b8845e,#5a3a24)}
+.cat em{color:var(--terra2)}
+.sub{font-size:22px;margin:0 0 20px}
+.advs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.adv{padding:28px;border-left:3px solid var(--terra);background:var(--cream);border-radius:0 14px 14px 0}
+.adv b{display:block;font-family:"Montserrat",sans-serif;font-size:20px;margin-bottom:8px}
+.adv p{margin:0;color:var(--mute);font-size:15px}
+.steps-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn.ghost-dark{background:transparent;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none}
+.btn.ghost-dark:hover{background:var(--navy);color:#fff}
+.foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.foot-cols b{display:block;color:#fff;margin-bottom:10px;font-family:"Montserrat",sans-serif;font-size:15px}
+.foot-cols a{display:block;margin-bottom:6px;font-size:14px}
+.foot-cols a:hover{color:#fff}
+.top.solid{background:rgba(8,60,101,.96)}
+/* круглые выпуклые иконки: объём как у кнопки, при наведении светятся медью */
+.icons{display:flex;gap:10px;align-items:center}
+.ico{position:relative;display:inline-flex;align-items:center;height:44px;min-width:44px;padding:0 12px;border-radius:999px;color:#fff;text-decoration:none;overflow:hidden;
+  background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.25);
+  transition:background .3s,box-shadow .3s,border-color .3s,transform .3s}
+.ico svg{flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 60%}
+.ico span{max-width:0;opacity:0;white-space:nowrap;font:500 13px "Montserrat",sans-serif;transition:max-width .35s,opacity .25s,margin .35s}
+.ico:hover,.ico:focus-visible{outline:0;transform:translateY(-2px);border-color:rgba(255,226,206,.8);
+  background:linear-gradient(135deg,#F6A582 0%,#E0773F 55%,#C65A22 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 3px rgba(246,165,130,.25),0 0 22px 4px rgba(246,165,130,.55),0 10px 24px rgba(0,0,0,.3)}
+.ico:hover span,.ico:focus-visible span{max-width:120px;opacity:1;margin-left:9px}
+.i-phone:hover svg{animation:ring .8s ease-in-out}
+.i-mail:hover svg{animation:lift .6s ease-out}
+.i-pin:hover svg{animation:hop .7s ease-out}
+.ico:active{transform:translateY(0) scale(.97)}
+@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(-18deg)}30%{transform:rotate(16deg)}45%{transform:rotate(-12deg)}60%{transform:rotate(9deg)}75%{transform:rotate(-4deg)}}
+@keyframes lift{0%{transform:translateY(0)}40%{transform:translateY(-4px) scale(1.12)}100%{transform:translateY(0) scale(1)}}
+@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-6px)}60%{transform:translateY(0)}78%{transform:translateY(-2px)}}
+.eyebrow.dark{color:var(--terra)}
+.dark-block{background:#06263f}
+.form-block{background:linear-gradient(135deg,#083c65,#05294a)}
+.foot{background:#04243f}
+@media(max-width:900px){
+  .hero{min-height:0}
+  .hero-grid{grid-template-columns:1fr;min-height:0}
+  .hero-in{padding-top:96px;padding-bottom:0}
+  .hero-tree{height:min(120vw,560px)}
+  .promos,.cats,.advs,.foot-cols,.offer-grid{grid-template-columns:1fr}
+  .fl-grid{grid-template-columns:1fr 1fr}
+  .offer{padding:52px 0}
+  .city{display:none}
+}
+/* ===== светлая тема в цветах брендбука ===== */
+body{color:#16324a;background:#fff}
+.top{background:rgba(255,255,255,.92);color:var(--navy);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.top.solid{background:rgba(255,255,255,.97);box-shadow:0 2px 18px rgba(8,60,101,.12)}
+.top-in{min-height:84px}
+.logo{gap:6px}
+.logo-anim{width:78px;height:78px;border:0;background:transparent;pointer-events:none;display:block}
+.logo .word{color:var(--navy)}
+nav a,.city{color:var(--navy)}
+.burger span{background:var(--navy)}
+.btn.ghost{color:var(--navy);border-color:var(--navy)}
+.btn.ghost:hover{background:rgba(8,60,101,.08)}
+.eyebrow{color:var(--terra)}
+/* первый экран: скидка + видео */
+.offer{background:linear-gradient(180deg,#eef4fa 0%,#fff 100%);color:var(--navy)}
+.offer.first{padding:132px 0 72px}
+.offer h1{font-size:clamp(28px,3.3vw,44px);margin-bottom:18px;color:var(--navy)}
+.deal-num{background:linear-gradient(180deg,#F3935F 0%,#D0622B 55%,#A94615 100%);-webkit-background-clip:text;background-clip:text}
+.deal p{color:#4c6478}
+.deal-list li{color:var(--navy)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.reel{background:linear-gradient(135deg,#dbe8f4,#bcd3e7);box-shadow:0 24px 60px rgba(8,60,101,.22),inset 0 0 0 1px rgba(255,255,255,.7)}
+.reel-ph{color:#4c6478}
+.reel-cap{background:var(--navy);color:#fff}
+/* остальные тёмные блоки сделаны светлыми */
+.dark-block{background:#eef4fa;color:var(--navy)}
+.note-light,.proj p{color:#4c6478}
+.proj a{color:#C65A22}
+.form-block{background:#eaf1f8;color:var(--navy)}
+label{color:var(--navy)}
+input,select,textarea{background:#fff;border:1.5px solid #c9d8e6;color:var(--navy)}
+input:focus,select:focus{border-color:var(--terra);background:#fff}
+.check{color:#35506a}
+.check a{color:#C65A22}
+#status.ok{color:#1d7a44}
+#status.err{color:#b3261e}
+.flagships{background:#f7f3ee}
+/* иконки в шапке: светлое стекло, свет следует за курсором, кнопка тянется к нему */
+.icons{gap:12px}
+.ico{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;width:46px;height:46px;min-width:46px;padding:0;justify-content:center;border-radius:50%;color:var(--navy);overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(214,229,243,.6));border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -6px 12px rgba(8,60,101,.1),0 6px 18px rgba(8,60,101,.2);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s}
+.ico::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .25s;
+  background:radial-gradient(circle at var(--mx) var(--my),#FFD9BF 0%,#F3935F 40%,#D0622B 85%)}
+.ico svg{position:relative;z-index:1}
+.ico span{display:none}
+.ico:hover,.ico:focus-visible{color:#fff;border-color:rgba(246,165,130,.95);transform:translate(var(--tx),var(--ty)) scale(1.1);
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(214,229,243,.6));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.28),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.25)}
+.ico:hover::before,.ico:focus-visible::before{opacity:1}
+.ico:active{transform:translate(var(--tx),var(--ty)) scale(.96)}
+@media(max-width:900px){
+  nav{background:var(--navy)}
+  nav a{color:#fff}
+  .logo-anim{width:64px;height:64px}
+  .top-in{min-height:72px}
+  .offer.first{padding:104px 0 52px}
+  .ico{width:40px;height:40px;min-width:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .split .w span{transform:none}
+  html{scroll-behavior:auto}
+}
+/* всё светлое, как у ЗОВ: цифры, контакт салонов, подвал */
+.numbers{background:#eef4fa;color:var(--navy)}
+.num b{color:#D0622B}
+.fl-contact{background:linear-gradient(135deg,#fff,#e4eef8);color:var(--navy);border:1px solid #c9d8e6}
+.fl-contact p{color:#4c6478}
+.big-tel{color:var(--navy)}
+.foot{background:#f7f3ee;color:#4c6478;border-top:1px solid var(--line)}
+.foot b{color:var(--navy)}
+.foot a{color:var(--navy)}
+.foot-cols b{color:var(--navy)}
+.foot-cols a:hover{color:#C65A22}
+.fl-ico{display:flex;gap:12px;margin-top:16px}
+/* при наведении иконка заливается медью с металлическим блеском */
+.ico::before{background:radial-gradient(circle at var(--mx) var(--my),rgba(255,236,222,.95) 0%,rgba(255,236,222,0) 38%),linear-gradient(145deg,#F8B08C 0%,#E0773F 45%,#B24E1B 75%,#E88F5B 100%)}
+.ico:hover,.ico:focus-visible{color:#fff;filter:drop-shadow(0 0 1px rgba(120,50,15,.4))}
+.ico:hover svg,.ico:focus-visible svg{filter:drop-shadow(0 1px 1px rgba(110,45,10,.55))}
+/* логотип поменьше */
+.top-in{min-height:64px}
+.logo-anim{width:54px;height:54px}
+.logo .word{font-size:11px}
+@media(max-width:900px){.logo-anim{width:46px;height:46px}.top-in{min-height:60px}.offer.first{padding-top:92px}}
+/* ёлка в круглой плашке, как у ЗОВ */
+.logo-anim{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff 0%,#e6eff8 60%,#cfe0ef 100%);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(208,98,43,.55),0 6px 16px rgba(8,60,101,.2);overflow:hidden}
+@media(max-width:900px){.logo-anim{width:48px;height:48px}}
+/* значки с подписью под ними; текстовое меню на компьютере скрыто, на телефоне остаётся в бургере */
+.icons{gap:18px;align-items:flex-start}
+.ico-item{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--navy);width:64px}
+.ico-item em{font:600 10.500px/1.15 "Montserrat",sans-serif;font-style:normal;letter-spacing:.02em;text-align:center;transition:color .25s}
+.ico-item:hover em{color:#C65A22}
+.ico-item:hover .ico{color:#fff;border-color:rgba(246,165,130,.95);transform:translate(var(--tx),var(--ty)) scale(1.1);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.28),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.25)}
+.ico-item:hover .ico::before{opacity:1}
+@media(min-width:901px){nav{display:none}.top-in{justify-content:space-between}}
+@media(max-width:900px){.ico-item{width:50px}.ico-item em{font-size:9px}}
+.top-in{min-height:78px}
+.top-cta{display:flex;gap:10px;align-items:center}
+.top-cta .btn.small{padding:11px 18px;font-size:13.500px;white-space:nowrap}
+@media(max-width:1180px){.top-cta .ghost-dark{display:none}}
+@media(max-width:900px){.top-cta{display:none}}
+/* вопросы и ответы */
+.faq{max-width:860px;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 22px;box-shadow:0 6px 20px rgba(8,60,101,.06);transition:box-shadow .3s,border-color .3s}
+.faq details[open]{border-color:#E0A184;box-shadow:0 10px 28px rgba(208,98,43,.14)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 34px 20px 0;font:600 17px/1.35 "Montserrat",sans-serif;color:var(--navy);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font:400 26px/1 "Montserrat",sans-serif;color:#D0622B;transition:transform .3s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq p{margin:0 0 20px;color:#4c6478}
+/* ёлка в синем круге: на тёмном фоне медь и свет горят ярче */
+.logo-anim{background:radial-gradient(circle at 50% 35%,#1a78c2 0%,#0b4a7d 55%,#052b4b 100%);box-shadow:0 0 0 2px #fff,0 0 0 3.500px #E0773F,0 0 18px 3px rgba(240,138,91,.55),0 6px 16px rgba(8,60,101,.3)}
+/* кнопки в шапке: как значки, медный свет следует за курсором */
+.top-cta .btn{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;z-index:0;overflow:hidden;transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s;
+  background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
+.top-cta .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,228,.95) 0%,rgba(255,240,228,0) 55%),linear-gradient(145deg,#FFC19F 0%,#EE8548 50%,#D0622B 100%)}
+.top-cta .btn:hover,.top-cta .btn:focus-visible{transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
+.top-cta .btn:hover::before,.top-cta .btn:focus-visible::before{opacity:1}
+.top-cta .btn.ghost-dark{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(214,229,243,.6));color:var(--navy);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 1px #fff,inset 0 -6px 12px rgba(8,60,101,.1),0 6px 18px rgba(8,60,101,.2)}
+.top-cta .btn.ghost-dark:hover,.top-cta .btn.ghost-dark:focus-visible{color:#fff;border-color:rgba(246,165,130,.95)}
+/* ёлка крупнее: по высоте как весь ряд значков с подписями */
+.top-in{min-height:92px}
+.logo-anim{width:76px;height:76px}
+@media(max-width:900px){.logo-anim{width:56px;height:56px}.top-in{min-height:68px}.offer.first{padding-top:96px}}
+/* шапка крупнее: ёлка, значки, подписи, кнопки */
+.top-in{min-height:104px}
+.logo-anim{width:88px;height:88px}
+.logo .word{font-size:14px}
+.ico{width:52px;height:52px;min-width:52px}
+.ico svg{width:23px;height:23px}
+.ico-item{width:84px;gap:6px}
+.ico-item em{font-size:12.500px}
+.icons{gap:14px}
+.top-cta .btn.small{padding:14px 24px;font-size:15px}
+@media(max-width:1320px){.top-cta .ghost-dark{display:none}}
+/* видео на весь первый экран, скидка поверх него */
+.offer.first{position:relative;min-height:min(94vh,860px);display:flex;align-items:center;padding:150px 0 70px;overflow:hidden;background:#dbe8f4}
+.offer.first .offer-grid{display:block;position:relative;z-index:2;width:100%}
+.offer.first .reel{position:absolute;inset:0;z-index:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.offer.first .reel-ph{justify-content:flex-end;padding-right:12%}
+.offer.first::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.82) 34%,rgba(255,255,255,.25) 62%,rgba(255,255,255,0) 80%)}
+.offer.first .deal{max-width:560px}
+.offer.first .reel-cap{left:auto;right:28px;bottom:26px;z-index:3}
+@media(max-width:900px){
+  .logo-anim{width:60px;height:60px}.top-in{min-height:72px}
+  .ico-item{width:56px}.ico{width:44px;height:44px;min-width:44px}.ico-item em{font-size:9.500px}
+  .offer.first{padding:104px 0 52px;min-height:0}
+  .offer.first::after{background:rgba(255,255,255,.82)}
+}
+.offer.first .offer-grid{position:static;z-index:auto}
+.offer.first .deal{position:relative;z-index:2}
+/* чтобы кнопки первого экрана были видны без прокрутки */
+.offer.first{padding:128px 0 44px}
+.offer.first .deal-num b{font-size:clamp(80px,9.500vw,128px)}
+.offer.first .deal-num{margin:12px 0 6px}
+.offer.first h1{margin-bottom:12px}
+.offer.first .deal p{margin-bottom:10px}
+.offer.first .deal-list{margin-bottom:20px}
+/* сообщение о cookie */
+.cookie{position:fixed;left:20px;right:20px;bottom:20px;max-width:760px;margin:0 auto;z-index:40;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #c9d8e6;border-radius:18px;padding:16px 20px;box-shadow:0 14px 40px rgba(8,60,101,.22);color:var(--navy);font-size:14px;line-height:1.45}
+.cookie[hidden]{display:none}
+.cookie p{margin:0;flex:1 1 320px}
+.cookie a{color:#C65A22}
+.cookie-btns{display:flex;gap:10px;flex-wrap:wrap}
+.cookie .btn.small{padding:10px 18px;font-size:14px}
+.cookie .btn.ghost-dark{background:transparent;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none}
+.eyebrow .dealer{display:inline-block;margin-top:6px;color:#C65A22;letter-spacing:.14em}
+/* смена фотографий кухни Лианга на первом экране (видео, если появится, ляжет поверх) */
+.slides{position:absolute;inset:0;overflow:hidden}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;opacity:0;animation:slideshow 30s infinite;animation-delay:calc(var(--i)*6s - 6s);will-change:opacity,transform}
+.slides img:first-child{opacity:1}
+@keyframes slideshow{0%{opacity:0;transform:scale(1)}3.500%{opacity:1}20%{opacity:1}23.500%{opacity:0}100%{opacity:0;transform:scale(1.1)}}
+.offer.first .reel video{z-index:1}
+@media(prefers-reduced-motion:reduce){.slides img{animation:none}.slides img:not(:first-child){display:none}}
+.slides img{animation-delay:calc(var(--i)*6s)}
+.slides img:first-child{animation-delay:-1.100s}
+/* скидка компактнее и прижата к левому краю экрана */
+.offer.first .wrap.offer-grid{max-width:none;padding-left:clamp(24px,4vw,72px);padding-right:24px}
+.offer.first .deal{max-width:440px}
+.offer.first h1{font-size:clamp(24px,2.6vw,36px);margin-bottom:10px}
+.offer.first .deal-num b{font-size:clamp(56px,6vw,88px)}
+.offer.first .deal-num span{font-size:clamp(26px,3vw,44px)}
+.offer.first .deal-num{margin:10px 0 4px}
+.offer.first .deal h2{font-size:clamp(17px,1.7vw,22px);margin-bottom:8px}
+.offer.first .deal-tag{font-size:11.500px;padding:6px 13px}
+.offer.first::after{background:linear-gradient(90deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.8) 26%,rgba(255,255,255,.2) 48%,rgba(255,255,255,0) 62%)}
+@media(max-width:900px){.offer.first .wrap.offer-grid{padding-left:20px}.offer.first .deal{max-width:none}}
+/* без белой дымки поверх кадра: текст лежит на стеклянной карточке, изображение остаётся чистым */
+.offer.first::after{display:none}
+.offer.first .deal{max-width:430px;padding:26px 30px 28px;border-radius:24px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);border:1px solid rgba(255,255,255,.85);box-shadow:0 18px 50px rgba(8,60,101,.18)}
+@media(max-width:900px){.offer.first .deal{padding:20px 20px 22px}}
+.offer.first{padding:112px 0 28px}
+.offer.first .deal{padding:18px 26px 20px}
+.offer.first .deal p{font-size:14px;line-height:1.45;margin-bottom:8px}
+.offer.first .deal-list{margin-bottom:14px}
+.offer.first .deal-num{margin:6px 0 2px}
+.offer.first .eyebrow{margin-bottom:8px}
+/* без рамки: карточка убрана, текст ниже, за ним мягкое светлое пятно без границ */
+.offer.first .deal{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;border-radius:0;max-width:440px;text-shadow:0 0 14px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.7)}
+.offer.first .deal .btn{text-shadow:none}
+.offer.first{align-items:flex-end;padding:120px 0 56px}
+.offer.first::after{display:block;background:radial-gradient(ellipse 46% 78% at 14% 66%,rgba(255,255,255,.82) 0%,rgba(255,255,255,.62) 38%,rgba(255,255,255,0) 100%)}
+@media(max-width:900px){.offer.first{align-items:center;padding:104px 0 40px}.offer.first::after{background:rgba(255,255,255,.6)}}
+/* совсем без фона: никакой дымки поверх кадра, текст читается за счёт мягкого свечения букв */
+.offer.first::after{display:none}
+.offer.first{padding:120px 0 28px}
+.offer.first .deal{text-shadow:0 0 8px rgba(255,255,255,.95),0 0 20px rgba(255,255,255,.75),0 0 38px rgba(255,255,255,.5)}
+.offer.first .deal-num{text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,255,255,.85)) drop-shadow(0 0 24px rgba(255,255,255,.55))}
+.offer.first .deal-tag{text-shadow:none}
+@media(max-width:900px){.offer.first{padding:104px 0 28px}}
+/* текст в левом верхнем углу */
+.offer.first{align-items:flex-start;padding:128px 0 40px}
+@media(max-width:900px){.offer.first{align-items:flex-start;padding:100px 0 40px}}
+.offer.first .deal h2{font-size:clamp(28px,3vw,42px);letter-spacing:.04em;margin-bottom:10px}
+/* вариант А: угол кадра мягко затемнён синим, текст белый, скидка медная */
+.offer.first::after{display:block;background:radial-gradient(ellipse 70% 95% at 0% 12%,rgba(5,36,64,.78) 0%,rgba(5,36,64,.45) 45%,rgba(5,36,64,0) 100%)}
+.offer.first .deal{text-shadow:none;color:#fff}
+.offer.first .eyebrow,.offer.first h1,.offer.first .deal h2,.offer.first .deal p,.offer.first .deal-list li{color:#fff}
+.offer.first .eyebrow .dealer{color:#FFC19F}
+.offer.first .deal p{color:rgba(255,255,255,.9)}
+.offer.first .deal-num{filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.offer.first .btn.ghost{color:#fff;border-color:rgba(255,255,255,.85)}
+.offer.first .btn.ghost:hover{background:rgba(255,255,255,.18)}
+@media(max-width:900px){.offer.first::after{background:linear-gradient(180deg,rgba(5,36,64,.7),rgba(5,36,64,.35) 70%,rgba(5,36,64,.1))}}
+/* кнопки первого экрана: та же медная анимация, что и у кнопок в шапке */
+.hero-cta .btn{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;z-index:0;overflow:hidden;transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s;
+  background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
+.hero-cta .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,228,.95) 0%,rgba(255,240,228,0) 55%),linear-gradient(145deg,#FFC19F 0%,#EE8548 50%,#D0622B 100%)}
+.hero-cta .btn:hover,.hero-cta .btn:focus-visible{transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
+.hero-cta .btn:hover::before,.hero-cta .btn:focus-visible::before{opacity:1}
+.offer.first .hero-cta .btn.ghost{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border:1.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 1px rgba(255,255,255,.4)}
+.offer.first .hero-cta .btn.ghost:hover,.offer.first .hero-cta .btn.ghost:focus-visible{border-color:rgba(246,165,130,.95);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55)}
+/* первый экран: текст и кнопки мельче */
+.offer.first .deal{max-width:380px}
+.offer.first .eyebrow{font-size:10.500px}
+.offer.first .eyebrow .dealer{font-size:10.500px}
+.offer.first h1{font-size:clamp(20px,2vw,28px)}
+.offer.first .deal-tag{font-size:10px;padding:5px 11px}
+.offer.first .deal-num b{font-size:clamp(46px,4.600vw,68px)}
+.offer.first .deal-num span{font-size:clamp(20px,2.200vw,32px)}
+.offer.first .deal h2{font-size:clamp(22px,2.200vw,30px)}
+.offer.first .deal p{font-size:12.500px}
+.offer.first .deal-list li{font-size:12.500px}
+.hero-cta .btn{padding:10px 20px;font-size:13px;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 4px 12px rgba(208,98,43,.3)}
+.hero-cta{gap:10px}
+/* ещё мельче */
+.offer.first .deal{max-width:320px}
+.offer.first .eyebrow,.offer.first .eyebrow .dealer{font-size:9.500px}
+.offer.first h1{font-size:clamp(17px,1.600vw,22px)}
+.offer.first .deal-tag{font-size:9px;padding:4px 10px}
+.offer.first .deal-num b{font-size:clamp(38px,3.600vw,54px)}
+.offer.first .deal-num span{font-size:clamp(17px,1.700vw,25px)}
+.offer.first .deal h2{font-size:clamp(18px,1.700vw,24px)}
+.offer.first .deal p,.offer.first .deal-list li{font-size:11.500px}
+.hero-cta .btn{padding:8px 16px;font-size:12px}
+/* скидка крупнее остального текста */
+.offer.first .deal-num b{font-size:clamp(64px,6.200vw,92px)}
+.offer.first .deal-num span{font-size:clamp(26px,2.600vw,38px)}
+.offer.first .deal{max-width:360px}
+/* название бренда по брендбуку: GEOS заглавными, ideal строчными */
+.eyebrow .brandname{font:700 1.15em "Montserrat",sans-serif;letter-spacing:.16em;text-transform:none}
+.eyebrow .brandname i{font-style:normal;font-weight:400;letter-spacing:.2em;text-transform:lowercase}
+
+/* Фото салона в карточке: кадры сменяют друг друга */
+.fl-ph{position:relative;margin:-26px -26px 18px;aspect-ratio:4/3;border-radius:18px 18px 0 0;overflow:hidden;background:#e4eef8}
+.fl-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:flph 20s infinite;animation-delay:calc(var(--i)*4s)}
+.fl-ph img:first-child{opacity:1}
+@keyframes flph{0%{opacity:0;transform:scale(1.04)}5%{opacity:1}20%{opacity:1}25%{opacity:0;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.fl-ph img{animation:none}.fl-ph img:not(:first-child){display:none}}
+.fl-ph.empty{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eef3f8,#dfe9f3);color:#7d94a8;font:600 12px "Montserrat",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+
+/* Шапка: слева синее поле с медным логотипом, дальше плавный переход в светлый */
+.top,.top.solid{--edge:max(0px,calc(50% - 580px));
+  background:linear-gradient(90deg,#083C65 0,#083C65 calc(var(--edge) + 250px),rgba(232,240,248,.96) calc(var(--edge) + 470px),rgba(255,255,255,.96) 100%)}
+.logo{gap:12px}
+.logo-cu{display:block;height:68px;width:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.logo .word{display:none}
+@media(max-width:900px){
+  .top,.top.solid{background:linear-gradient(90deg,#083C65 0,#083C65 150px,rgba(232,240,248,.96) 260px,rgba(255,255,255,.96) 100%)}
+  .logo-cu{height:46px}
+}
+.top .city{display:none}
+/* значки начинаются уже на светлом поле */
+@media(min-width:901px){
+  .top,.top.solid{background:linear-gradient(90deg,#083C65 0,#083C65 calc(var(--edge) + 225px),rgba(232,240,248,.97) calc(var(--edge) + 345px),rgba(255,255,255,.96) 100%)}
+  .top .logo{margin-right:110px}
+}
+
+/* Значки в шапке: кружки на средней линии шапки, вровень с кнопками; группа по центру, шире расставлена */
+@media(min-width:901px){
+  .top .icons{margin:0 auto;gap:26px;padding-top:24px;align-items:flex-start}
+}
+/* Телефон: в первой строке логотип и меню, во второй строке значки на светлом поле */
+@media(max-width:900px){
+  .top-in{flex-wrap:wrap;row-gap:0;min-height:0;padding-top:6px;padding-bottom:0}
+  .top,.top.solid{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 64px,#fff 64px),linear-gradient(90deg,#083C65 0,#083C65 150px,rgba(232,240,248,.97) 250px,#fff 100%)}
+  .top .logo{height:58px;margin-right:0}
+  .logo-anim{width:50px;height:50px}
+  .logo-cu{height:42px}
+  .top .icons{order:3;width:100%;justify-content:space-around;gap:0;padding:8px 0 8px;border-top:1px solid #dfe8f1;align-items:flex-start}
+  .ico-item{width:62px}
+  .ico{width:40px;height:40px;min-width:40px}
+  .ico-item em{font-size:9.5px}
+  .burger{margin-left:auto}
+  .offer.first{padding-top:168px}
+}
+@media(max-width:600px){.fl-grid{grid-template-columns:1fr}}
+#quotes{overflow:hidden}html,body{overflow-x:clip}
+/* Шапка ниже; значки с подписями по центру строки, вровень с логотипом */
+@media(min-width:901px){
+  .top-in{min-height:84px}
+  .top .icons{padding-top:0;align-items:center}
+  .logo-anim{width:70px;height:70px}
+  .logo-cu{height:58px}
+  .ico{width:46px;height:46px;min-width:46px}
+  .ico-item{gap:4px}
+  .offer.first{padding-top:108px}
+}
+@media(min-width:901px){.top .icons{align-items:flex-start;align-self:center;margin-top:12px}}
+
+/* Средняя ширина (узкое окно, планшет): всё в одну строку, кнопки записи прячем (они есть на первом экране) */
+@media(min-width:601px) and (max-width:900px){
+  .top-in{flex-wrap:nowrap;min-height:72px;padding-top:0}
+  .top,.top.solid{background:linear-gradient(90deg,#083C65 0,#083C65 175px,rgba(232,240,248,.97) 250px,#fff 100%)}
+  .top .logo{height:auto;margin-right:30px}
+  .top .icons{order:0;width:auto;border-top:0;padding:0;margin:0 auto;justify-content:center;gap:10px;align-items:flex-start;align-self:center}
+  .ico-item{width:72px}
+  .offer.first{padding-top:96px}
+}
+@media(min-width:901px) and (max-width:1180px){
+  .top-cta{display:none}
+  .top .logo{margin-right:40px}
+  .top .icons{gap:14px}
+  .top,.top.solid{background:linear-gradient(90deg,#083C65 0,#083C65 calc(var(--edge) + 225px),rgba(232,240,248,.97) calc(var(--edge) + 290px),#fff 100%)}
+}
+
+/* Город в шапке справа, у меню */
+.top-city{display:flex;align-items:center;gap:5px;font:600 12.5px "Montserrat",sans-serif;color:var(--navy);white-space:nowrap;margin-left:14px}
+.top-city svg{fill:none;stroke:#D0622B;stroke-width:2}
+@media(max-width:600px){.top-city{font-size:11px;margin-left:auto;margin-right:6px}.top-city+.burger{margin-left:0}}
+/* Первый экран: название GEOS ideal буквами логотипа, ниже «Официальный дилер» */
+.hero-brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hero-brand .wordmark{display:block;height:46px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+@media(max-width:600px){.hero-brand .wordmark{height:36px}}
+.burger{flex-shrink:0}
+@media(min-width:601px) and (max-width:900px){.top .logo{margin-right:12px}.ico-item{width:62px}.top .icons{gap:4px}.top-city{margin-left:8px;font-size:11.5px}}
+.offer.first .deal-num{background:linear-gradient(170deg,#FBD0B4 0%,#F2A27A 35%,#D9773F 70%,#B65A28 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* салон 1: теперь 4 фото, круг 16 секунд */
+.fl-ph img{animation-name:flph4;animation-duration:16s}
+@keyframes flph4{0%{opacity:0;transform:scale(1.04)}6%{opacity:1}25%{opacity:1}31%{opacity:0;transform:scale(1)}100%{opacity:0}}
+@media(min-width:601px) and (max-width:1100px){.fl-grid{grid-template-columns:1fr 1fr}}
+.flagships .eyebrow{font-size:17px;letter-spacing:.16em}@media(max-width:600px){.flagships .eyebrow{font-size:15px}}
+
+/* Блок «О фабрике»: видеоряд Фьюджи фоном, карточки с цифрами, ниже текст */
+.about-f{padding:0 0 64px;background:#f7f3ee}
+.af-hero{position:relative;min-height:min(78vh,720px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff}
+.af-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.af-hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,36,64,.62) 0%,rgba(5,36,64,.15) 40%,rgba(5,36,64,.1) 60%,rgba(5,36,64,.55) 100%)}
+.af-top,.af-cards{position:relative;z-index:2}
+.af-top{padding-top:56px}
+.af-eb{color:#FFC19F;margin-bottom:10px}
+.af-title{font:700 clamp(24px,3vw,40px)/1.15 "Montserrat",sans-serif;margin:0;max-width:720px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.af-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:28px}
+.af-card{background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:16px;padding:20px 22px;color:var(--navy);box-shadow:0 12px 30px rgba(8,60,101,.18)}
+.af-card b{display:block;font:700 clamp(30px,3.2vw,44px)/1 "Montserrat",sans-serif;margin-bottom:8px;background:linear-gradient(170deg,#F2A27A 0%,#D9773F 55%,#B65A28 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.af-card b span{color:inherit}
+.af-card>span{font-size:14px;color:#4c6478}
+.af-text{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-top:44px}
+.af-text p{margin:0;color:#4c6478;font-size:15px;line-height:1.6}
+.af-text .af-lead{color:var(--navy);font:600 19px/1.45 "Montserrat",sans-serif}
+@media(max-width:900px){.af-cards{grid-template-columns:1fr;gap:10px}.af-card{padding:14px 18px}.af-text{grid-template-columns:1fr;gap:14px;padding-top:28px}.af-hero{min-height:auto}.af-top{padding:36px 24px 120px}}
+@media(prefers-reduced-motion:reduce){.af-video{display:none}.af-hero{background:#083C65}}
+.about-f .af-top{max-width:none;margin:0;padding-left:clamp(20px,3vw,48px);padding-right:24px}
+/* Карточки с цифрами: полупрозрачное «матовое стекло» вместо белого */
+.af-card{background:rgba(8,40,70,.28);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 30px rgba(0,0,0,.18);color:#fff}
+.af-card>span{color:rgba(255,255,255,.88);text-shadow:0 1px 4px rgba(0,0,0,.3)}
+.af-card b{background:linear-gradient(170deg,#FBD0B4 0%,#F2A27A 40%,#E0773F 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 3px rgba(0,0,0,.3))}
+.af-card{background:linear-gradient(145deg,rgba(11,74,125,.62),rgba(8,60,101,.5));-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border-color:rgba(246,165,130,.35)}
+.af-card{background:linear-gradient(145deg,rgba(11,74,125,.22),rgba(8,60,101,.14));-webkit-backdrop-filter:blur(3px) saturate(1.3);backdrop-filter:blur(3px) saturate(1.3);border-color:rgba(255,255,255,.4)}.af-card>span{text-shadow:0 1px 6px rgba(0,0,0,.55)}.af-card b{filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+/* Шапка: подписи значков в одну строку, группа ровно по центру высоты, шапка чуть выше */
+@media(min-width:601px){
+  .top-in{min-height:88px}
+  .ico-item{width:auto;min-width:62px}
+  .ico-item em{white-space:nowrap}
+  .top .icons{align-self:center;margin-top:0;align-items:center}
+}
+@media(min-width:601px) and (max-width:900px){.top .icons{gap:12px}.offer.first{padding-top:104px}}
+@media(min-width:901px){.offer.first{padding-top:112px}}
+@media(min-width:601px) and (max-width:900px){.top,.top.solid{background:linear-gradient(90deg,#083C65 0,#083C65 150px,rgba(232,240,248,.97) 190px,#fff 100%)}.top .logo{margin-right:20px}}
+/* Широкий экран: шапка шире, меньше пустых промежутков, чтобы поместился «Санкт-Петербург» */
+@media(min-width:1181px){
+  .top-in{max-width:1400px;gap:20px}
+  .top,.top.solid{--edge:max(0px,calc(50% - 700px))}
+  .top .logo{margin-right:40px}
+  .top .icons{gap:16px}
+  .top-city{margin-left:0}
+}
+@media(min-width:1181px) and (max-width:1340px){
+  .top-cta .btn.small{padding:11px 16px;font-size:13px}
+  .top-city .tc-full{display:none}
+}
+.tc-short{display:none}@media(min-width:1181px) and (max-width:1340px){.tc-short{display:inline}}
+@media(min-width:1181px){.top,.top.solid{background:linear-gradient(90deg,#083C65 0,#083C65 calc(var(--edge) + 210px),rgba(232,240,248,.97) calc(var(--edge) + 255px),rgba(255,255,255,.96) 100%)}}
+.adv-v .af-card b{font-size:clamp(18px,1.7vw,23px);line-height:1.2;margin-bottom:8px}.adv-v .af-card>span{font-size:14.5px;line-height:1.5}
+
+/* Страницы разделов каталога */
+.cp{padding:130px 0 70px;background:#fff}
+.cp-crumbs{font-size:13px;color:var(--mute);margin-bottom:14px}.cp-crumbs a{color:var(--navy);text-decoration:none}.cp-crumbs span{margin:0 8px;opacity:.5}
+.cp-h1{font:700 clamp(28px,3.4vw,44px)/1.15 "Montserrat",sans-serif;color:var(--navy);margin:0 0 12px}
+.cp-lead{max-width:720px;color:#4c6478;font-size:16px;line-height:1.6;margin:0 0 22px}
+.cp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.cp-tabs a{padding:9px 18px;border-radius:999px;border:1px solid var(--line);color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;transition:background .2s,color .2s}
+.cp-tabs a:hover{border-color:#D9773F}.cp-tabs a.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cp-card{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(8,60,101,.08);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.cp-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(8,60,101,.14)}
+.cp-ph{position:relative;aspect-ratio:3/2;overflow:hidden;background:#eef1f4}
+.cp-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.cp-card:hover .cp-ph img{transform:scale(1.04)}
+.cp-badge{position:absolute;left:14px;top:14px;background:linear-gradient(170deg,#F2A27A,#D9773F 55%,#B65A28);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.cp-body{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+.cp-body h2{margin:0;font:700 20px/1.2 "Montserrat",sans-serif;color:var(--navy)}
+.cp-body h2 small{display:block;font:500 13px/1.3 "Montserrat",sans-serif;color:var(--mute);margin-top:3px}
+.cp-body .btn.small{white-space:nowrap}
+.cp-cta{margin-top:44px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;border-radius:18px;background:linear-gradient(135deg,#0b4a7d,#083C65);color:#fff}
+.cp-cta b{font:700 22px/1.25 "Montserrat",sans-serif}.cp-cta p{margin:6px 0 0;color:rgba(255,255,255,.85);max-width:620px}
+@media(max-width:1100px){.cp-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cp{padding-top:150px}.cp-grid{grid-template-columns:1fr;gap:16px}.cp-cta{flex-direction:column;align-items:flex-start;padding:22px}.cp-body h2{font-size:18px}}
+/* Карточки разделов на главной с фото */
+.cat.c1,.cat.c2,.cat.c3{background-size:cover;background-position:center}
+.cat.c1{background-image:url(media/cat/kuhni/freda.jpg)}
+.cat.c2{background-image:url(media/cat/gostinye/simona.jpg)}
+.cat.c3{background-image:url(media/cat/garderobnye/eyva-kyuray.jpg)}
+@media(max-width:600px){.cp{padding-top:178px}}
+
+/* Фильтр кухонь по стилю */
+.cp-filter{display:flex;gap:8px;flex-wrap:wrap;margin:-14px 0 26px}
+.cp-filter a{font:600 14px "Montserrat",sans-serif;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:#f4f6f8;color:var(--navy);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cp-filter a i{font-style:normal;opacity:.55;margin-left:4px}
+.cp-filter a:hover{border-color:#D9773F}
+.cp-filter a.on{background:#D9773F;border-color:#D9773F;color:#fff}
+.cp-filter a.on i{opacity:.85}
+.cp-card.off{display:none}
+
+/* Кухни: три карточки стилей */
+.cp-styles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cp-styles[hidden],.cp-filter[hidden],.cp-grid[hidden]{display:none}
+.cp-style{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:460px;padding:28px;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;background-size:cover;background-position:center;box-shadow:0 10px 30px rgba(8,60,101,.12);transition:transform .3s,box-shadow .3s}
+.cp-style::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,16,26,.82))}
+.cp-style>*{position:relative;z-index:1}
+.cp-style:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(8,60,101,.2)}
+.cp-style h2{margin:0 0 4px;font:700 32px/1.1 "Montserrat",sans-serif;color:#fff}
+.cp-style span{color:#e4e0da;font-size:15px;margin-bottom:12px}
+.cp-style em{font-style:normal;font-weight:600;color:var(--terra2)}
+.cp-style em::after{content:" →"}
+.cp-filter a{text-decoration:none}
+@media(max-width:900px){.cp-styles{grid-template-columns:1fr;gap:16px}.cp-style{min-height:320px}}
+
+/* Салон с 8 фото: те же 4 секунды на кадр, круг 32 секунды */
+.fl-ph.n8 img{animation-name:flph8;animation-duration:32s}
+@keyframes flph8{0%{opacity:0;transform:scale(1.04)}3%{opacity:1}12.5%{opacity:1}15.5%{opacity:0;transform:scale(1)}100%{opacity:0}}
+
+/* Первый экран: медный блик, барабан скидки, фактура дерева в заголовке */
+.wm-wrap{position:relative;display:inline-block;vertical-align:middle}
+.wm-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 35%,rgba(255,244,232,.95) 50%,rgba(255,255,255,0) 65%) no-repeat;background-size:260% 100%;background-position:150% 0;
+  -webkit-mask:url(media/wordmark-copper.svg) center/100% 100% no-repeat;mask:url(media/wordmark-copper.svg) center/100% 100% no-repeat;
+  animation:shine 6s ease-in-out 1.6s infinite}
+.offer.first .deal-num{background-image:linear-gradient(105deg,rgba(255,255,255,0) 35%,rgba(255,246,236,.95) 50%,rgba(255,255,255,0) 65%),linear-gradient(180deg,#FFE0C8 0%,#F6A582 35%,#D0622B 70%,#F6A582 100%);
+  background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:150% 0,0 0;animation:shine2 6s ease-in-out 2.4s infinite}
+@keyframes shine{0%{background-position:150% 0}35%,100%{background-position:-50% 0}}
+@keyframes shine2{0%{background-position:150% 0,0 0}35%,100%{background-position:-50% 0,0 0}}
+.dg{display:inline-block;height:1em;overflow:hidden;vertical-align:top;line-height:1}
+.dg-col{display:block;transition:transform 1.6s cubic-bezier(.2,.75,.15,1)}
+.dg-col i{display:block;height:1em;font-style:normal;background:linear-gradient(180deg,#FFE0C8 0%,#F6A582 35%,#D0622B 70%,#F6A582 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.offer.first .deal-num b{line-height:1;font-size:clamp(130px,14vw,210px)}
+.offer.first .deal-num>span{font-size:clamp(50px,5.4vw,80px)}
+.offer.first .deal-num b span.dg,.offer.first .deal-num b span.dg-col{font-size:1em;margin:0;align-self:auto}
+.offer.first .deal-num{margin:26px 0 14px;white-space:nowrap}
+.offer.first .deal-num>span:first-child{align-self:center;margin:0 .04em 0 0;line-height:1;font-size:clamp(76px,7.6vw,116px);font-weight:800}
+@media (prefers-reduced-motion:reduce){.wm-wrap::after,.offer.first .deal-num{animation:none}.dg-col{transition:none}}
+
+/* Фикс: заливка текстом только у знаков и цифр, а не у всего блока (иначе просвечивают цифры барабана) */
+.offer.first .deal-num{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;animation:none}
+.offer.first .deal-num>span,.offer.first .dg-col i{background-image:linear-gradient(105deg,rgba(255,255,255,0) 35%,rgba(255,246,236,.95) 50%,rgba(255,255,255,0) 65%),linear-gradient(180deg,#FFE0C8 0%,#F6A582 35%,#D0622B 70%,#F6A582 100%);
+  background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:150% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine2 6s ease-in-out 2.4s infinite}
+@media (prefers-reduced-motion:reduce){.offer.first .deal-num>span,.offer.first .dg-col i{animation:none}}
+
+/* Блок «Дизайнерам» */
+.dz{padding:90px 0;background:linear-gradient(180deg,#05294a,#083c65);color:#fff;overflow:hidden}
+.dz-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.dz-ph{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.dz-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s}
+.dz-ph:hover img{transform:scale(1.04)}
+.dz-ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(246,165,130,.45)}
+.dz-ph-tag{position:absolute;left:18px;bottom:18px;background:rgba(5,36,64,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:7px 14px;border-radius:999px;font:600 12px "Montserrat",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#FFC19F}
+.dz-eb{color:#F6A582}
+.dz h2{color:#fff;font-size:clamp(28px,3.2vw,42px);margin:0 0 14px}
+.dz-lead{color:rgba(255,255,255,.82);max-width:560px;margin:0 0 26px;line-height:1.6}
+.dz-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.dz-card{padding:20px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:border-color .3s,background .3s,transform .3s}
+.dz-card:hover{border-color:rgba(246,165,130,.75);background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.dz-card span{display:block;font:700 13px "Montserrat",sans-serif;letter-spacing:.12em;margin-bottom:10px;background:linear-gradient(180deg,#FFE0C8,#F6A582 45%,#D0622B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dz-card b{display:block;font:700 17px/1.25 "Montserrat",sans-serif;margin-bottom:6px;color:#fff}
+.dz-card p{margin:0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.75)}
+.dz-steps{list-style:none;counter-reset:dz;display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:0 0 28px}
+.dz-steps li{counter-increment:dz;display:flex;align-items:center;gap:10px;font-size:14.5px;color:rgba(255,255,255,.9)}
+.dz-steps li::before{content:counter(dz);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #F6A582;color:#F6A582;font:700 13px "Montserrat",sans-serif}
+.dz .btn{background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9)}
+@media(max-width:1000px){.dz-grid{grid-template-columns:1fr;gap:34px}.dz-ph{aspect-ratio:16/10}}
+@media(max-width:700px){.dz{padding:60px 0}.dz-cards{grid-template-columns:1fr}}
+
+/* Страница «Дизайнерам» */
+.dzp{padding:0;background:#fff}
+.dzp .cp-crumbs{margin-bottom:18px}
+.dz-page{border-radius:0;padding:150px 0 70px}
+.dz-page h1{color:#fff;font:700 clamp(30px,3.6vw,48px)/1.12 "Montserrat",sans-serif;margin:0 0 16px}
+.dzp-sec{padding:80px 0}
+.dzp-sec.alt{background:var(--cream)}
+.dzp-sec h2{margin:0 0 30px}
+.dzp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dzp-card{padding:28px 26px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px rgba(8,60,101,.07);transition:transform .3s,box-shadow .3s,border-color .3s}
+.dzp-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(8,60,101,.13);border-color:#F6A582}
+.dzp-card span,.dzp-steps span{display:block;font:700 34px/1 "Montserrat",sans-serif;margin-bottom:14px;background:linear-gradient(180deg,#FFE0C8,#F6A582 40%,#D0622B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dzp-card b,.dzp-steps b{display:block;font:700 19px/1.25 "Montserrat",sans-serif;color:var(--navy);margin-bottom:8px}
+.dzp-card p,.dzp-steps p{margin:0;color:#4c6478;font-size:15px;line-height:1.55}
+.dzp-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dzp-steps li{position:relative;padding:26px 24px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.dzp-sec .cp-cta{margin-top:36px}
+@media(max-width:900px){.dzp-cards,.dzp-steps{grid-template-columns:1fr;gap:16px}.dzp-sec{padding:56px 0}.dz-page{padding:190px 0 50px}}
+
+/* «Дизайнерам»: специалист, форматы, команда */
+.dzp-exp{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.dzp-exp h2{margin-bottom:14px}
+.dzp-lead{color:#4c6478;font-size:16px;line-height:1.6;margin:0}
+.dzp-crit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.dzp-crit li{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
+.dzp-crit li:nth-child(odd){padding-right:28px;border-right:1px solid var(--line)}
+.dzp-crit li:nth-child(even){padding-left:28px}
+.dzp-crit span{display:block;font:700 30px/1 "Montserrat",sans-serif;margin-bottom:10px;background:linear-gradient(180deg,#FFE0C8,#F6A582 40%,#D0622B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dzp-crit p{margin:0;color:var(--ink);font-size:15.5px;line-height:1.55}
+.dzp-dark{background:linear-gradient(180deg,#05294a,#083c65);color:#fff}
+.dzp-dark h2{color:#fff}
+.dzp-fmt{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dzp-fmt-c{padding:28px 26px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:border-color .3s,background .3s,transform .3s}
+.dzp-fmt-c:hover{border-color:rgba(246,165,130,.8);background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.dzp-fmt-c span{display:block;font:600 12px "Montserrat",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F6A582;margin-bottom:14px}
+.dzp-fmt-c b{display:block;font:700 20px/1.25 "Montserrat",sans-serif;margin-bottom:8px}
+.dzp-fmt-c p{margin:0;color:rgba(255,255,255,.78);font-size:15px;line-height:1.55}
+.dzp-team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dzp-person{padding:26px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px rgba(8,60,101,.07)}
+.dzp-ava{width:96px;height:96px;border-radius:50%;margin-bottom:16px;background:radial-gradient(circle at 50% 38%,#cfdbe6 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#cfdbe6 0 45%,transparent 46%),#e8eef4;box-shadow:0 0 0 3px #fff,0 0 0 4px #F6A582}
+.dzp-person b{display:block;font:700 19px/1.25 "Montserrat",sans-serif;color:var(--navy)}
+.dzp-person span{display:block;font-size:13px;color:#D0622B;font-weight:600;margin:4px 0 10px}
+.dzp-person p{margin:0;color:#4c6478;font-size:14.5px;line-height:1.5}
+@media(max-width:900px){.dzp-exp{grid-template-columns:1fr;gap:26px}.dzp-fmt,.dzp-team{grid-template-columns:1fr;gap:16px}}
+@media(max-width:600px){.dzp-crit{grid-template-columns:1fr}.dzp-crit li,.dzp-crit li:nth-child(odd),.dzp-crit li:nth-child(even){padding:18px 0;border-right:0}}
+
+/* Анкета дизайнера */
+.dzp-form textarea{resize:vertical;min-height:90px}
+.dzp-form input[type=file]{padding:11px 14px;font-size:14px}
+
+/* Анкета дизайнера плашками */
+.dzp-form{background:#fff}
+.dzp-form h2{margin:0 0 12px}
+.dzp-form .dzp-lead{max-width:640px;margin-bottom:6px}
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.pf-card{margin:0;min-width:0;display:grid;gap:14px;padding:28px 24px 26px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px rgba(8,60,101,.07);transition:box-shadow .3s,border-color .3s}
+.pf-card:focus-within{border-color:#F6A582;box-shadow:0 14px 36px rgba(8,60,101,.13)}
+.pf-card legend{float:left;width:100%;padding:0;margin:0 0 4px;font:700 19px/1.25 "Montserrat",sans-serif;color:var(--navy)}
+.pf-card legend span{display:block;font:700 34px/1 "Montserrat",sans-serif;margin-bottom:12px;background:linear-gradient(180deg,#FFE0C8,#F6A582 40%,#D0622B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pf-card label{font-size:13.5px}
+.pf-card input,.pf-card select,.pf-card textarea{background:#f6f9fc}
+.pf-card input:focus,.pf-card select:focus,.pf-card textarea:focus{background:#fff;border-color:#E0773F;outline:0}
+.pf-card input[type=file]{padding:10px 12px;font-size:13px;border-style:dashed;cursor:pointer}
+.pf-card input[type=file]::file-selector-button{font:600 13px "Montserrat",sans-serif;margin-right:10px;padding:8px 14px;border:0;border-radius:999px;color:#fff;background:linear-gradient(145deg,#F8B08C,#E0773F 50%,#C65A22);cursor:pointer}
+.pf-send{margin-top:24px;display:grid;grid-template-columns:1fr auto;gap:14px 28px;align-items:center;padding:22px 26px;border-radius:18px;background:var(--cream)}
+.pf-send #status{grid-column:1/-1;min-height:0}
+.pf-send #status:empty{display:none}
+@media(max-width:1000px){.pf-grid{grid-template-columns:1fr;gap:16px}}
+@media(max-width:600px){.pf-send{grid-template-columns:1fr;padding:20px}.pf-send .btn{width:100%}.pf-card{padding:24px 18px}}
+.pf-grid{align-items:stretch}.pf-card{align-content:start}
+
+/* «Для профессионалов»: полупрозрачное фото фоном и плашки как на всём сайте */
+.dzp-pro{position:relative;overflow:hidden;isolation:isolate}
+.dzp-pro::before{content:"";position:absolute;inset:0;z-index:-1;background:url(media/salon1-1.jpg) center/cover no-repeat;opacity:.16;
+  -webkit-mask:linear-gradient(90deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 80%);mask:linear-gradient(90deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 80%);
+  transform:scale(1.08);animation:proZoom 24s ease-in-out infinite alternate}
+@keyframes proZoom{to{transform:scale(1)}}
+.dzp-pro .dzp-exp{align-items:center}
+.dzp-pro .dzp-crit{border-top:0;gap:18px}
+.dzp-pro .dzp-crit li,.dzp-pro .dzp-crit li:nth-child(odd),.dzp-pro .dzp-crit li:nth-child(even){padding:26px 24px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 6px 24px rgba(8,60,101,.07);transition:transform .3s,box-shadow .3s,border-color .3s}
+.dzp-pro .dzp-crit li:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(8,60,101,.13);border-color:#F6A582}
+.dzp-pro .dzp-crit span{font-size:34px;margin-bottom:14px}
+@media(max-width:600px){.dzp-pro .dzp-crit{gap:14px}.dzp-pro .dzp-crit li,.dzp-pro .dzp-crit li:nth-child(odd),.dzp-pro .dzp-crit li:nth-child(even){padding:22px 20px}
+  .dzp-pro::before{-webkit-mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 40%,transparent 70%);mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 40%,transparent 70%)}}
+@media (prefers-reduced-motion:reduce){.dzp-pro::before{animation:none}}
+/* Главная мысль на заставке «Дизайнерам» */
+.dz-key{max-width:560px;margin:-6px 0 28px;padding:14px 0 14px 20px;border-left:3px solid #E0773F;font:600 17px/1.5 "Montserrat",sans-serif;color:#FFD9C2}
+@media(max-width:600px){.dz-key{font-size:15.5px;padding-left:16px}}
+
+/* Реализованные проекты: настоящие фото */
+.proj.pw{flex:0 0 min(84vw,440px)}
+.proj.pw .ph-img{aspect-ratio:4/3;background:#e8eef4;box-shadow:0 10px 30px rgba(8,60,101,.12)}
+.proj.pw .ph-img::after{content:none}
+.proj.pw .ph-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s}
+.proj.pw:hover .ph-img img{transform:scale(1.04)}
+.proj.pw h3{font-size:19px;margin:0 0 8px}
+
+/* «Дизайнерам»: текст слева, справа слайдшоу из мудборда и наших фото */
+.dz-page .dz-grid{grid-template-columns:1.05fr .95fr}
+.dz-show{aspect-ratio:4/5;background:#0b3558}
+.dz-show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:dzSlide 35s linear infinite}
+.dz-show img:nth-child(1){animation-delay:0s}
+.dz-show img:nth-child(2){animation-delay:5s}
+.dz-show img:nth-child(3){animation-delay:10s}
+.dz-show img:nth-child(4){animation-delay:15s}
+.dz-show img:nth-child(5){animation-delay:20s}
+.dz-show img:nth-child(6){animation-delay:25s}
+.dz-show img:nth-child(7){animation-delay:30s}
+@keyframes dzSlide{0%{opacity:0;transform:scale(1.08)}2.9%{opacity:1}14.3%{opacity:1}17.1%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.dz-show img:first-child{opacity:1}
+.dz-show:hover img{animation-play-state:paused}
+@media(max-width:1000px){.dz-page .dz-grid{grid-template-columns:1fr}.dz-show{aspect-ratio:4/5;max-width:520px;width:100%;justify-self:center}}
+@media (prefers-reduced-motion:reduce){.dz-show img{animation:none}.dz-show img:not(:first-child){display:none}}
+.dz-show .dz-ph-tag{top:18px;bottom:auto;z-index:2}  /* сверху, чтобы не закрывать подпись автора мудборда */
+
+/* слайдшоу «Дизайнерам»: 3 кадра без фото работ */
+.dz-show img{animation-name:dzSlide3;animation-duration:15s}
+.dz-show img:nth-child(1){animation-delay:0s}.dz-show img:nth-child(2){animation-delay:5s}.dz-show img:nth-child(3){animation-delay:10s}
+@keyframes dzSlide3{0%{opacity:0;transform:scale(1.08)}6.7%{opacity:1}33.3%{opacity:1}40%{opacity:0;transform:scale(1)}100%{opacity:0}}
+
+/* слайдшоу «Дизайнерам»: 5 кадров (2 мудборда, 2 чертежа Лианги, салон) */
+.dz-show img{animation-name:dzSlide5;animation-duration:25s}
+.dz-show img:nth-child(1){animation-delay:0s}.dz-show img:nth-child(2){animation-delay:5s}.dz-show img:nth-child(3){animation-delay:10s}.dz-show img:nth-child(4){animation-delay:15s}.dz-show img:nth-child(5){animation-delay:20s}
+@keyframes dzSlide5{0%{opacity:0;transform:scale(1.08)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.dz-show img[src*="liang-draw"]{object-fit:contain;background:#ededed;padding:46px 18px 18px}  /* чертежи целиком, без обрезки */
+.dz-show img[src*="liang-gk"]{object-fit:contain;background:radial-gradient(circle at 50% 40%,#0e4373,#062c4d)}  /* фото салона целиком */
+
+/* «Дизайнерам», заставка по эскизу Елены: слайдшоу полупрозрачным фоном во весь экран, текст в синем полукруге слева */
+.dz-page{position:relative;isolation:isolate;min-height:min(860px,100vh);display:flex;align-items:center;padding:130px 0 80px;background:#062c4d}
+.dz-page .dz-grid{display:block;position:static;width:100%}
+.dz-page .dz-show{position:absolute;inset:0;z-index:-2;aspect-ratio:auto;max-width:none;width:auto;border-radius:0;box-shadow:none;background:#062c4d}
+.dz-page .dz-show::after{border-radius:0;box-shadow:none;background:linear-gradient(90deg,rgba(6,44,77,.5),rgba(6,44,77,.18) 60%,rgba(6,44,77,.32))}
+.dz-page .dz-show img{object-position:70% 50%}
+.dz-page .dz-show img[src*="liang-draw"]{object-fit:contain;object-position:85% 50%;padding:110px 4% 40px 45%;background:#e9ebec}
+.dz-page .dz-show img[src*="liang-gk"]{object-fit:cover;object-position:60% 60%;background:none}
+.dz-page .dz-show .dz-ph-tag{left:auto;right:24px;top:auto;bottom:22px;z-index:1}
+.dz-page::before{content:"";position:absolute;z-index:-1;--L:max(24px,calc(50vw - 556px));--R:calc(var(--L) + 660px);
+  left:calc(-1 * var(--R));width:calc(2 * var(--R));top:50%;height:calc(100% + 260px);transform:translateY(-50%);border-radius:50%;
+  background:radial-gradient(circle at 70% 45%,rgba(11,74,125,.93),rgba(5,38,66,.95) 70%);box-shadow:30px 0 90px rgba(0,0,0,.35),inset -1px 0 0 rgba(246,165,130,.55)}
+.dz-page .dz-txt{max-width:560px;position:relative}
+@media(max-width:900px){
+  .dz-page{min-height:0;display:block;padding:190px 0 170px}
+  .dz-page::before{--R:0px;left:-60%;width:220%;top:auto;bottom:110px;height:300%;transform:none}
+  .dz-page .dz-show img,.dz-page .dz-show img[src*="liang-gk"]{object-position:50% 100%}
+  .dz-page .dz-show img[src*="liang-draw"]{padding:40% 8% 8px;object-position:50% 100%}
+  .dz-page .dz-show .dz-ph-tag{right:auto;left:50%;transform:translateX(-50%);bottom:16px;white-space:nowrap}
+}
+@media(max-width:900px){.dz-page::before{background:radial-gradient(circle at 50% 30%,rgba(11,74,125,.8),rgba(5,38,66,.86) 70%)}.dz-page .dz-show img,.dz-page .dz-show img[src*="liang-gk"]{object-position:50% 50%}}
+/* слайдшоу правее: начинается от дуги полукруга, без тёмной дымки */
+.dz-page{--L:max(24px,calc(50vw - 556px))}
+.dz-page .dz-show{left:calc(var(--L) + 470px)}
+.dz-page .dz-show::after{background:linear-gradient(90deg,rgba(6,44,77,.35),rgba(6,44,77,0) 30%)}
+.dz-page .dz-show img{object-position:50% 50%}
+.dz-page .dz-show img[src*="liang-draw"]{padding:100px 4% 30px 22%;object-position:60% 50%}
+.dz-page .dz-show img[src*="liang-gk"]{object-position:55% 60%}
+@media(max-width:900px){
+  .dz-page{padding-bottom:330px}
+  .dz-page .dz-show{left:0;top:auto;height:360px}
+  .dz-page::before{bottom:300px}
+  .dz-page .dz-show::after{background:linear-gradient(180deg,rgba(6,44,77,.5),rgba(6,44,77,0) 35%)}
+  .dz-page .dz-show img[src*="liang-draw"]{padding:70px 6% 12px}
+}
+/* полукруг чуть меньше */
+.dz-page::before{--R:calc(var(--L) + 600px)}
+.dz-page .dz-txt{max-width:520px}
+.dz-page .dz-show{left:calc(var(--L) + 420px)}
+@media(max-width:900px){.dz-page::before{--R:0px}.dz-page .dz-txt{max-width:none}.dz-page .dz-show{left:0}}
+@media(max-width:900px){.dz-page .dz-show{left:0;right:0;width:100%;max-width:none}}
+/* полукруг ещё меньше */
+.dz-page::before{--R:calc(var(--L) + 555px)}
+.dz-page .dz-txt{max-width:470px}
+.dz-page .dz-h1fix{}
+.dz-page .dz-show{left:calc(var(--L) + 380px)}
+@media(max-width:900px){.dz-page::before{--R:0px}.dz-page .dz-txt{max-width:none}.dz-page .dz-show{left:0}}
+
+/* Пробные заставки страницы «Дизайнерам»: А — арка, Б — волна */
+.dz-page.v-arka::before,.dz-page.v-volna::before{content:none}
+.dz-page.v-arka,.dz-page.v-volna{background:radial-gradient(ellipse at 20% 40%,#0d4777,#05294a 70%)}
+.dz-page.v-arka .dz-txt,.dz-page.v-volna .dz-txt{max-width:520px}
+.dz-page .dz-show img[src*="liang-draw2e"]{object-fit:contain}
+
+/* А. Арка */
+.dz-page.v-arka .dz-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.dz-page.v-arka .dz-show{position:relative;inset:auto;left:auto;z-index:0;width:100%;max-width:470px;justify-self:end;aspect-ratio:4/5;height:auto;
+  border-radius:999px 999px 20px 20px;outline:1.5px solid rgba(224,119,63,.85);outline-offset:14px;box-shadow:0 30px 70px rgba(0,0,0,.4);background:#0b3558}
+.dz-page.v-arka .dz-show::after{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.dz-page.v-arka .dz-show img{object-position:50% 50%}
+.dz-page.v-arka .dz-show img[src*="liang-draw"]{object-fit:contain;padding:22% 7% 8%;background:#e9ebec}
+.dz-page.v-arka .dz-show img[src*="liang-gk"]{object-fit:cover;object-position:56% 60%}
+@media(max-width:900px){
+  .dz-page.v-arka{padding-bottom:70px}
+  .dz-page.v-arka .dz-grid{grid-template-columns:1fr;gap:46px}
+  .dz-page.v-arka .dz-show{justify-self:center;max-width:340px;height:auto;top:auto}
+}
+
+/* Б. Волна */
+.dz-page.v-volna .dz-show{left:calc(var(--L) + 330px);
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M34 0 C 8 28, 44 62, 14 100 L100 100 L100 0 Z' fill='black'/></svg>") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M34 0 C 8 28, 44 62, 14 100 L100 100 L100 0 Z' fill='black'/></svg>") 0 0/100% 100% no-repeat}
+.dz-page.v-volna .dz-show::after{background:none}
+.dz-page.v-volna::after{content:"";position:absolute;z-index:0;pointer-events:none;top:0;bottom:0;right:0;left:calc(var(--L) + 330px);
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M34 0 C 8 28, 44 62, 14 100' fill='none' stroke='%23E0773F' stroke-width='1.6' vector-effect='non-scaling-stroke'/></svg>") 0 0/100% 100% no-repeat}
+.dz-page.v-volna .dz-show img{object-position:60% 50%}
+.dz-page.v-volna .dz-show img[src*="liang-draw"]{object-fit:contain;padding:90px 4% 30px 30%;background:#e9ebec}
+@media(max-width:900px){
+  .dz-page.v-volna{padding-bottom:330px}
+  .dz-page.v-volna .dz-show{left:0;right:0;width:100%;top:auto;height:380px;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 22 C 30 0, 64 40, 100 12 L100 100 L0 100 Z' fill='black'/></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 22 C 30 0, 64 40, 100 12 L100 100 L0 100 Z' fill='black'/></svg>")}
+  .dz-page.v-volna::after{left:0;top:auto;height:380px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 22 C 30 0, 64 40, 100 12' fill='none' stroke='%23E0773F' stroke-width='1.6' vector-effect='non-scaling-stroke'/></svg>")}
+  .dz-page.v-volna .dz-show img[src*="liang-draw"]{padding:70px 6% 12px}
+}
+/* Волна: текст компактнее, слайдшоу шире */
+@media(min-width:901px){
+  .dz-page.v-volna .dz-txt{max-width:440px}
+  .dz-page.v-volna h1{font-size:clamp(26px,2.7vw,38px);margin-bottom:12px}
+  .dz-page.v-volna .dz-lead{font-size:15px;line-height:1.55;margin-bottom:18px}
+  .dz-page.v-volna .dz-key{font-size:14.5px;line-height:1.5;padding:10px 0 10px 16px;margin:0 0 22px}
+  .dz-page.v-volna .dz-show,.dz-page.v-volna::after{left:calc(var(--L) + 290px)}
+  .dz-page.v-volna .dz-show img{object-position:55% 50%}
+  .dz-page.v-volna .dz-show img[src*="liang-draw"]{padding:90px 3% 30px 24%}
+}
+.dz-page.v-volna .dz-show img[src*="-wide"]{object-position:60% 50%}
+@media(max-width:900px){.dz-page.v-volna .dz-show img[src*="-wide"]{object-position:60% 50%}}
+
+/* «Дизайнерам»: мудборд Сайны убран, слайдшоу из 4 кадров */
+.dz-show img{animation-name:dzSlide4;animation-duration:20s}
+.dz-show img:nth-child(1){animation-delay:0s}.dz-show img:nth-child(2){animation-delay:5s}.dz-show img:nth-child(3){animation-delay:10s}.dz-show img:nth-child(4){animation-delay:15s}
+@keyframes dzSlide4{0%{opacity:0;transform:scale(1.08)}5%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1)}100%{opacity:0}}
+
+/* Мудборд Лианги: крупно, на всю правую часть, без полей */
+.dz-page .dz-show img[src$="liang-moodboard.jpg"]{object-fit:cover;object-position:45% 45%}
+@media(max-width:900px){.dz-page .dz-show img[src$="liang-moodboard.jpg"]{object-position:50% 50%}}
+
+/* Мудборд Лианги, удлинён влево светлым фоном: волна не заходит на фасад */
+.dz-page .dz-show img[src$="liang-moodboard-ext.jpg"]{object-fit:cover;object-position:20% 50%}
+@media(max-width:900px){.dz-page .dz-show img[src$="liang-moodboard-ext.jpg"]{object-position:50% 50%}}
+
+/* «Стать партнёром» на странице дизайнерам: загорается при наведении, как «Запись на консультацию» */
+.dz .btn{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;z-index:0;overflow:hidden;transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
+.dz .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,228,.95) 0%,rgba(255,240,228,0) 55%),linear-gradient(145deg,#FFC19F 0%,#EE8548 50%,#D0622B 100%)}
+.dz .btn:hover,.dz .btn:focus-visible{background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
+.dz .btn:hover::before,.dz .btn:focus-visible::before{opacity:1}
+
+/* Все кнопки страницы «Дизайнерам» (партнёр, анкета) — как «Запись на консультацию» в шапке */
+.dzp-sec .btn,.dzp-form .btn{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;z-index:0;overflow:hidden;transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s;
+  background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
+.dzp-sec .btn::before,.dzp-form .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,228,.95) 0%,rgba(255,240,228,0) 55%),linear-gradient(145deg,#FFC19F 0%,#EE8548 50%,#D0622B 100%)}
+.dzp-sec .btn:hover,.dzp-sec .btn:focus-visible,.dzp-form .btn:hover,.dzp-form .btn:focus-visible{background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
+.dzp-sec .btn:hover::before,.dzp-sec .btn:focus-visible::before,.dzp-form .btn:hover::before,.dzp-form .btn:focus-visible::before{opacity:1}
+
+/* Анкета партнёра скрыта, открывается по кнопке «Стать партнёром» */
+.dzp-form.pf-closed{display:none}
+.dzp-form.pf-opening{animation:pfOpen .6s ease-out}
+@keyframes pfOpen{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* Просмотр фото салона */
+.fl-open{cursor:pointer}
+.fl-open h3{transition:color .2s}
+.fl-open:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(8,60,101,.16)}
+.fl-open:hover h3{color:#E0773F}
+.fl-open .fl-ph img{transition:filter .3s}
+.fl-open:hover .fl-ph img{filter:brightness(1.06)}
+.fl-more{position:absolute;left:14px;bottom:14px;z-index:3;padding:8px 14px;border-radius:30px;background:rgba(255,255,255,.92);color:#0B3558;font:600 12px "Montserrat",sans-serif;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.15);transition:background .2s,color .2s}
+.fl-open .fl-ph:hover .fl-more{background:#E0773F;color:#fff}
+.slb{position:fixed;inset:0;z-index:9999;background:rgba(6,24,40,.94);display:none;align-items:center;justify-content:center;flex-direction:column}
+.slb.on{display:flex;animation:pfOpen .3s ease-out}
+.slb-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:16px 20px;color:#fff;font:600 15px "Montserrat",sans-serif}
+.slb-c{opacity:.7;font-weight:400}
+.slb-x{margin-left:auto;background:none;border:0;color:#fff;font-size:40px;line-height:1;cursor:pointer}
+.slb-img{max-width:92vw;max-height:78vh;border-radius:10px;object-fit:contain}
+.slb-cap{color:#fff;opacity:.85;margin-top:14px;font:15px "Montserrat",sans-serif;text-align:center;padding:0 20px}
+.slb-p,.slb-n{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.1);color:#fff;font-size:34px;line-height:1;cursor:pointer}
+.slb-p{left:18px}.slb-n{right:18px}
+.slb-p:hover,.slb-n:hover{background:#E0773F;border-color:#E0773F}
+@media(max-width:700px){.slb-p,.slb-n{top:auto;bottom:22px;transform:none;width:46px;height:46px}.slb-p{left:calc(50% - 60px)}.slb-n{right:calc(50% - 60px)}.slb-img{max-height:70vh;max-width:96vw}}
+
+/* Объёмная −40%: медный торец вниз-вправо и тень */
+.offer.first .deal-num{filter:drop-shadow(1px 1px 0 #DC7D43) drop-shadow(1px 1px 0 #CF6E36) drop-shadow(1px 1px 0 #C2642D) drop-shadow(1px 1px 0 #B65A28) drop-shadow(1px 1px 0 #A95324) drop-shadow(1px 1px 0 #9B4A1F) drop-shadow(1px 1px 0 #8D421B) drop-shadow(1px 1px 0 #7F3A17) drop-shadow(1px 1px 0 #713313) drop-shadow(1px 1px 0 #632C10) drop-shadow(3px 16px 18px rgba(0,0,0,.5))}
+@media(max-width:700px){.offer.first .deal-num{filter:drop-shadow(1px 1px 0 #CF6E36) drop-shadow(1px 1px 0 #B65A28) drop-shadow(1px 1px 0 #9B4A1F) drop-shadow(1px 1px 0 #7F3A17) drop-shadow(1px 1px 0 #632C10) drop-shadow(2px 10px 12px rgba(0,0,0,.5))}}
+
+/* Папка «Реализованные проекты» */
+#rail[hidden]{display:none}
+.pfold{display:flex;align-items:center;gap:48px;width:100%;max-width:860px;margin:10px auto 0;padding:34px 40px;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:rgba(255,255,255,.05);color:#fff;text-align:left;cursor:pointer;font:inherit;transition:background .3s,border-color .3s,transform .3s}
+.pfold:hover{background:rgba(255,255,255,.09);border-color:rgba(246,165,130,.7);transform:translateY(-4px)}
+.pf-stack{position:relative;flex:0 0 340px;height:240px}
+.pf-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;border:4px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pf-stack img:nth-child(1){transform:rotate(-8deg) translate(-14px,6px)}
+.pf-stack img:nth-child(2){transform:rotate(5deg) translate(14px,-4px)}
+.pfold:hover .pf-stack img:nth-child(1){transform:rotate(-14deg) translate(-40px,10px)}
+.pfold:hover .pf-stack img:nth-child(2){transform:rotate(10deg) translate(40px,-8px)}
+.pf-info{display:flex;flex-direction:column;gap:10px}
+.pf-ico svg{fill:none;stroke:#F6A582;stroke-width:1.8;stroke-linejoin:round}
+.pf-info b{font:700 clamp(22px,2.4vw,30px) "Montserrat",sans-serif;line-height:1.2}
+.pf-info em{font-style:normal;color:rgba(255,255,255,.75);font-size:15px}
+.pfold:hover .pf-info b{color:#F6A582}
+@media(max-width:700px){.pfold{flex-direction:column;gap:30px;padding:30px 20px 26px;text-align:center}.pf-stack{flex:none;width:82%;height:auto;aspect-ratio:4/3}.pf-info{align-items:center}}
+
+/* Просмотр: миниатюры и «Хочу такую же» */
+.slb-bot{display:flex;align-items:center;gap:18px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.slb-bot .slb-cap{margin:0}
+.slb-want{color:#fff;background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);border:1.5px solid rgba(255,255,255,.9);border-radius:30px;padding:9px 20px;font:600 14px "Montserrat",sans-serif;text-decoration:none}
+.slb-th{display:flex;gap:8px;margin-top:14px;max-width:92vw;overflow-x:auto;padding:4px;scrollbar-width:none}
+.slb-th button{flex:0 0 auto;width:72px;height:52px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
+.slb-th button img{width:100%;height:100%;object-fit:cover;display:block}
+.slb-th button.on,.slb-th button:hover{opacity:1;border-color:#F6A582}
+.slb-img{max-height:68vh}
+@media(max-width:700px){.slb-img{max-height:56vh}.slb-th{margin-bottom:70px}.slb-th button{width:56px;height:42px}}
+/* Папка на светлом фоне */
+.pfold{background:#fff;border-color:rgba(11,53,88,.08);color:#0B3558;box-shadow:0 14px 40px rgba(8,60,101,.1)}
+.pfold:hover{background:#fff;border-color:rgba(224,119,63,.55);box-shadow:0 22px 50px rgba(8,60,101,.18)}
+.pf-ico svg{stroke:#E0773F}
+.pf-info em{color:#5b7085}
+.pfold:hover .pf-info b{color:#E0773F}
+
+/* Все кнопки сайта как «Запись на консультацию» в шапке: медный градиент, белая кромка, свет за курсором */
+.btn{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;z-index:0;overflow:hidden;transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s;
+  background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,228,.95) 0%,rgba(255,240,228,0) 55%),linear-gradient(145deg,#FFC19F 0%,#EE8548 50%,#D0622B 100%)}
+.btn:hover,.btn:focus-visible{background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
+.btn:hover::before,.btn:focus-visible::before{opacity:1}
+.btn.ghost,.btn.ghost-dark,.cookie .btn.ghost-dark{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(214,229,243,.6));color:var(--navy);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 1px #fff,inset 0 -6px 12px rgba(8,60,101,.1),0 6px 18px rgba(8,60,101,.2)}
+.btn.ghost:hover,.btn.ghost:focus-visible,.btn.ghost-dark:hover,.btn.ghost-dark:focus-visible,.cookie .btn.ghost-dark:hover{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(214,229,243,.6));color:#fff;border-color:rgba(246,165,130,.95)}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover{transform:none}}
+
+/* Раздел «Фабрика»: ролик Лианги без обрезки (кадр 16:9 целиком) */
+.af-hero{min-height:0;aspect-ratio:16/9}
+@media(max-width:900px){
+  .af-hero{aspect-ratio:auto;background:#083C65}
+  .af-hero::after{display:none}
+  .af-video{position:relative;inset:auto;height:auto;aspect-ratio:16/9;order:-1}
+  .af-top{padding:24px 24px 18px}
+  .af-cards{padding-bottom:28px}
+}
+
+/* Шапка: плавный переход от синего под логотипом к белому (без резкой полосы) */
+@media(min-width:1181px){.top,.top.solid{background:linear-gradient(90deg,#083C65 0,#083C65 calc(var(--edge) + 170px),rgba(18,68,107,0.999) calc(var(--edge) + 199px),rgba(43,88,124,0.995) calc(var(--edge) + 228px),rgba(79,117,148,0.991) calc(var(--edge) + 256px),rgba(120,150,174,0.985) calc(var(--edge) + 285px),rgba(161,183,201,0.979) calc(var(--edge) + 314px),rgba(197,212,225,0.975) calc(var(--edge) + 342px),rgba(222,232,242,0.971) calc(var(--edge) + 371px),rgba(232,240,248,0.97) calc(var(--edge) + 400px),rgba(255,255,255,.96) 100%)}}
+@media(min-width:901px) and (max-width:1180px){.top,.top.solid{--edge:0px;background:linear-gradient(90deg,#083C65 0,#083C65 calc(var(--edge) + 170px),rgba(18,68,107,0.999) calc(var(--edge) + 195px),rgba(43,88,124,0.995) calc(var(--edge) + 220px),rgba(79,117,148,0.991) calc(var(--edge) + 245px),rgba(120,150,174,0.985) calc(var(--edge) + 270px),rgba(161,183,201,0.979) calc(var(--edge) + 295px),rgba(197,212,225,0.975) calc(var(--edge) + 320px),rgba(222,232,242,0.971) calc(var(--edge) + 345px),rgba(232,240,248,0.97) calc(var(--edge) + 370px),rgba(255,255,255,.96) 100%)}}
+@media(min-width:601px) and (max-width:900px){.top,.top.solid{background:linear-gradient(90deg,#083C65 0,#083C65 calc(130px),rgba(18,68,107,0.999) calc(149px),rgba(43,88,124,0.995) calc(168px),rgba(79,117,148,0.991) calc(186px),rgba(120,150,174,0.985) calc(205px),rgba(161,183,201,0.979) calc(224px),rgba(197,212,225,0.975) calc(242px),rgba(222,232,242,0.971) calc(261px),rgba(232,240,248,0.97) calc(280px),rgba(255,255,255,.96) 100%)}}
+@media(max-width:600px){.top,.top.solid{background:linear-gradient(transparent 0,transparent 64px,#fff 64px),linear-gradient(90deg,#083C65 0,#083C65 130px,rgba(18,68,107,0.999) 149px,rgba(43,88,124,0.995) 168px,rgba(79,117,148,0.991) 186px,rgba(120,150,174,0.985) 205px,rgba(161,183,201,0.979) 224px,rgba(197,212,225,0.975) 242px,rgba(222,232,242,0.971) 261px,rgba(232,240,248,0.97) 280px,#fff 100%)}}
+
+/* Единый вид подписей над разделами и больших заголовков */
+.eyebrow,.eyebrow.dark,.af-eb,.flagships .eyebrow,.offer.first .eyebrow,.hero-brand.eyebrow{font-family:"PT Root UI",system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#D9714A}
+@media(max-width:600px){.eyebrow,.eyebrow.dark,.af-eb,.flagships .eyebrow,.offer.first .eyebrow,.hero-brand.eyebrow{font-size:13px}}
+.af-title,.block h2,#request h2{font-size:clamp(30px,4.4vw,52px)}
+#request h2{color:rgb(22,50,74)}
+.offer.first .eyebrow .dealer{font-size:15px;letter-spacing:.2em;color:#D9714A}
+@media(max-width:600px){.offer.first .eyebrow .dealer{font-size:13px}}
+/* Телефон: число скидки по центру экрана */
+@media(max-width:600px){.offer.first .deal-num{justify-content:center;width:100%}}
+
+/* Телефон: текст и плашки компактнее */
+@media(max-width:600px){
+  body{font-size:15px}
+  .block{padding:52px 0}
+  .block h2,.af-title,#request h2{font-size:25px;margin-bottom:22px}
+  .block p,.steps p,.faq p{font-size:15px;line-height:1.5}
+  .fl{padding:18px}.fl h3{font-size:19px;margin-bottom:6px}.fl .addr{font-size:14px}
+  .fl-ph{height:200px}
+  .cat{min-height:170px;padding:18px;border-radius:14px}.cat h3{font-size:22px}
+  .af-card{padding:10px 14px;border-radius:12px}.af-card b{font-size:24px;margin-bottom:4px}.af-card>span{font-size:13px}
+  .adv-v .af-card b{font-size:17px}.adv-v .af-card>span{font-size:13px;line-height:1.45}
+  .steps li{gap:16px;padding:14px 0}.steps li>span{flex-basis:44px;height:44px}.steps::before,.steps::after{left:21px}.steps h3{font-size:19px;margin:6px 0 4px}
+  .faq summary{padding:14px 30px 14px 0;font-size:15px}
+  .faq details{padding:0 16px;border-radius:12px}
+  form input,form select,form textarea{padding:11px 14px}
+}
+/* Первый экран: под роликом Фуджи неподвижный кадр из него же */
+.offer.first .slides img{animation:none;opacity:1;transform:none}
+/* Первый экран: «Заказать замер» синяя, по брендбуку (#083C65), рядом с оранжевой */
+.offer.first .hero-cta .btn.ghost{background:linear-gradient(145deg,#1A5A8E 0%,#0B4A7D 50%,#083C65 100%);color:#fff;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(8,60,101,.45)}
+.offer.first .hero-cta .btn.ghost::before{background:radial-gradient(circle at var(--mx) var(--my),rgba(200,225,248,.75) 0%,rgba(200,225,248,0) 55%),linear-gradient(145deg,#2A6FA6 0%,#125488 50%,#083C65 100%)}
+.offer.first .hero-cta .btn.ghost:hover,.offer.first .hero-cta .btn.ghost:focus-visible{background:linear-gradient(145deg,#2A6FA6 0%,#125488 50%,#083C65 100%);color:#fff;border-color:rgba(160,200,236,.8);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 0 0 3px rgba(120,170,220,.3),0 0 24px 5px rgba(60,130,200,.5),0 10px 22px rgba(8,60,101,.3)}
+/* Первый экран: обе кнопки одной ширины */
+.offer.first .hero-cta{display:inline-grid;grid-template-columns:1fr 1fr}
+.offer.first .hero-cta .btn{justify-content:center;text-align:center}
+/* «Как заказать»: «Найти салон» синяя, как «Заказать замер» на первом экране */
+.steps-cta .btn.ghost-dark{background:linear-gradient(145deg,#1A5A8E 0%,#0B4A7D 50%,#083C65 100%);color:#fff;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(8,60,101,.45)}
+.steps-cta .btn.ghost-dark::before{background:radial-gradient(circle at var(--mx) var(--my),rgba(200,225,248,.75) 0%,rgba(200,225,248,0) 55%),linear-gradient(145deg,#2A6FA6 0%,#125488 50%,#083C65 100%)}
+.steps-cta .btn.ghost-dark:hover,.steps-cta .btn.ghost-dark:focus-visible{background:linear-gradient(145deg,#2A6FA6 0%,#125488 50%,#083C65 100%);color:#fff;border-color:rgba(160,200,236,.8);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 0 0 3px rgba(120,170,220,.3),0 0 24px 5px rgba(60,130,200,.5),0 10px 22px rgba(8,60,101,.3)}
+/* «Как заказать»: обе кнопки одной ширины, как на первом экране */
+.steps-cta{display:inline-grid;grid-template-columns:1fr 1fr}
+.steps-cta .btn{justify-content:center;text-align:center}
+@media(max-width:600px){.steps-cta{grid-template-columns:1fr}}
+/* Папка «Кухни наших клиентов»: значок папки над надписью убран */
+.pfold .pf-ico{display:none}

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Ёлка из света, GEOS ideal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#0b3358 0%,#06223d 55%,#031426 100%)}
+canvas{display:block;width:100%;height:100%}
+</style></head>
+<body>
+<canvas id="c" aria-label="Новогодняя ёлка: вокруг неё вращаются светящиеся медные и голубые ленты"></canvas>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var mini = q.has('mini'), embed = q.has('embed');
+  if (embed) { document.body.style.background = 'transparent'; document.documentElement.style.background = 'transparent'; }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.getElementById('c'), cx2 = cv.getContext('2d');
+  var W, H, DPR, cx, baseY, topY, treeH, baseR, tilt;
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  // Цвета: медь бренда, тёплое золото, голубой, немного сиреневого
+  var RIB = mini
+    ? [['#F6A582', '#D0622B'], ['#9fdcff', '#3d9be0']]
+    : [['#FFC9A8', '#E0773F'], ['#A8E2FF', '#3d9be0'], ['#FFE2A6', '#E9A23B'], ['#E3B8FF', '#9b5de5']];
+  var LIGHT = ['#FFB648', '#FF8A3D', '#FFD36E', '#4FB6FF', '#3DE0A0', '#FF6FAE', '#B98CFF', '#ffffff'];
+
+  // Светящиеся точки, нарисованные заранее (быстро и на телефоне)
+  var sprites = {};
+  function sprite(col) {
+    if (sprites[col]) return sprites[col];
+    var s = document.createElement('canvas'), n = 64; s.width = s.height = n;
+    var g = s.getContext('2d'), gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+    gr.addColorStop(0, '#fff'); gr.addColorStop(.1, col); gr.addColorStop(.45, col + '55'); gr.addColorStop(1, col + '00');
+    g.fillStyle = gr; g.fillRect(0, 0, n, n); return (sprites[col] = s);
+  }
+
+  var needles = [], lights = [], smoke = [];
+  function coneR(s) { return baseR * (1 - s); }
+  function layout() {
+    DPR = Math.min(2, devicePixelRatio || 1);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR;
+    cx2.setTransform(DPR, 0, 0, DPR, 0, 0);
+    cx = W / 2;
+    treeH = H * (mini ? .72 : .6);
+    baseY = H * (mini ? .84 : .76);           // короткий ствол: основание ёлки низко
+    topY = baseY - treeH;
+    baseR = Math.min(W * (mini ? .40 : .36), treeH * .40);
+    tilt = .28;
+    seed = 7; needles = []; lights = [];
+    var nN = 0, nL = mini ? 60 : 560;
+    
+    buildTree(nL);
+  }
+
+  // Ветки: ярусы лап, каждая лапа выходит от ствола, слегка поднимается и свисает к кончику.
+  // Ёлка неподвижна, поэтому рисуем её один раз в отдельную картинку.
+  var treeImg;
+  function Y(s) { return baseY - s * treeH; }
+  function buildTree(nL) {
+    treeImg = document.createElement('canvas'); treeImg.width = W * DPR; treeImg.height = H * DPR;
+    var g = treeImg.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.lineCap = 'round';
+    var TI = mini ? 6 : 10, br = [];
+    for (var i = 0; i < TI; i++) {
+      var sHi = 1 - i * (.97 / TI) - .01, sLo = Math.max(0, sHi - 1.7 / TI), R = coneR(sLo) * 1.02 + baseR * .04;
+      var nb = mini ? 8 + i * 2 : 16 + i * 5;
+      for (var j = 0; j < nb; j++) {
+        var a = (j / nb) * 6.283 + rnd() * .5, f = .7 + rnd() * .38, r = R * f;
+        br.push({ a: a, z: Math.sin(a), x0: cx, y0: Y(sHi - .02), x1: cx + r * Math.cos(a), y1: Y(sLo) + r * Math.sin(a) * tilt + treeH * .015 * f, sHi: sHi, sLo: sLo });
+      }
+    }
+    br.sort(function (p, q) { return p.z - q.z; });           // дальние ветки рисуем первыми
+    // тёмная глубина кроны, чтобы между лапами не просвечивал фон
+    g.fillStyle = 'rgba(6,34,26,.75)'; g.beginPath(); g.moveTo(cx, topY + treeH * .02);
+    g.quadraticCurveTo(cx + baseR * .5, baseY - treeH * .45, cx + baseR * .9, baseY);
+    g.ellipse(cx, baseY, baseR * .9, baseR * .9 * tilt, 0, 0, Math.PI);
+    g.quadraticCurveTo(cx - baseR * .5, baseY - treeH * .45, cx, topY + treeH * .02); g.fill();
+    var nl = Math.max(1.2, H * (mini ? .026 : .014));
+    // Веточка: изогнутая линия, вдоль неё пучки иголок веером, свисают вниз
+    function sprig(x0, y0, x1, y1, lift, d, sc, NN) {
+      var mx = (x0 + x1) / 2, my = Math.min(y0, y1) - lift;
+      g.strokeStyle = 'rgb(' + (10 + 22 * d | 0) + ',' + (44 + 55 * d | 0) + ',' + (32 + 30 * d | 0) + ')';
+      g.globalAlpha = .9; g.lineWidth = Math.max(.6, H * (mini ? .006 : .0022) * sc);
+      g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(mx, my, x1, y1); g.stroke();
+      g.lineWidth = Math.max(.5, H * (mini ? .004 : .0013));
+      var dir = Math.atan2(y1 - y0, x1 - x0);
+      for (var k = 2; k <= NN; k++) {
+        var t = k / NN, it = 1 - t;
+        var x = it * it * x0 + 2 * it * t * mx + t * t * x1, y = it * it * y0 + 2 * it * t * my + t * t * y1;
+        var L = nl * sc * (1.25 - t * .45);
+        for (var m = 0; m < 5; m++) {             // пучок из 5 иголок
+          var side = m % 2 ? 1 : -1, ang = dir + side * (.6 + rnd() * .9) + .35 * Math.cos(dir) * 0;
+          var ln = L * (.6 + rnd() * .8), ex = x + Math.cos(ang) * ln, ey = y + Math.sin(ang) * ln + ln * .55;  // иголки тянутся вниз
+          var lgt = d * .8 + rnd() * .35;
+          g.globalAlpha = .35 + .45 * d;
+          g.strokeStyle = 'rgb(' + (14 + 40 * lgt | 0) + ',' + (58 + 80 * lgt | 0) + ',' + (42 + 42 * lgt | 0) + ')';
+          g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke();
+        }
+      }
+      return { mx: mx, my: my };
+    }
+    br.forEach(function (b) {
+      var d = (b.z + 1) / 2;                                    // 0 сзади, 1 спереди
+      var NN = mini ? 6 : 16;
+      sprig(b.x0, b.y0, b.x1, b.y1, treeH * .02, d * .85, 1, NN);
+      // боковые веточки от лапы
+      var nS = mini ? 2 : 4;
+      for (var q = 0; q < nS; q++) {
+        var t = .35 + (q / nS) * .6 + rnd() * .08, it = 1 - t;
+        var mx = (b.x0 + b.x1) / 2, my = Math.min(b.y0, b.y1) - treeH * .02;
+        var sx = it * it * b.x0 + 2 * it * t * mx + t * t * b.x1, sy = it * it * b.y0 + 2 * it * t * my + t * t * b.y1;
+        var len = Math.hypot(b.x1 - b.x0, b.y1 - b.y0) * (.28 + rnd() * .18) * (1.1 - t * .5);
+        var dir = Math.atan2(b.y1 - b.y0, b.x1 - b.x0) + (q % 2 ? 1 : -1) * (.5 + rnd() * .4);
+        sprig(sx, sy, sx + Math.cos(dir) * len, sy + Math.sin(dir) * len + len * .35, len * .08, Math.min(1, d + .05), .8, mini ? 4 : 9);
+      }
+      b.d = d;
+    });
+    g.globalAlpha = 1;
+    // огоньки: на кончиках и вдоль лап, впереди ярче
+    for (var n = 0; n < nL; n++) {
+      var b = br[(rnd() * br.length) | 0], t = .45 + rnd() * .55, it = 1 - t;
+      var mx = (b.x0 + b.x1) / 2, my = Math.min(b.y0, b.y1) - treeH * .02;
+      lights.push({ x: it * it * b.x0 + 2 * it * t * mx + t * t * b.x1, y: it * it * b.y0 + 2 * it * t * my + t * t * b.y1 + nl * .8,
+        a: .35 + .65 * b.d, c: LIGHT[(rnd() * LIGHT.length) | 0], w: 1.5 + rnd() * 3.5, ph: rnd() * 6.28, sz: .6 + rnd() * .9 });
+    }
+  }
+  function pt(a) {
+    var s = 1 - Math.sqrt(rnd());             // внизу точек больше
+    var ang = rnd() * 6.283, r = coneR(s) * Math.sqrt(rnd()) * .95;
+    return { s: s, ang: ang, r: r, a: a, z: Math.sin(ang) };
+  }
+
+  // Точка спирали ленты: s — высота (0 низ, 1 верх), ф — угол
+  function ribPoint(s, phi) {
+    var r = coneR(s) * 1.08 + (s < .22 ? (.22 - s) * baseR * 1.5 : 0) + baseR * .05;  // внизу ленты шире ёлки
+    return { x: cx + r * Math.cos(phi), y: baseY - s * treeH + r * Math.sin(phi) * tilt, z: Math.sin(phi) };
+  }
+
+  var ribG = 1, treeA = 1, starA = 1;
+  function drawRibbons(t, front) {
+    cx2.globalCompositeOperation = 'lighter'; cx2.lineCap = 'round'; cx2.lineJoin = 'round';
+    var turns = mini ? 1.5 : 1.6, SEG = mini ? 70 : 150, TR = mini ? 3 : 6;
+    for (var k = 0; k < RIB.length; k++) {
+      var speed = 1.25 + k * .08, ph0 = k * 6.283 / RIB.length, s0 = k * .03, s1 = s0 + (.97 - k * .04 - s0) * ribG;
+      if (ribG <= 0) continue;
+      for (var tr = TR - 1; tr >= 0; tr--) {             // хвосты: несколько отстающих копий, как след света
+        var phT = t * speed - tr * .05;
+        var fade = Math.pow(1 - tr / TR, 1.6);
+        var path = new Path2D(), on = false;
+        for (var i = 0; i <= SEG; i++) {
+          var s = s0 + (s1 - s0) * i / SEG, phi = ph0 + turns * 6.283 * s + phT;
+          var p = ribPoint(s, phi), isF = p.z > 0;
+          if (isF === front) { if (!on) { path.moveTo(p.x, p.y); on = true; } else path.lineTo(p.x, p.y); }
+          else on = false;
+        }
+        var wBase = Math.max(1.2, H * (mini ? .02 : .006)), dim = front ? 1 : .45;
+        cx2.strokeStyle = RIB[k][1]; cx2.globalAlpha = .18 * fade * dim; cx2.lineWidth = wBase * 4.5; cx2.stroke(path);
+        cx2.strokeStyle = RIB[k][1]; cx2.globalAlpha = .45 * fade * dim; cx2.lineWidth = wBase * 1.8; cx2.stroke(path);
+        cx2.strokeStyle = RIB[k][0]; cx2.globalAlpha = .9 * fade * dim; cx2.lineWidth = wBase * .7; cx2.stroke(path);
+      }
+    }
+    cx2.globalAlpha = 1; cx2.globalCompositeOperation = 'source-over';
+  }
+
+  function drawTree(t) {
+    cx2.drawImage(treeImg, 0, 0, W, H);
+    cx2.globalCompositeOperation = 'lighter';
+    lights.forEach(function (l) {
+      var x = l.x, y = l.y;
+      var tw = reduce ? .8 : .55 + .45 * Math.sin(t * l.w + l.ph);
+      var sz = H * (mini ? .1 : .034) * l.sz * (.8 + tw * .4);
+      cx2.globalAlpha = Math.min(1, l.a * tw) * treeA; cx2.drawImage(sprite(l.c), x - sz / 2, y - sz / 2, sz, sz);
+    });
+    cx2.globalAlpha = 1; cx2.globalCompositeOperation = 'source-over';
+  }
+
+  function drawTrunk() {
+    var tw = baseR * .1, th = treeH * .07;          // короткий ствол
+    var g = cx2.createLinearGradient(cx - tw, 0, cx + tw, 0);
+    g.addColorStop(0, '#4a2c18'); g.addColorStop(.5, '#a8683a'); g.addColorStop(1, '#4a2c18');
+    var ty = baseY + baseR * tilt * .7; cx2.fillStyle = g; cx2.fillRect(cx - tw / 2, ty, tw, th);
+    if (!mini) { // отражение на полу
+      var rg = cx2.createRadialGradient(cx, baseY + th, 0, cx, baseY + th, baseR * 1.3);
+      rg.addColorStop(0, 'rgba(90,170,255,.22)'); rg.addColorStop(1, 'rgba(90,170,255,0)');
+      cx2.save(); cx2.scale(1, .18); cx2.fillStyle = rg; cx2.beginPath(); cx2.arc(cx, (baseY + th) / .18, baseR * 1.3, 0, 6.283); cx2.fill(); cx2.restore();
+    }
+  }
+
+  function drawStar(t) {
+    var pop = starA < 1 ? Math.sin(starA * Math.PI / 2) * (1 + .3 * Math.sin(starA * Math.PI)) : 1;
+    var r = H * (mini ? .085 : .032) * pop * (1 + (reduce ? 0 : .06 * Math.sin(t * 3))), x = cx, y = topY - r * .3;
+    if (r <= 0) return { x: x, y: y, r: 0 };
+    cx2.globalCompositeOperation = 'lighter';
+    var gl = sprite('#FFD08A'); cx2.globalAlpha = .9; cx2.drawImage(gl, x - r * 3, y - r * 3, r * 6, r * 6);
+    cx2.globalCompositeOperation = 'source-over'; cx2.globalAlpha = 1;
+    cx2.beginPath();
+    for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .42 : r; cx2.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); }
+    cx2.closePath(); cx2.fillStyle = '#FFF6E0'; cx2.shadowColor = '#FFB35C'; cx2.shadowBlur = r * 1.2; cx2.fill(); cx2.shadowBlur = 0;
+    return { x: x, y: y, r: r };
+  }
+
+  // Дымок от звезды: мягкие клубы уходят вправо-вверх и тают
+  function drawSmoke(st, dt, t) {
+    if (mini || reduce) return;
+    if (smoke.length < 60 && Math.random() < dt * 28) smoke.push({ x: st.x + st.r * .4, y: st.y, vx: 12 + Math.random() * 14, vy: -6 - Math.random() * 10, life: 0, max: 2.2 + Math.random() * 1.4, ph: Math.random() * 6.28 });
+    var sp = sprite('#dfe8ff');
+    cx2.globalCompositeOperation = 'lighter';
+    for (var i = smoke.length - 1; i >= 0; i--) {
+      var p = smoke[i]; p.life += dt;
+      if (p.life > p.max) { smoke.splice(i, 1); continue; }
+      p.x += (p.vx + Math.sin(t * 2 + p.ph) * 10) * dt * (H / 700); p.y += (p.vy + Math.cos(t * 1.7 + p.ph) * 6) * dt * (H / 700);
+      var k = p.life / p.max, sz = st.r * (1 + k * 3.2);
+      cx2.globalAlpha = .09 * Math.sin(k * Math.PI); cx2.drawImage(sp, p.x - sz / 2, p.y - sz / 2, sz, sz);
+    }
+    cx2.globalAlpha = 1; cx2.globalCompositeOperation = 'source-over';
+  }
+
+  // Заставка: буквы GEOS прокручиваются вокруг горизонтальной оси, рассыпаются искрами,
+  // искры по спирали слетаются на ёлку, затем проявляются крона, ленты и звезда.
+  // Буквы GEOS из логотипа (контуры из брендбука, стр. 8: «Фирменный блок»)
+  var LOGO = {"w":88.85,"h":57.99,"L":[{"a":0.0,"b":23.14,"d":"M14.48 43.85C14.48 51.19 12.45 54.71 10.11 54.71C7.40 54.71 5.16 49.80 5.16 27.56C5.16 11.26 7.27 3.71 10.43 3.71C13.74 3.71 14.75 7.79 16.03 13.49C16.15 13.96 16.32 14.26 16.62 14.26C16.85 14.26 16.99 14.05 17.08 13.73L19.44 1.37C19.59 0.61 19.40 0.12 19.02 0.06C18.65 0.00 18.09 0.45 17.41 1.06C16.65 1.76 15.90 2.30 15.52 2.30C15.22 2.30 14.69 2.07 14.39 1.84C13.64 1.22 12.13 0.06 9.64 0.06C0.38 0.06 0.00 17.98 0.00 27.48C0.00 40.38 0.38 57.98 9.80 57.98C11.45 57.98 12.96 57.06 14.54 55.59C14.85 55.36 15.07 55.28 15.30 55.28C15.60 55.28 15.75 55.36 16.05 55.59L18.31 57.68C18.46 57.83 18.76 57.98 19.06 57.98C19.29 57.98 19.44 57.83 19.44 57.60L19.44 32.02C19.44 31.25 19.67 30.71 20.19 30.32C20.19 30.32 22.10 29.07 22.76 28.47C23.04 28.21 23.14 28.00 23.14 27.69C23.14 27.38 22.91 27.23 22.61 27.23L11.77 27.23C11.39 27.23 11.17 27.38 11.17 27.69C11.17 28.00 11.24 28.16 11.55 28.47L13.65 30.32C14.18 30.78 14.48 31.25 14.48 32.02L14.48 43.85Z"},{"a":25.25,"b":45.0,"d":"M33.83 3.68L37.92 3.68C38.90 3.68 39.75 4.35 39.88 5.38L41.59 13.72C41.63 14.03 41.81 14.26 42.11 14.26C42.34 14.26 42.52 14.10 42.57 13.80L44.93 1.11C45.00 0.73 44.62 0.42 44.32 0.42L25.70 0.42C25.40 0.42 25.25 0.65 25.25 0.88C25.25 1.11 25.62 1.34 25.77 1.57L28.03 3.80C28.56 4.33 28.71 5.02 28.71 5.95L28.71 52.46C28.71 53.38 28.56 54.07 28.03 54.61L25.77 56.83C25.56 57.11 25.25 57.29 25.25 57.52C25.25 57.75 25.40 57.98 25.70 57.98L44.32 57.98C44.70 57.98 45.00 57.67 44.93 57.29L42.57 44.56C42.53 44.33 42.36 44.09 42.13 44.09C41.90 44.09 41.71 44.24 41.67 44.56L39.95 53.12C39.83 54.08 38.90 54.71 37.92 54.71L33.83 54.71L33.83 30.40L35.78 30.40C36.16 30.40 36.34 30.56 36.61 30.94L38.83 34.51C39.05 34.82 39.12 35.06 39.41 35.04C39.64 35.02 39.71 34.88 39.71 34.65L39.71 22.82C39.71 22.51 39.66 22.34 39.41 22.36C39.20 22.37 39.14 22.57 38.95 22.82L36.61 26.69C36.30 27.09 36.16 27.22 35.78 27.22L33.83 27.22L33.83 3.68Z"},{"a":48.32,"b":68.44,"d":"M58.35 0.06C49.30 0.06 48.32 16.36 48.32 27.48C48.32 42.07 49.30 57.98 58.35 57.98C67.46 57.98 68.44 42.07 68.44 27.48C68.44 16.36 67.46 0.06 58.35 0.06M58.35 54.71C56.16 54.71 53.49 47.63 53.49 27.55C53.49 10.41 56.16 3.65 58.35 3.65C60.61 3.65 63.23 10.26 63.23 27.40C63.23 47.48 60.61 54.71 58.35 54.71Z"},{"a":71.39,"b":88.85,"d":"M88.31 0.88C88.40 0.42 88.16 0.03 87.79 0.03C87.33 0.03 86.88 0.42 86.20 1.03C85.53 1.73 84.77 2.27 84.47 2.27C84.17 2.27 83.72 2.04 83.34 1.81C82.21 0.88 80.55 0.03 79.12 0.03C75.28 0.03 72.19 2.35 72.19 9.69C72.19 15.33 73.70 21.20 77.76 30.01C82.06 39.28 84.32 44.92 84.32 50.10C84.32 52.50 83.00 54.71 81.57 54.71C77.13 54.71 75.06 51.65 74.76 44.70C74.71 44.47 74.54 44.16 74.31 44.16C74.01 44.16 73.97 44.48 73.94 44.70L71.42 57.60C71.39 57.83 71.50 57.99 71.80 57.99C72.10 57.99 72.40 57.67 72.71 57.44C74.21 56.28 74.84 55.86 75.12 55.74C75.44 55.60 76.28 55.05 78.37 56.52C79.26 57.15 80.55 57.99 82.59 57.99C85.37 57.99 88.85 55.51 88.85 47.32C88.85 41.22 87.56 38.58 82.28 27.14C76.71 15.01 76.41 11.31 76.41 7.53C76.41 5.52 77.31 3.68 79.19 3.68C82.66 3.68 84.27 7.02 84.68 13.70C84.74 14.01 84.91 14.24 85.13 14.24C85.43 14.24 85.54 14.08 85.59 13.86L88.31 0.88Z"}]};
+  LOGO.L.forEach(function (l) { l.p = new Path2D(l.d); });
+  var parts = [], tIntro = 0;
+  var T_SPIN = 1.5, T_FLY = 2.3, T_TREE = 3.0, T_RIB = 3.3, T_STAR = 4.1;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+  var LS, LX, LY;   // масштаб и положение надписи
+  function textLayout() {
+    LS = Math.min(W * (mini ? .56 : .46) / LOGO.w, H * (mini ? .38 : .3) / LOGO.h);
+    LX = cx - LOGO.w * LS / 2; LY = H * (mini ? .5 : .45) - LOGO.h * LS / 2;   // в кружке строго по центру
+  }
+  function makeParts() {
+    textLayout();
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d'); g.setTransform(LS, 0, 0, LS, LX, LY); g.fillStyle = '#fff';
+    LOGO.L.forEach(function (l) { g.fill(l.p); });
+    var d = g.getImageData(0, 0, W, H).data, step = Math.max(2, Math.round(LOGO.h * LS / (mini ? 10 : 30)));
+    parts = [];
+    for (var y = 0; y < H; y += step) for (var x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 140) {
+      var L = lights[(rnd() * lights.length) | 0];
+      parts.push({ x0: x, y0: y, x1: L.x, y1: L.y, c: L.c, ph: rnd() * 6.283, dl: rnd() * .5 });
+    }
+  }
+  function letterSpin(it) {
+    // каждая буква делает полный оборот вокруг оси X, с небольшим сдвигом во времени
+    var gr = cx2.createLinearGradient(0, 0, 0, LOGO.h);
+    gr.addColorStop(0, '#F8C1A0'); gr.addColorStop(.55, '#E0773F'); gr.addColorStop(1, '#B4501F');
+    LOGO.L.forEach(function (l, i) {
+      var p = clamp((it - .25 - i * .12) / (T_SPIN - .7)), th = ease(p) * Math.PI * 2;
+      var sy = Math.cos(th), mid = LOGO.h / 2;
+      cx2.save(); cx2.setTransform(DPR * LS, 0, 0, DPR * LS * (sy || .001), DPR * LX, DPR * (LY + mid * LS));
+      cx2.translate(0, -mid);
+      cx2.globalAlpha = .55 + .45 * Math.abs(sy); cx2.fillStyle = gr;
+      cx2.shadowColor = 'rgba(246,165,130,.6)'; cx2.shadowBlur = LOGO.h * LS * .12;
+      cx2.fill(l.p); cx2.restore();
+    });
+  }
+  function drawParts(it) {
+    var k = (it - T_SPIN) / T_FLY;
+    if (k < 0 || k > 1.15) return;
+    cx2.globalCompositeOperation = 'lighter';
+    var spCu = sprite('#F6A582');
+    parts.forEach(function (p) {
+      var e = ease(clamp((k - p.dl * .3) / .75));
+      var sw = Math.sin(e * Math.PI), a = p.ph + e * Math.PI * 3;      // виток спирали вокруг ствола
+      var x = p.x0 + (p.x1 - p.x0) * e + Math.cos(a) * baseR * .55 * sw;
+      var y = p.y0 + (p.y1 - p.y0) * e + Math.sin(a) * baseR * .55 * tilt * sw;
+      var sz = H * (mini ? .05 : .016) * (1 + sw * .6);
+      cx2.globalAlpha = (k > 1 ? clamp(1 - (k - 1) / .15) : 1) * .9;
+      cx2.drawImage(e > .6 ? sprite(p.c) : spCu, x - sz / 2, y - sz / 2, sz, sz);
+    });
+    cx2.globalAlpha = 1; cx2.globalCompositeOperation = 'source-over';
+  }
+
+  var t0 = performance.now(), last = t0;
+  function frame(now) {
+    var t = reduce ? 2 : (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+    var it = reduce ? 99 : (now - tIntro) / 1000;
+    treeA = clamp((it - T_TREE) / 1.1); ribG = ease(clamp((it - T_RIB) / 1.4)); starA = clamp((it - T_STAR) / .6);
+    cx2.clearRect(0, 0, W, H);
+    if (it < T_SPIN + .05) letterSpin(it);
+    drawRibbons(t, false);   // задняя часть лент — за ёлкой
+    if (treeA > 0) { cx2.globalAlpha = treeA; drawTrunk(); drawTree(t); cx2.globalAlpha = 1; }
+    drawParts(it);
+    drawRibbons(t, true);    // передняя часть — поверх ёлки
+    var st = drawStar(t);
+    if (starA >= 1) drawSmoke(st, dt, t);
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  function start() { seed = 11; makeParts(); smoke = []; tIntro = performance.now(); }
+  layout();
+  addEventListener('resize', function () { layout(); makeParts(); });
+  document.addEventListener('visibilitychange', function () { last = performance.now(); });
+  addEventListener('message', function (e) { if (e.data === 'replay' && !reduce) start(); });
+  if (!embed) addEventListener('click', function () { if (!reduce) start(); });
+  start(); requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
