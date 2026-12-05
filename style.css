@@ -1191,3 +1191,6 @@ input:focus,select:focus{border-color:var(--terra);background:#fff}
 .lg-upd{color:#6b7684!important;font-size:14px!important}
 .lg .todo{background:#FDE9DD;color:#B4501C;border-radius:4px;padding:0 4px;font-weight:600}
 @media(max-width:600px){.lg h2{font-size:18px;margin-top:26px}.lg p,.lg li{font-size:15px}}
+/* «Как заказать»: линия всегда под кружками, в том числе пока шаги появляются */
+.steps::before,.steps::after{z-index:0}
+.steps li{position:relative;z-index:1}
