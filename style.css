@@ -1194,3 +1194,6 @@ input:focus,select:focus{border-color:var(--terra);background:#fff}
 /* «Как заказать»: линия всегда под кружками, в том числе пока шаги появляются */
 .steps::before,.steps::after{z-index:0}
 .steps li{position:relative;z-index:1}
+/* «Санкт-Петербург» в шапке: выглядит как надпись, по нажатию ведёт к адресам салонов */
+a.top-city{color:inherit;text-decoration:none;cursor:pointer}
+a.top-city:hover .tc-full,a.top-city:hover .tc-short{text-decoration:underline;text-underline-offset:3px}
