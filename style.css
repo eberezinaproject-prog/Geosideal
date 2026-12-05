@@ -1197,3 +1197,5 @@ input:focus,select:focus{border-color:var(--terra);background:#fff}
 /* «Санкт-Петербург» в шапке: выглядит как надпись, по нажатию ведёт к адресам салонов */
 a.top-city{color:inherit;text-decoration:none;cursor:pointer}
 a.top-city:hover .tc-full,a.top-city:hover .tc-short{text-decoration:underline;text-underline-offset:3px}
+/* «Дизайнерам»: при ширине окна 900–1000 точек слайдшоу не сжимается до нуля */
+.dz-page .dz-show{justify-self:stretch}
