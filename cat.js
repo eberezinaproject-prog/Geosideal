@@ -104,3 +104,15 @@
   });
   if (location.hash === '#partner') setTimeout(function () { open(true); }, 50);
 })();
+
+/* Меню на телефоне: открывается сразу под шапкой, не заходит под ряд значков */
+(function () {
+  var burger = document.getElementById('burger'), nav = document.getElementById('nav'), top = document.querySelector('header.top');
+  if (!burger || !nav || !top) return;
+  function place() { nav.style.top = Math.round(top.getBoundingClientRect().bottom) + 'px'; }
+  burger.addEventListener('click', function () { place(); var t0 = Date.now(); (function loop() { place(); if (Date.now() - t0 < 700) requestAnimationFrame(loop); })(); });
+  top.addEventListener('transitionend', place);
+  window.addEventListener('resize', place);
+  window.addEventListener('scroll', function () { if (nav.classList.contains('open')) place(); }, { passive: true });
+  place();
+})();
