@@ -1182,14 +1182,3 @@ input:focus,select:focus{border-color:var(--terra);background:#fff}
 .pfold .pf-ico{display:none}
 /* Меню на телефоне: в закрытом виде убрано выше экрана целиком (не выглядывает из-под шапки) */
 @media(max-width:900px){nav{transform:translateY(calc(-100% - 220px))}nav.open{transform:none}}
-/* «Дизайнерам» на телефоне и планшете: слайдшоу с мудбордом сверху, сразу под шапкой, волна снизу; текст под ним */
-@media(max-width:900px){
-  .dz-page.v-volna{padding-top:478px;padding-bottom:64px}
-  .dz-page.v-volna .dz-show{top:88px;bottom:auto;height:400px;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0 L100 0 L100 84 C 64 100, 30 66, 0 90 Z' fill='black'/></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0 L100 0 L100 84 C 64 100, 30 66, 0 90 Z' fill='black'/></svg>");-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-  .dz-page.v-volna::after{top:88px;bottom:auto;height:400px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M100 84 C 64 100, 30 66, 0 90' fill='none' stroke='%23E0773F' stroke-width='1.6' vector-effect='non-scaling-stroke'/></svg>");background-size:100% 100%;background-repeat:no-repeat}
-  .dz-page.v-volna .dz-show img[src*="liang-draw"]{padding:16px 6% 56px}
-}
-@media(max-width:600px){
-  .dz-page.v-volna{padding-top:470px}
-  .dz-page.v-volna .dz-show,.dz-page.v-volna::after{top:149px;height:340px}
-}
