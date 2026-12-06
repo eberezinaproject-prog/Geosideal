@@ -1224,3 +1224,8 @@ a.top-city:hover .tc-full,a.top-city:hover .tc-short{text-decoration:underline;t
 .cp-card{border-radius:14px}
 .cp-ph{margin:8px 8px 0;border-radius:9px}
 @media(max-width:600px){.cp-card{border-radius:12px}.cp-ph{margin:7px 7px 0;border-radius:8px}}
+
+/* Фото салонов на телефоне: на всю ширину карточки, по центру */
+@media(max-width:600px){
+  .fl-ph{margin:-18px -18px 14px;height:auto;width:auto;aspect-ratio:4/3;border-radius:18px 18px 0 0}
+}
