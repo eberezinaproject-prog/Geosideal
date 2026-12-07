@@ -279,3 +279,6 @@
   window.addEventListener('scroll', function () { if (nav.classList.contains('open')) place(); }, { passive: true });
   place();
 })();
+
+/* Вопросы: смена фото в галереях */
+(function(){document.querySelectorAll('[data-faq-gal]').forEach(function(g){var im=g.querySelectorAll('img');if(im.length<2)return;var i=0;setInterval(function(){if(!g.closest('details[open]'))return;im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');},3000);});})();
