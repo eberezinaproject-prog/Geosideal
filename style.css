@@ -1345,3 +1345,9 @@ a.top-city:hover .tc-full,a.top-city:hover .tc-short{text-decoration:underline;t
 .adv-v .af-cards4 .af-card b{font-size:clamp(15px,1.25vw,18px);line-height:1.15;margin-bottom:5px}
 .adv-v .af-cards4 .af-card>span{font-size:12.5px;line-height:1.38}
 @media(max-width:900px){.adv-v .af-cards4 .af-card{padding:10px 14px}.adv-v .af-cards4 .af-card>span{font-size:12.5px}}
+
+/* «Белорусское качество по доступной цене»: тот же формат плашек, что в «Почему ГеосИдеал?» */
+#numbers .af-card{padding:12px 15px;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(145deg,rgba(11,74,125,.4),rgba(8,60,101,.32))}
+#numbers .af-card b{font-size:clamp(24px,2.4vw,32px);margin-bottom:5px}
+#numbers .af-card>span{font-size:12.5px;line-height:1.38}
+@media(max-width:900px){#numbers .af-card{padding:10px 14px}#numbers .af-card b{font-size:24px}}
