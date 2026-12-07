@@ -1336,3 +1336,12 @@ a.top-city:hover .tc-full,a.top-city:hover .tc-short{text-decoration:underline;t
 .lp-acts .btn.ghost-dark:hover,.lp-acts .btn.ghost-dark:focus-visible{background:linear-gradient(145deg,#2A6FA6 0%,#125488 50%,#083C65 100%);color:#fff;transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 0 0 3px rgba(120,170,220,.3),0 0 24px 5px rgba(60,130,200,.5),0 10px 22px rgba(8,60,101,.3)}
 .lp-acts .btn.ghost-dark:hover::before,.lp-acts .btn.ghost-dark:focus-visible::before{opacity:1}
 .lp-acts{display:flex;gap:14px;flex-wrap:wrap}
+
+/* Четыре карточки «Почему ГеосИдеал?» */
+@media(min-width:901px){.af-cards4{grid-template-columns:repeat(4,1fr)}}
+
+/* Плашки «Почему ГеосИдеал?»: мельче текст и отступы, чтобы было видно кухню; без размытия фона (легче для страницы) */
+.adv-v .af-cards4 .af-card{padding:12px 15px;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(145deg,rgba(11,74,125,.4),rgba(8,60,101,.32))}
+.adv-v .af-cards4 .af-card b{font-size:clamp(15px,1.25vw,18px);line-height:1.15;margin-bottom:5px}
+.adv-v .af-cards4 .af-card>span{font-size:12.5px;line-height:1.38}
+@media(max-width:900px){.adv-v .af-cards4 .af-card{padding:10px 14px}.adv-v .af-cards4 .af-card>span{font-size:12.5px}}
