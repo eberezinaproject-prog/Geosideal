@@ -95,7 +95,7 @@ function isFree(m,st,en){if(!onShift(m,st))return false;const [h0,h1]=hoursOf(m,
   const a=st.getHours()+st.getMinutes()/60,b=en.getHours()+en.getMinutes()/60;if(st.toDateString()!==en.toDateString()||a<h0||b>h1)return false;
   return !busyOf(m).some(x=>new Date(x.s)<en&&new Date(x.e)>st)}
 function tiersOf(salon){const all=MGR.filter(m=>m.s===salon);return salon==='vo'?[['vo128',all.filter(m=>m.sec===128)],['vo114',all.filter(m=>m.sec===114)]]:[[salon,all]]}
-const MAXLOAD=8;
+const MAXLOAD=4;
 const openOf=n=>S.list.filter(r=>(r.kind==='заявка'||r.kind==='консультация')&&r.mgr===n&&!['договор','отказ','не пришёл'].includes(r.status));
 function choose(key,cands){const mn=Math.min(...cands.map(m=>openOf(m.n).length));const c=cands.filter(m=>openOf(m.n).length===mn);const m=c[S.rr[key]%c.length];S.rr[key]++;return m}
 function pickFrom(list){let fb=null;for(const [key,c] of list){if(!c.length)continue;const ok=c.filter(m=>openOf(m.n).length<MAXLOAD);if(ok.length)return {m:choose(key,ok),key};if(!fb)fb=[key,c]}return fb?{m:choose(fb[0],fb[1]),key:fb[0]}:null}
