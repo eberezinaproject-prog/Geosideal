@@ -158,6 +158,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
    if(!isFree(m,st,en)){alert('В это время вы заняты или не на смене. Выберите другое.');return}
    const f=x=>ymd(x)+'T'+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');
    S.busy.push({mgr:r.mgr,s:f(st),e:f(en),kind:vt,lead:r.id});r.status='записан';r.visit=f(st);r.vtype=vt;open.clear()}
+ else if(a==='agree'){r.status='согласование проекта'}
  else if(a==='came'){r.status='пришёл'}
  else if(a==='noshow'){r.status='не пришёл';r.reason='Не пришёл на консультацию';r.closed=ni}
  else if(a==='openform'){const k=b.dataset.k;open.clear();open.add(k+id);render();return}
@@ -223,8 +224,9 @@ function vMgr(){const me=role().slice(2),now=nowD();const mine=S.list.filter(r=>
  const ac=r=>`<div class="card"><b>№${r.id} ${e(r.name)}</b> <span class="tag">${r.status}</span>${r.kind==='консультация'?' <span class="tag warn">'+r.vtype+' '+fmt(r.visit)+'</span>':''}<br>${e(r.phone)} · ${e(r.topic)} <span class="note">· ${SALONS[r.salon]}</span>
   <div class="acts">${(()=>{const bt=(a,t,c,k)=>`<button class="btn ${c}" data-a="${a}"${k?` data-k="${k}"`:''} data-id="${r.id}">${t}</button>`;const st=r.status,wait=r.kind==='консультация'?st!=='пришёл'&&st!=='замер записан':st==='записан';
    if(wait)return bt('came','Клиент пришёл','')+bt('noshow','Не пришёл','red');
-   if(st==='пришёл')return bt('openform','Записала на замер','sec','m')+bt('openform','Договор','','c')+bt('openform','Отказ','red','r');
-   if(st==='замер записан')return bt('openform','Договор','','c')+bt('openform','Отказ','red','r');
+   if(st==='пришёл')return bt('openform','Записала на замер','sec','m')+bt('agree','Проект на согласовании','')+bt('openform','Отказ','red','r');
+   if(st==='замер записан')return bt('agree','Проект на согласовании','')+bt('openform','Отказ','red','r');
+   if(st==='согласование проекта')return bt('openform','Договор','','c')+bt('openform','Отказ','red','r');
    return (st==='принял'?bt('call','Дозвонилась','sec'):'')+bt('openform','Записала на консультацию','','v')+bt('openform','Отказ','red','r')})()}</div>${form('v',r)}${form('m',r)}${form('c',r)}${form('r',r)}</div>`;
  return tomorrowCards(me)+busyPanel(me)+dayGrid(me)+agenda(me)+`<div class="grid"><div><h3>Пришло в Telegram (${fresh.length})</h3>${fresh.map(tgc).join('')||'<p class="note">Новых нет.</p>'}</div>
  <div><h3>В работе (${act.length})</h3>${act.map(ac).join('')||'<p class="note">Нет заявок в работе.</p>'}</div></div>
@@ -261,7 +263,7 @@ function vPanel(){const d=nowD(),y=d.getFullYear(),mo=d.getMonth(),dd=d.getDate(
   const head='<tr><th>Менеджер</th><th>Сейчас</th><th>Заявок сегодня</th><th>Приняла</th><th>Ждут «Принял»</th><th>В работе</th><th>Ср. время до «Принял»</th><th>Договоров</th>'+cols.map(t=>`<th class="hh">${t%60===0?t/60:''}</th>`).join('')+'</tr>';
   const rows=MGR.filter(m=>m.s===salon).map(m=>{const ls=S.list.filter(r=>(r.kind==='заявка'||r.kind==='консультация')&&r.mgr===m.n);
    const today=ls.filter(r=>same(r.t)),took=ls.filter(r=>r.took),waitN=ls.filter(r=>r.status==='новая'),late=waitN.filter(r=>mins(new Date(r.t),d)>T_PASS),
-   work=ls.filter(r=>['принял','дозвонилась','записан','замер записан','пришёл'].includes(r.status)),w=took.map(r=>mins(new Date(r.t),new Date(r.took))),avg=w.length?Math.round(w.reduce((a,b)=>a+b,0)/w.length)+' мин':'—';
+   work=ls.filter(r=>['принял','дозвонилась','записан','замер записан','пришёл','согласование проекта'].includes(r.status)),w=took.map(r=>mins(new Date(r.t),new Date(r.took))),avg=w.length?Math.round(w.reduce((a,b)=>a+b,0)/w.length)+' мин':'—';
    const cur=busyOf(m).find(x=>new Date(x.s)<=d&&new Date(x.e)>d);
    const st=!onShift(m,d)?'<span class="tag">не на смене</span>':cur?(cur.kind==='обед'?`<span class="tag" style="background:#cfe2f7">обед до ${fmtT(cur.e)}</span>`:`<span class="tag warn">занята до ${fmtT(cur.e)}</span>`):'<span class="tag good">свободна</span>';
    const cells=cols.map(t=>{const s0=new Date(y,mo,dd,0,t),e0=addM(s0,STEP),hh=hoursOf(m,s0);if(!onShift(m,s0)||t<hh[0]*60||t+STEP>hh[1]*60)return'<td class="off"></td>';const b=busyOf(m).find(x=>new Date(x.s)<e0&&new Date(x.e)>s0);return b?`<td class="${b.kind==='обед'?'lunch':'busy'}" title="${e(b.kind)}"></td>`:'<td class="free"></td>'}).join('');
@@ -269,7 +271,7 @@ function vPanel(){const d=nowD(),y=d.getFullYear(),mo=d.getMonth(),dd=d.getDate(
    return`<tr class="${late.length?'late':''}"><td><b>${e(m.n)}</b>${m.sec?'<br><span class="note">секция '+m.sec+'</span>':''}</td><td>${st}${td?`<br><span class="note">${td}</span>`:''}</td><td>${today.length}</td><td>${took.length}</td><td>${waitN.length}${late.length?` <b>(просрочено ${late.length})</b>`:''}</td><td>${work.length}</td><td>${avg}</td><td>${ls.filter(r=>r.status==='договор').length}</td>${cells}</tr>`}).join('');
   return`<div class="card" style="overflow:auto"><h3>${SALONS[salon]}</h3><table class="tl pn">${head}${rows}</table></div>`};
  return`<p class="note">Одна таблица: чем занята каждая девочка сейчас и в течение дня (цветные клетки), и как она отрабатывает заявки. Красная строка: есть заявка без «Принял» дольше ${T_PASS} минут. День: ${d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}. Зелёный свободна, оранжевый занята, синий обед, серый не на смене.</p>`+Object.keys(SALONS).map(sal).join('')}
-function vStale(){const now=nowD();const a=S.list.filter(r=>(r.kind==='заявка'||r.kind==='консультация')&&['принял','дозвонилась','записан','замер записан','пришёл'].includes(r.status)&&mins(new Date(r.took||r.t),now)>DAYS_STALE*1440);
+function vStale(){const now=nowD();const a=S.list.filter(r=>(r.kind==='заявка'||r.kind==='консультация')&&['принял','дозвонилась','записан','замер записан','пришёл','согласование проекта'].includes(r.status)&&mins(new Date(r.took||r.t),now)>DAYS_STALE*1440);
  const b=S.list.filter(r=>(r.kind==='заявка'||r.kind==='консультация')&&r.status==='новая'&&mins(new Date(r.t),now)>T_PASS);
  const t=x=>x.map(r=>`<tr><td>№${r.id}</td><td>${e(r.name)}</td><td>${e(r.mgr)}</td><td>${SALONS[r.salon]}</td><td>${r.status}, с ${fmt(r.took||r.t)}</td></tr>`).join('')||'<tr><td class="note">нет</td></tr>';
  return`<div class="card"><h3>Не приняли дольше ${T_PASS} минут</h3><table>${t(b)}</table></div><div class="card"><h3>Приняли, но нет итога больше ${DAYS_STALE} дней</h3><table>${t(a)}</table><p class="note">Бот в этом случае сам спрашивает менеджера «Что с заявкой?» с теми же кнопками.</p></div>`}
