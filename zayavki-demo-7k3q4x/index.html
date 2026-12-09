@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ГеосИдеал: заявки и окна записи (прототип)</title>
+<style>
+:root{--ink:#1c2733;--mut:#6b7785;--line:#dde3ea;--bg:#f4f6f9;--acc:#C65A22;--blue:#2a5d8f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1;min-width:200px}.demo{background:#fff3cd;border:1px solid #f0d98a;padding:6px 10px;border-radius:8px;font-size:13px}
+.who{background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.who label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+nav{display:flex;gap:6px;padding:12px 20px 0;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:10px 10px 0 0;cursor:pointer;font:inherit}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{padding:16px 20px 40px;max-width:1280px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+select,input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+.btn{background:linear-gradient(#F8B08C,#C65A22);color:#fff;border:0;padding:11px 18px;border-radius:10px;cursor:pointer;font:inherit}
+.btn.sec{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn.red{background:#fff;color:#a33;border:1px solid #d99}
+.btn.big{padding:14px 26px;font-size:17px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tg{background:#e9f1fb;border:1px solid #c7dbf3;border-radius:14px;padding:12px 14px;max-width:460px;margin-bottom:10px}
+.tg small{color:var(--mut)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:#eef2f6}
+.late{background:#ffe3e3}.warn{background:#fff3cd}.good{background:#d7f0dc}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start}
+.sch td,.sch th{text-align:center;padding:3px 2px;font-size:11px;min-width:46px;white-space:nowrap}
+.sch td.R{background:#c6efce}.sch td.O{background:#ffc000}.sch td.N{background:#548235;color:#fff}.sch th.w{background:#fff200}
+.sch td.name{text-align:left;white-space:nowrap;padding:3px 8px}
+.tl td,.tl th{padding:0;text-align:center;font-size:11px;min-width:26px;height:30px;border:1px solid #fff}
+.tl td.free{background:#c6efce}.tl td.busy{background:#f4a259;color:#222}.tl td.lunch{background:#8fbfe8}.tl td.off{background:#e4e7eb}
+.pn th,.pn td{min-width:0}.pn td:nth-child(-n+8),.pn th:nth-child(-n+8){padding:4px 8px;font-size:13px;text-align:left;white-space:nowrap;border:0;border-bottom:1px solid var(--line)}.pn th.hh{font-size:10px;min-width:18px;padding:0}.pn td:nth-child(n+9){min-width:18px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}.hrc{border:0;border-radius:10px;padding:10px 4px;font:inherit;text-align:center;cursor:pointer;line-height:1.2}.hrc small{font-size:11px}.hrc.free{background:#c6efce}.hrc.busy{background:#f4a259}.hrc.lunch{background:#8fbfe8}.hrc.off{background:#e4e7eb;color:#889}.hrc:disabled{cursor:default}
+.hrc.pick{outline:3px solid var(--acc)}.tp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}.tp .btn{padding:14px 8px}
+.tl td.name{text-align:left;padding:3px 8px;white-space:nowrap;font-size:13px;border:0;border-bottom:1px solid var(--line)}
+.big2{font-size:26px;font-weight:700}.kpis{display:flex;gap:12px;flex-wrap:wrap}.kpi{flex:1;min-width:150px}
+.note{color:var(--mut);font-size:13px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+h3{margin:0 0 8px}
+</style></head><body>
+<header><h1>ГеосИдеал. Заявки и окна записи (прототип)</h1>
+<span class="demo">Придуманные клиенты. Данные только в этом браузере.</span>
+<label>Сегодня (для проверки): <input type="datetime-local" id="now" value="2026-12-09T10:30"></label>
+<button class="btn sec" id="reset">Сбросить демо</button></header>
+<div class="who"><label>Кто вошёл<select id="role"></select></label><span class="note" id="rolenote"></span></div>
+<nav id="tabs"></nav><main id="view"></main>
+<script>
+const SALONS={vo:'Василеостровский',mk:'Мебельный Континент',gk:'Гранд Каньон'};
+const HOURS={vo:[10,20],mk:[11,21],gk:[11,21]};
+const ADMIN='Юлия (администратор)';
+const REASONS=['Дорого','Передумал','Не дозвонились','Купил в другом месте','Другое'];
+const TOPICS=['Кухня: модерн','Кухня: неоклассика','Кухня: классика','Гостиная','Гардеробная','Другое'];
+const VISITS={'проект':180,'демонстрация материалов':60}; // минут
+const T_ACCEPT=15,T_PASS=30,DAYS_STALE=2,STEP=30;
+/* sec: секция на Уральской. 128 основная (Геос), 114 запасная (Рими). У остальных салонов секция одна */
+const MGR=[
+ {n:'Ольга Чегнахаева',s:'vo',sec:128,days:[3,4,7,8,11,12,15,16,19,20,23,24,27,28,29,30],off:[31]},
+ {n:'Наталия Писанка',s:'vo',sec:128,days:[1,2,5,6,9,10,13,14,17,18,21,22,25,26],off:[27,28,29,30,31],vac:[27,28,29,30]},
+ {n:'Инна Козырева',s:'vo',sec:114,days:[1,4,5,8,9,12,13,16,17,20,21,24,25,28,29,30]},
+ {n:'Елена Чернышева',s:'vo',sec:114,days:[2,3,6,7,10,11,14,15,18,19,22,23,26,27]},
+ {n:'Лариса Помоз',s:'mk',sec:0,days:null},{n:'Лариса Григорьева',s:'mk',sec:0,days:null},
+ {n:'Ольга Лубневская',s:'gk',sec:0,days:[1,4,5,9,10,13,14,17,18,21,22,25,26,29,30]},
+ {n:'Ирина Комарова',s:'gk',sec:0,days:[2,3,7,8,11,12,15,16,19,20,23,24,27,28,31]}
+];
+const $=s=>document.querySelector(s), e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nowD=()=>new Date($('#now').value), mins=(a,b)=>Math.round((b-a)/60000), addM=(d,m)=>new Date(d.getTime()+m*60000);
+const fmt=d=>new Date(d).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const fmtT=d=>new Date(d).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function onShift(m,d){if(typeof S!=='undefined'&&S&&S.swaps){const k=ymd(d);if(S.swaps.some(x=>x.date===k&&x.from===m.n))return false;if(S.swaps.some(x=>x.date===k&&x.to===m.n))return true}const dd=d.getDate();if(d.getFullYear()===2026&&d.getMonth()===11){if(m.off&&m.off.includes(dd))return false;return m.days?m.days.includes(dd):true}return m.days===null}
+function hoursOf(m,d){const k=m.n+'|'+d.getDate();return(S.hrs&&S.hrs[k])||HOURS[m.s]}
+let S=JSON.parse(localStorage.getItem('geosZ3')||'null');
+function save(){localStorage.setItem('geosZ3',JSON.stringify(S))}
+const L=o=>Object.assign({kind:'заявка',salon:'vo',name:'',phone:'+7 9•• •••-••-••',topic:'Кухня: модерн',mgr:'',status:'новая',took:'',sum:'',reason:'',addr:'',mdate:'',measurer:'',parent:0,closed:'',t:'',visit:'',vtype:'',note:''},o);
+function seed(){S={seq:9,rr:{vo128:0,vo114:0,mk:0,gk:0},busy:[
+  {mgr:'Наталия Писанка',s:'2026-12-09T12:00',e:'2026-12-09T15:00',kind:'проект',lead:6},
+  {mgr:'Ольга Лубневская',s:'2026-12-09T13:00',e:'2026-12-09T14:00',kind:'демонстрация материалов',lead:5},
+  {mgr:'Лариса Помоз',s:'2026-12-11T15:00',e:'2026-12-11T16:00',kind:'демонстрация материалов',lead:9}],list:[
+ L({id:1,t:'2026-12-08T09:12',name:'Ольга К.',mgr:'Ольга Чегнахаева',status:'договор',took:'2026-12-08T09:20',sum:420000,topic:'Кухня: неоклассика',closed:'2026-12-08T17:00'}),
+ L({id:2,t:'2026-12-08T09:40',salon:'mk',name:'Ирина М.',mgr:'Лариса Григорьева',status:'дозвонилась',took:'2026-12-08T09:55',topic:'Гардеробная'}),
+ L({id:3,t:'2026-12-08T10:05',salon:'gk',name:'Светлана Р.',mgr:'Ольга Лубневская',status:'отказ',reason:'Дорого',took:'2026-12-08T10:10',topic:'Кухня: классика',closed:'2026-12-08T12:00'}),
+ L({id:4,t:'2026-12-09T09:41',name:'Наталья Т.',mgr:'Инна Козырева',status:'новая',topic:'Гостиная'}),
+ L({id:5,t:'2026-12-09T10:05',salon:'gk',name:'Екатерина В.',mgr:'Ирина Комарова',status:'новая',topic:'Кухня: модерн'}),
+ L({id:6,t:'2026-12-05T11:00',name:'Марина С.',mgr:'Наталия Писанка',status:'принял',took:'2026-12-05T11:10',topic:'Кухня: модерн'}),
+ L({id:7,t:'2026-12-08T13:00',kind:'замер',salon:'vo',name:'Ольга К.',addr:'СПб, В.О., 8 линия, 21',mgr:ADMIN,status:'новая',topic:'Замер кухни',parent:1}),
+ L({id:8,t:'2026-12-08T10:30',kind:'замер',salon:'mk',name:'Ирина М.',addr:'СПб, Московский пр., 12',mgr:ADMIN,status:'назначен',took:'2026-12-08T10:40',mdate:'2026-12-10T12:00',measurer:'Замерщик Николай',topic:'Замер гардеробной',parent:2}),
+ L({id:9,t:'2026-12-09T09:55',kind:'консультация',salon:'mk',name:'Анастасия Л.',mgr:'Лариса Помоз',status:'новая',topic:'Кухня: классика',visit:'2026-12-11T15:00',vtype:'демонстрация материалов'})]};save()}
+if(!S||!S.busy)seed();
+
+/* занятость */
+const busyOf=m=>S.busy.filter(b=>b.mgr===m.n);
+function isFree(m,st,en){if(!onShift(m,st))return false;const [h0,h1]=hoursOf(m,st);
+  const a=st.getHours()+st.getMinutes()/60,b=en.getHours()+en.getMinutes()/60;if(st.toDateString()!==en.toDateString()||a<h0||b>h1)return false;
+  return !busyOf(m).some(x=>new Date(x.s)<en&&new Date(x.e)>st)}
+function tiersOf(salon){const all=MGR.filter(m=>m.s===salon);return salon==='vo'?[['vo128',all.filter(m=>m.sec===128)],['vo114',all.filter(m=>m.sec===114)]]:[[salon,all]]}
+function pickFree(salon,st,en){for(const [key,pool] of tiersOf(salon)){const fr=pool.filter(m=>isFree(m,st,en));if(fr.length){const m=fr[S.rr[key]%fr.length];S.rr[key]++;return {m,key}}}return null}
+function pickNow(salon,d){const w=pickFree(salon,d,addM(d,15));if(w)return w.m.n;
+  for(const [key,pool] of tiersOf(salon)){const on=pool.filter(m=>onShift(m,d));if(on.length){const m=on[S.rr[key]%on.length];S.rr[key]++;return m.n}}return ''}
+function nearest(salon,st,dur){let t=new Date(st);for(let i=0;i<14*48;i++){t=addM(t,STEP);if(isFree2(salon,t,addM(t,dur)))return t}return null}
+function isFree2(salon,st,en){return tiersOf(salon).some(([k,pool])=>pool.some(m=>isFree(m,st,en)))}
+function newLead(o){const d=nowD();const id=++S.seq;const r=L(Object.assign({id,t:d.toISOString()},o));S.list.push(r);save();return r}
+
+function roles(){const o=[];MGR.forEach(m=>o.push(['m:'+m.n,'Менеджер: '+m.n+' ('+SALONS[m.s]+(m.sec?', секция '+m.sec:'')+')']));
+ Object.keys(SALONS).forEach(k=>o.push(['a:'+k,'Юлия, администратор: замеры '+SALONS[k]]));o.push(['boss','Елена (управляет), заказчица Инна']);return o}
+$('#role').innerHTML=roles().map(r=>`<option value="${e(r[0])}">${e(r[1])}</option>`).join('');$('#role').value='m:Инна Козырева';
+let tab='';const role=()=>$('#role').value;
+function tabsFor(){const r=role();if(r==='boss')return[['panel','Менеджеры: занятость и заявки'],['all','Все заявки'],['busy','Занять время / график дня'],['stat','Итоги'],['stale','Зависшие'],['sched','График смен'],['sim','Новая заявка (имитация сайта)']];return[['me',r[0]==='a'?'Замеры':'Мои заявки']]}
+function render(){const T=tabsFor();if(!T.find(t=>t[0]===tab))tab=T[0][0];
+ $('#tabs').innerHTML=T.length>1?T.map(t=>`<button class="${t[0]===tab?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join(''):'';
+ const r=role();$('#rolenote').textContent=r==='boss'?'Видит все заявки, занятость, итоги и график. Сигналы о просрочках приходят Елене. Сергей подключается только на время отпуска Юлии.':r[0]==='m'?'Видит только свои заявки. Чужих заявок и итогов нет.':'Видит только записи на замер.';
+ const V={me:r[0]==='a'?vAdmin:vMgr,panel:vPanel,all:vAll,busy:vBusy,stat:vStat,stale:vStale,sched:vSched,sim:vSim};$('#view').innerHTML=V[tab]();}
+$('#tabs').onclick=ev=>{if(ev.target.dataset.t){tab=ev.target.dataset.t;render()}};
+$('#role').onchange=()=>{tab='';render()};$('#now').onchange=render;
+$('#reset').onclick=()=>{if(confirm('Сбросить демо?')){seed();render()}};
+
+const open=new Set();
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,now=nowD();
+ if(a==='busy'){const me=role().slice(2),h=(nDur||+b.dataset.m)/60;nDur=0;S.busy.push({mgr:me,s:now.toISOString(),e:addM(now,h*60).toISOString(),kind:b.dataset.k||'клиент (вручную)',manual:true});save();render();return}
+ if(a==='gday'){gDay=b.dataset.d;gPick=null;gDur=0;render();return}
+ if(a==='gcell'){gPick=+b.dataset.h;render();return}
+ if(a==='gdur'){gDur=gDur===+b.dataset.m?0:+b.dataset.m;render();return}
+ if(a==='ndur'){nDur=nDur===+b.dataset.m?0:+b.dataset.m;render();return}
+ if(a==='gcancel'){gPick=null;gDur=0;render();return}
+ if(a==='gdel'){const me=role().slice(2),h=+b.dataset.h,st=new Date(gDay+'T'+String(h).padStart(2,'0')+':00'),en=addM(st,60);const i=S.busy.findIndex(x=>x.mgr===me&&x.manual&&new Date(x.s)<en&&new Date(x.e)>st);if(i>=0)S.busy.splice(i,1);save();render();return}
+ if(a==='gtype'){const me=role().slice(2),m=MGR.find(x=>x.n===me),st=new Date(gDay+'T'+String(gPick).padStart(2,'0')+':00');let en=addM(st,gDur||+b.dataset.m);const close=new Date(gDay+'T'+String(HOURS[m.s][1]).padStart(2,'0')+':00');if(en>close)en=close;
+   const nxt=busyOf(m).filter(x=>new Date(x.s)>st).map(x=>new Date(x.s)).sort((p,q)=>p-q)[0];if(nxt&&nxt<en)en=nxt;
+   if(en<=st){alert('На это время уже есть запись');return}
+   const f=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');
+   S.busy.push({mgr:me,s:f(st),e:f(en),kind:b.dataset.k,manual:true});gPick=null;gDur=0;save();render();return}
+ if(a==='conf'){S.conf=S.conf||{};S.conf[role().slice(2)+'|'+ymd(addM(now,1440))]='ok';save();render();return}
+ if(a==='late'){const me=role().slice(2),m=MGR.find(x=>x.n===me),tm=addM(now,1440),k=ymd(tm),h0=HOURS[m.s][0];S.conf=S.conf||{};S.conf[me+'|'+k]='late';
+   S.busy.push({mgr:me,s:k+'T'+String(h0).padStart(2,'0')+':00',e:k+'T'+String(+b.dataset.h).padStart(2,'0')+':00',kind:'опаздывает'});save();render();return}
+ if(a==='cant'){const me=role().slice(2),k=ymd(addM(now,1440));S.req=S.req||[];if(!S.req.some(x=>x.date===k&&x.from===me)){S.req.push({id:Date.now(),date:k,from:me,to:''});S.conf=S.conf||{};S.conf[me+'|'+k]='cant'}save();render();return}
+ if(a==='swap'){const x=S.req.find(r=>r.id===+b.dataset.id);if(x&&!x.to){x.to=role().slice(2);S.swaps=S.swaps||[];S.swaps.push({date:x.date,from:x.from,to:x.to})}save();render();return}
+ if(a==='hrs'){const n=b.dataset.n,dd=b.dataset.d,m=MGR.find(x=>x.n===n);const cur=hoursOf(m,new Date(2026,11,+dd));
+   const v=prompt('Часы работы: '+n+', '+dd+' декабря. Например 12-18. Пусто: по салону.',cur[0]+'-'+cur[1]);if(v===null)return;S.hrs=S.hrs||{};
+   const mm=v.match(/^\s*(\d{1,2})\s*[-–]\s*(\d{1,2})\s*$/);if(!v.trim())delete S.hrs[n+'|'+dd];else if(mm&&+mm[1]<+mm[2]&&+mm[2]<=24)S.hrs[n+'|'+dd]=[+mm[1],+mm[2]];else{alert('Напишите так: 12-18');return}save();render();return}
+ if(a==='pass'){const id=+b.dataset.id,r=S.list.find(x=>x.id===id),d=nowD();let to=null;
+   for(const [k,pool] of tiersOf(r.salon)){const c=pool.filter(m=>m.n!==r.mgr&&isFree(m,d,addM(d,15)));if(c.length){to=c[0].n;break}}
+   if(!to)for(const [k,pool] of tiersOf(r.salon)){const c=pool.filter(m=>m.n!==r.mgr&&onShift(m,d));if(c.length){to=c[0].n;break}}
+   if(!to){alert('В салоне больше никого нет на смене. Заявка остаётся у вас, Елена получит сигнал.');return}
+   r.mgr=to;r.t=d.toISOString();save();render();alert('Заявка передана: '+to+'. Ей пришло уведомление.');return}
+ if(a==='addbusy'){const g=n=>{const el=document.querySelector(`[data-f="${n}"]`);return el?el.value:''};
+   const who=g('bw')||role().slice(2),dt=g('bd'),f=g('bf'),t=g('bt'),why=g('bk')||'занята';
+   if(!dt||!f||!t||f>=t){alert('Укажите день и время «с» раньше времени «до»');return}
+   S.busy.push({mgr:who,s:dt+'T'+f,e:dt+'T'+t,kind:why});save();render();return}
+ if(a==='delbusy'){S.busy.splice(+b.dataset.i,1);save();render();return}
+ if(a==='lunch'){const me=role().slice(2),h=nDur||+b.dataset.m;nDur=0;S.busy.push({mgr:me,s:now.toISOString(),e:addM(now,h).toISOString(),kind:'обед',manual:true});save();render();return}
+ if(a==='free'){const me=role().slice(2);S.busy.forEach(x=>{if(x.mgr===me&&x.manual&&new Date(x.s)<=now&&new Date(x.e)>now)x.e=now.toISOString()});save();render();return}
+ const id=+b.dataset.id,r=S.list.find(x=>x.id===id),ni=now.toISOString();
+ const val=n=>{const el=document.querySelector(`[data-f="${n}${id}"]`);return el?el.value:''};
+ if(a==='take'){r.status='принял';r.took=ni}
+ else if(a==='call'){r.status='дозвонилась'}
+ else if(a==='came'){r.status='пришёл'}
+ else if(a==='noshow'){r.status='не пришёл';r.reason='Не пришёл на консультацию';r.closed=ni}
+ else if(a==='openform'){const k=b.dataset.k;open.clear();open.add(k+id);render();return}
+ else if(a==='contract'){const s=+val('sum');if(!s){alert('Введите сумму');return}r.status='договор';r.sum=s;r.closed=ni;open.clear()}
+ else if(a==='refuse'){r.status='отказ';r.reason=val('reason');r.closed=ni;open.clear()}
+ else if(a==='measure'){const ad=val('addr'),dt=val('date');if(!ad){alert('Введите адрес');return}
+   r.status='замер записан';newLead({kind:'замер',salon:r.salon,name:r.name,phone:r.phone,addr:ad,mdate:dt,mgr:ADMIN,topic:'Замер: '+r.topic,parent:r.id});open.clear()}
+ else if(a==='assign'){const dt=val('mdate'),w=val('who');if(!dt){alert('Укажите день замера');return}r.status='назначен';r.mdate=dt;r.measurer=w||'Замерщик (не указан)'}
+ else if(a==='done'){r.status='выполнен';r.closed=ni}
+ save();render()});
+
+function planForm(who){const d=nowD().toISOString().slice(0,10);
+ return`<div class="card"><b>Занять время заранее</b> <span class="note">(опаздываю, еду на замер, личное дело). В это время записи и заявки к ${who?'ней':'вам'} не идут.</span>
+ <div class="row" style="margin-top:8px">${who?`<label>Кто<select data-f="bw">${MGR.map(m=>`<option>${e(m.n)}</option>`).join('')}</select></label>`:''}
+ <label>День<input type="date" data-f="bd" value="${d}"></label><label>С<input type="time" data-f="bf" value="10:00"></label><label>До<input type="time" data-f="bt" value="12:00"></label>
+ <label>Причина<select data-f="bk"><option>опаздывает</option><option>вне салона</option><option>личное</option><option>замер</option><option>другое</option></select></label>
+ <button class="btn" data-a="addbusy">Занять</button></div></div>`}
+const KEEP=['проект','демонстрация материалов','обед','клиент (вручную)'];
+const dayLbl=d=>{const a=new Date(d),n=nowD();return a.toDateString()===n.toDateString()?'сегодня':a.toDateString()===addM(n,1440).toDateString()?'завтра':a.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})};
+function agenda(me){const n=nowD();const it=S.busy.map((x,i)=>[x,i]).filter(([x])=>x.mgr===me&&new Date(x.e)>n).sort((a,b)=>new Date(a[0].s)-new Date(b[0].s));
+ return`<div class="card"><b>Моё расписание (что занято и когда)</b>${it.length?`<table style="margin-top:6px">${it.map(([x,i])=>`<tr><td><b>${dayLbl(x.s)}</b></td><td><b>${fmtT(x.s)} - ${fmtT(x.e)}</b></td><td>${e(x.kind)}</td><td>${'lead' in x?'<span class="note">запись клиента</span>':`<button class="btn red" data-a="delbusy" data-i="${i}">Убрать</button>`}</td></tr>`).join('')}</table>`:'<p class="note">Ничего не занято. Вы свободны в рабочие часы.</p>'}</div>`}
+let gDay=null,gPick=null,gDur=0,nDur=0;
+const DURS=[[30,'30 мин'],[60,'1 ч'],[120,'2 ч'],[180,'3 ч'],[240,'4 ч'],[300,'5 ч']];
+const durRow=(cur,act)=>`<div class="acts">${DURS.map(d=>`<button class="btn ${cur===d[0]?'':'sec'}" style="padding:9px 12px" data-a="${act}" data-m="${d[0]}">${d[1]}</button>`).join('')}</div>`;
+const TYPES=[['проект','Консультация: проект',180],['демонстрация материалов','Консультация: показ материалов',60],['замер','Замер (выезд)',180],['обед','Обед',60],['другое','Другое',60]];
+function dayGrid(me){const now=nowD(),m=MGR.find(x=>x.n===me);if(!gDay||gDay<ymd(now))gDay=ymd(now);
+ const days=Array.from({length:7},(_,i)=>addM(now,i*1440));const [h0,h1]=HOURS[m.s];
+ const btn=days.map((d,i)=>`<button class="btn ${ymd(d)===gDay?'':'sec'}" style="padding:8px 10px" data-a="gday" data-d="${ymd(d)}">${i===0?'Сегодня':i===1?'Завтра':d.toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' '+['вс','пн','вт','ср','чт','пт','сб'][d.getDay()]}</button>`).join(' ');
+ const dd=new Date(gDay+'T12:00');const cells=[];
+ for(let h=h0;h<h1;h++){const st=new Date(gDay+'T'+String(h).padStart(2,'0')+':00'),en=addM(st,60);const hh=hoursOf(m,st);let cls='free',lab='свободна',act='data-a="gcell" data-h="'+h+'"';
+  if(!onShift(m,st)||h<hh[0]||h+1>hh[1]){cls='off';lab='не работает';act=''}
+  else{const x=busyOf(m).find(y=>new Date(y.s)<en&&new Date(y.e)>st);if(x){cls=x.kind==='обед'?'lunch':'busy';lab=x.kind==='демонстрация материалов'?'показ':x.kind;act=x.manual?'data-a="gdel" data-h="'+h+'"':''}}
+  if(gPick===h&&cls==='free')cls+=' pick';
+  cells.push(`<button class="hrc ${cls}" ${act}${act?'':' disabled'}><b>${h}:00</b><br><small>${e(lab)}</small></button>`)}
+ const ch=gPick!==null?`<div class="card" style="background:#fff8ee;border:2px solid var(--acc);margin:10px 0 0"><b style="font-size:16px">С ${gPick}:00. На сколько?</b><div class="note">Если не выбрать, поставится обычное время.</div>${durRow(gDur,'gdur')}<b style="font-size:16px;display:block;margin-top:10px">Чем заняты?</b><div class="tp">${TYPES.map(t=>`<button class="btn" data-a="gtype" data-k="${t[0]}" data-m="${t[2]}">${t[1]}<br><small>${gDur?gDur/60+' ч':'обычно '+t[2]/60+' ч'}</small></button>`).join('')}</div><button class="btn sec" data-a="gcancel" style="margin-top:8px">Отмена</button></div>`:'';
+ return`<div class="card"><b>Моё расписание: нажмите на свободный час</b><div class="acts" style="margin:8px 0">${btn}</div>
+ <div class="note" style="margin-bottom:6px">${dd.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}. Зелёный свободна. Нажмите на час и выберите, чем заняты. Чтобы убрать, нажмите на оранжевый час. Записи клиентов с сайта (серые подписи) убрать нельзя.</div>
+ <div class="hgrid">${cells.join('')}</div>${ch}</div>`}
+function busyPanel(me){const now=nowD(),m=MGR.find(x=>x.n===me);const cur=S.busy.find(x=>x.mgr===me&&new Date(x.s)<=now&&new Date(x.e)>now);
+ const st=!onShift(m,now)?'<span class="tag">сегодня не на смене</span>':cur?`<span class="tag warn">занята до ${fmtT(cur.e)} (${cur.kind})</span>`:'<span class="tag good">свободна</span>';
+ return `<div class="card"><b>Сейчас:</b> ${st}
+ <div class="note" style="margin-top:6px">Клиент пришёл без записи? Выберите, на сколько (или оставьте обычное время), и нажмите, чем заняты:</div>${durRow(nDur,'ndur')}
+ <div class="acts"><button class="btn" data-a="busy" data-k="демонстрация материалов" data-m="60">Показываю материалы<br><small>${nDur?nDur/60+' ч':'обычно 1 ч'}</small></button><button class="btn" data-a="busy" data-k="проект" data-m="180">Делаю проект<br><small>${nDur?nDur/60+' ч':'обычно 3 ч'}</small></button><button class="btn sec" data-a="lunch" data-m="60">Обед<br><small>${nDur?nDur/60+' ч':'обычно 1 ч'}</small></button><button class="btn sec" data-a="free">Свободна</button></div></div>`}
+function tomorrowCards(me){const now=nowD(),m=MGR.find(x=>x.n===me),tm=addM(now,1440),k=ymd(tm);const dl=tm.toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'long'});let out='';
+ if(onShift(m,tm)||(S.conf&&S.conf[me+'|'+k]==='cant')){const c=S.conf&&S.conf[me+'|'+k];
+  out+=`<div class="card" style="border:2px solid var(--acc)"><b style="font-size:17px">Завтра, ${dl}</b><br><span class="note">Ваша смена в салоне. Ответьте до 21:00.</span>`+
+  (c==='ok'?'<p class="tag good" style="font-size:15px;padding:8px 12px">Подтверждено: весь день в салоне</p>':c==='late'?'<p class="tag warn" style="font-size:15px;padding:8px 12px">Опаздываете: время занято, заявки в это время не идут</p>':c==='cant'?'<p class="tag late" style="font-size:15px;padding:8px 12px">Ищем замену. Вам не нужно ничего делать</p>':
+  `<div class="acts"><button class="btn big" data-a="conf" style="width:100%">Выйду на весь день</button></div>
+   <div class="note" style="margin-top:8px">Опоздаю, приду к:</div><div class="acts">${[11,12,13,14].map(h=>`<button class="btn sec" data-a="late" data-h="${h}">${h}:00</button>`).join('')}</div>
+   <div class="acts"><button class="btn red" data-a="cant" style="width:100%">Не смогу выйти</button></div>`)+'</div>'}
+ (S.req||[]).filter(x=>!x.to&&x.from!==me&&!onShift(m,new Date(x.date+'T12:00'))).forEach(x=>{const f=MGR.find(y=>y.n===x.from);out+=`<div class="card" style="border:2px solid #d99"><b style="font-size:17px">Нужна замена</b><br>${new Date(x.date+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}, ${SALONS[f.s]}. У вас в этот день выходной.<div class="acts"><button class="btn big" data-a="swap" data-id="${x.id}" style="width:100%">Выйду</button></div><small>Кто первая нажмёт, тому смена.</small></div>`});
+ (S.req||[]).filter(x=>x.to===me).forEach(x=>{out+=`<div class="card good">Вы выходите ${new Date(x.date+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})} вместо ${e(x.from)}. График обновлён.</div>`});
+ return out}
+function vMgr(){const me=role().slice(2),now=nowD();const mine=S.list.filter(r=>(r.kind==='заявка'||r.kind==='консультация')&&r.mgr===me);
+ const fresh=mine.filter(r=>r.status==='новая'),act=mine.filter(r=>!['новая','договор','отказ','не пришёл'].includes(r.status)),done=mine.filter(r=>['договор','отказ','не пришёл'].includes(r.status));
+ const tgc=r=>`<div class="tg"><b>${r.kind==='консультация'?'Запись в салон':'Новая заявка'} №${r.id}</b><br>${e(r.topic)}, ${SALONS[r.salon]}${r.visit?'<br><b>Когда: '+fmt(r.visit)+' ('+r.vtype+')</b>':''}<br><small>${fmt(r.t)}${mins(new Date(r.t),now)>T_ACCEPT?' (ждёт '+mins(new Date(r.t),now)+' мин)':''}</small>
+  <div class="acts"><button class="btn big" data-a="take" data-id="${r.id}">Принял</button><button class="btn sec" data-a="pass" data-id="${r.id}">Занята, передать свободной</button></div><small>Имя и телефон появятся после кнопки.</small></div>`;
+ const form=(k,r)=>{if(!open.has(k+r.id))return'';
+  if(k==='c')return`<div class="row" style="margin-top:10px"><label>Сумма договора, ₽<input type="number" data-f="sum${r.id}" min="0" step="1000"></label><button class="btn" data-a="contract" data-id="${r.id}">Сохранить</button></div>`;
+  if(k==='r')return`<div class="row" style="margin-top:10px"><label>Причина<select data-f="reason${r.id}">${REASONS.map(x=>`<option>${x}</option>`).join('')}</select></label><button class="btn red" data-a="refuse" data-id="${r.id}">Закрыть отказом</button></div>`;
+  if(k==='m')return`<div class="row" style="margin-top:10px"><label>Адрес замера<input data-f="addr${r.id}" placeholder="улица, дом, квартира"></label><label>Желаемый день<input type="datetime-local" data-f="date${r.id}"></label><button class="btn" data-a="measure" data-id="${r.id}">Отправить администратору</button></div>`;return''};
+ const ac=r=>`<div class="card"><b>№${r.id} ${e(r.name)}</b> <span class="tag">${r.status}</span>${r.kind==='консультация'?' <span class="tag warn">'+r.vtype+' '+fmt(r.visit)+'</span>':''}<br>${e(r.phone)} · ${e(r.topic)} <span class="note">· ${SALONS[r.salon]}</span>
+  <div class="acts">${r.kind==='консультация'&&r.status!=='пришёл'?`<button class="btn sec" data-a="came" data-id="${r.id}">Клиент пришёл</button><button class="btn red" data-a="noshow" data-id="${r.id}">Не пришёл</button>`:''}<button class="btn sec" data-a="call" data-id="${r.id}">Дозвонилась</button><button class="btn sec" data-a="openform" data-k="m" data-id="${r.id}">Записала на замер</button><button class="btn" data-a="openform" data-k="c" data-id="${r.id}">Договор</button><button class="btn red" data-a="openform" data-k="r" data-id="${r.id}">Отказ</button></div>${form('m',r)}${form('c',r)}${form('r',r)}</div>`;
+ return tomorrowCards(me)+busyPanel(me)+dayGrid(me)+agenda(me)+`<div class="grid"><div><h3>Пришло в Telegram (${fresh.length})</h3>${fresh.map(tgc).join('')||'<p class="note">Новых нет.</p>'}</div>
+ <div><h3>В работе (${act.length})</h3>${act.map(ac).join('')||'<p class="note">Нет заявок в работе.</p>'}</div></div>
+ <p class="note">Закрыто: ${done.length}. ${done.map(r=>`№${r.id} ${r.status}`).join(', ')}</p>`}
+
+function vAdmin(){const list=S.list.filter(r=>r.kind==='замер');
+ const item=r=>`<div class="card"><b>Замер №${r.id}</b> <span class="tag">${r.status}</span> <span class="note">${SALONS[r.salon]}</span><br>${r.status==='новая'?'<span class="note">Имя и телефон после кнопки «Принял»</span>':e(r.name)+', '+e(r.phone)}<br>${e(r.topic)} · ${e(r.addr)}${r.mdate?'<br>День: '+fmt(r.mdate):''}${r.measurer?' · '+e(r.measurer):''}
+ <div class="acts">${r.status==='новая'?`<button class="btn big" data-a="take" data-id="${r.id}">Принял</button>`:''}
+ ${r.status==='принял'?`<div class="row"><label>День замера<input type="datetime-local" data-f="mdate${r.id}"></label><label>Замерщик<input data-f="who${r.id}" placeholder="кто поедет"></label><button class="btn" data-a="assign" data-id="${r.id}">Назначил</button></div>`:''}
+ ${r.status==='назначен'?`<button class="btn" data-a="done" data-id="${r.id}">Замер выполнен</button>`:''}</div></div>`;
+ return`<h3>Записи на замер (все салоны)</h3><p class="note">Замерщики не в штате: администратор сам назначает день и человека. Ответственный: ${ADMIN}. Если её нет (отпуск), её замеры берёт Сергей.</p><div class="grid">${list.map(item).join('')||'<p class="note">Нет записей.</p>'}</div>`}
+
+function vAll(){const now=nowD();const rows=[...S.list].sort((a,b)=>new Date(b.t)-new Date(a.t)).map(r=>{
+ const wait=r.status==='новая'?mins(new Date(r.t),now):0,l=wait>T_PASS?'late':wait>T_ACCEPT?'warn':'';
+ return`<tr class="${l}"><td>${r.id}</td><td>${fmt(r.t)}</td><td>${r.kind}${r.visit?'<br><span class="note">'+fmt(r.visit)+'</span>':''}</td><td>${SALONS[r.salon]}</td><td>${e(r.name)}</td><td>${e(r.topic)}</td><td>${e(r.mgr||'нет смены')}</td><td><span class="tag">${r.status}</span>${wait?`<br><span class="note">ждёт ${wait} мин</span>`:''}</td><td>${r.sum?(+r.sum).toLocaleString('ru-RU'):''}${e(r.reason)}</td></tr>`}).join('');
+ return`<div class="card" style="overflow:auto"><p class="note">Жёлтое: без «Принял» дольше ${T_ACCEPT} мин. Красное: дольше ${T_PASS} мин (заявка передаётся следующему и приходит вам).</p><table><tr><th>№</th><th>Когда</th><th>Вид</th><th>Салон</th><th>Клиент</th><th>Что</th><th>Исполнитель</th><th>Статус</th><th>Сумма или причина</th></tr>${rows}</table></div>`}
+
+function vBusy(){const d=nowD();const y=d.getFullYear(),mo=d.getMonth(),dd=d.getDate();
+ const block=salon=>{const [h0,h1]=HOURS[salon];const cols=[];for(let t=h0*60;t<h1*60;t+=STEP)cols.push(t);
+  const head='<tr><th></th>'+cols.map(t=>`<th>${t%60===0?t/60:''}</th>`).join('')+'</tr>';
+  const rows=MGR.filter(m=>m.s===salon).map(m=>{const cells=cols.map(t=>{const st=new Date(y,mo,dd,0,t),en=addM(st,STEP);
+    const hh=hoursOf(m,st);if(!onShift(m,st)||t<hh[0]*60||t+STEP>hh[1]*60)return'<td class="off" title="не на смене"></td>';const b=busyOf(m).find(x=>new Date(x.s)<en&&new Date(x.e)>st);
+    return b?`<td class="${b.kind==='обед'?'lunch':'busy'}" title="${e(b.kind)} до ${fmtT(b.e)}"></td>`:'<td class="free" title="свободна"></td>'}).join('');
+   const cur=busyOf(m).find(x=>new Date(x.s)<=d&&new Date(x.e)>d);
+   const now_=!onShift(m,d)?'<span class="tag">не на смене</span>':cur?(cur.kind==='обед'?`<span class="tag" style="background:#cfe2f7">обед до ${fmtT(cur.e)}</span>`:`<span class="tag warn">занята до ${fmtT(cur.e)}</span>`):'<span class="tag good">свободна</span>';
+   return`<tr><td class="name"><b>${e(m.n)}</b>${m.sec?' <span class="note">секция '+m.sec+'</span>':''}<br>${now_}</td>${cells}</tr>`}).join('');
+  return`<div class="card" style="overflow:auto"><h3>${SALONS[salon]} <span class="note">· ${h0}:00-${h1}:00</span></h3><table class="tl">${head}${rows}</table></div>`};
+ const planned=S.busy.map((x,i)=>[x,i]).filter(([x])=>!['проект','демонстрация материалов','обед','клиент (вручную)','занята (вручную)'].includes(x.kind)&&new Date(x.e)>d);
+ const pl=planned.length?`<div class="card"><b>Занято заранее</b><table>${planned.map(([x,i])=>`<tr><td>${e(x.mgr)}</td><td>${fmt(x.s)} - ${fmtT(x.e)}</td><td>${e(x.kind)}</td><td><button class="btn red" data-a="delbusy" data-i="${i}">Убрать</button></td></tr>`).join('')}</table></div>`:'';
+ return planForm(true)+pl+`<p class="note">День: ${d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}. Зелёный свободна, оранжевый занята (клиент, проект, демонстрация), синий обед, серый не на смене. Под именем видно, кто в эту минуту свободна. Наведи на клетку, чтобы увидеть, чем занята.</p>`+Object.keys(SALONS).map(block).join('')}
+
+function vPanel(){const d=nowD(),y=d.getFullYear(),mo=d.getMonth(),dd=d.getDate();const same=x=>new Date(x).toDateString()===d.toDateString();
+ const sal=salon=>{const [h0,h1]=HOURS[salon];const cols=[];for(let t=h0*60;t<h1*60;t+=STEP)cols.push(t);
+  const head='<tr><th>Менеджер</th><th>Сейчас</th><th>Заявок сегодня</th><th>Приняла</th><th>Ждут «Принял»</th><th>В работе</th><th>Ср. время до «Принял»</th><th>Договоров</th>'+cols.map(t=>`<th class="hh">${t%60===0?t/60:''}</th>`).join('')+'</tr>';
+  const rows=MGR.filter(m=>m.s===salon).map(m=>{const ls=S.list.filter(r=>(r.kind==='заявка'||r.kind==='консультация')&&r.mgr===m.n);
+   const today=ls.filter(r=>same(r.t)),took=ls.filter(r=>r.took),waitN=ls.filter(r=>r.status==='новая'),late=waitN.filter(r=>mins(new Date(r.t),d)>T_PASS),
+   work=ls.filter(r=>['принял','дозвонилась','замер записан','пришёл'].includes(r.status)),w=took.map(r=>mins(new Date(r.t),new Date(r.took))),avg=w.length?Math.round(w.reduce((a,b)=>a+b,0)/w.length)+' мин':'—';
+   const cur=busyOf(m).find(x=>new Date(x.s)<=d&&new Date(x.e)>d);
+   const st=!onShift(m,d)?'<span class="tag">не на смене</span>':cur?(cur.kind==='обед'?`<span class="tag" style="background:#cfe2f7">обед до ${fmtT(cur.e)}</span>`:`<span class="tag warn">занята до ${fmtT(cur.e)}</span>`):'<span class="tag good">свободна</span>';
+   const cells=cols.map(t=>{const s0=new Date(y,mo,dd,0,t),e0=addM(s0,STEP),hh=hoursOf(m,s0);if(!onShift(m,s0)||t<hh[0]*60||t+STEP>hh[1]*60)return'<td class="off"></td>';const b=busyOf(m).find(x=>new Date(x.s)<e0&&new Date(x.e)>s0);return b?`<td class="${b.kind==='обед'?'lunch':'busy'}" title="${e(b.kind)}"></td>`:'<td class="free"></td>'}).join('');
+   const td=busyOf(m).filter(x=>same(x.s)).sort((a,b)=>new Date(a.s)-new Date(b.s)).map(x=>`${fmtT(x.s)}-${fmtT(x.e)} ${e(x.kind)}`).join('<br>');
+   return`<tr class="${late.length?'late':''}"><td><b>${e(m.n)}</b>${m.sec?'<br><span class="note">секция '+m.sec+'</span>':''}</td><td>${st}${td?`<br><span class="note">${td}</span>`:''}</td><td>${today.length}</td><td>${took.length}</td><td>${waitN.length}${late.length?` <b>(просрочено ${late.length})</b>`:''}</td><td>${work.length}</td><td>${avg}</td><td>${ls.filter(r=>r.status==='договор').length}</td>${cells}</tr>`}).join('');
+  return`<div class="card" style="overflow:auto"><h3>${SALONS[salon]}</h3><table class="tl pn">${head}${rows}</table></div>`};
+ return`<p class="note">Одна таблица: чем занята каждая девочка сейчас и в течение дня (цветные клетки), и как она отрабатывает заявки. Красная строка: есть заявка без «Принял» дольше ${T_PASS} минут. День: ${d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}. Зелёный свободна, оранжевый занята, синий обед, серый не на смене.</p>`+Object.keys(SALONS).map(sal).join('')}
+function vStale(){const now=nowD();const a=S.list.filter(r=>(r.kind==='заявка'||r.kind==='консультация')&&['принял','дозвонилась','замер записан','пришёл'].includes(r.status)&&mins(new Date(r.took||r.t),now)>DAYS_STALE*1440);
+ const b=S.list.filter(r=>(r.kind==='заявка'||r.kind==='консультация')&&r.status==='новая'&&mins(new Date(r.t),now)>T_PASS);
+ const t=x=>x.map(r=>`<tr><td>№${r.id}</td><td>${e(r.name)}</td><td>${e(r.mgr)}</td><td>${SALONS[r.salon]}</td><td>${r.status}, с ${fmt(r.took||r.t)}</td></tr>`).join('')||'<tr><td class="note">нет</td></tr>';
+ return`<div class="card"><h3>Не приняли дольше ${T_PASS} минут</h3><table>${t(b)}</table></div><div class="card"><h3>Приняли, но нет итога больше ${DAYS_STALE} дней</h3><table>${t(a)}</table><p class="note">Бот в этом случае сам спрашивает менеджера «Что с заявкой?» с теми же кнопками.</p></div>`}
+function vStat(){const lead=S.list.filter(r=>r.kind==='заявка'||r.kind==='консультация');const by=f=>{const o={};lead.forEach(r=>{const k=f(r);(o[k]=o[k]||[]).push(r)});return o};
+ const row=(k,a)=>{const took=a.filter(r=>r.took);const w=took.map(r=>mins(new Date(r.t),new Date(r.took)));const avg=w.length?Math.round(w.reduce((x,y)=>x+y,0)/w.length)+' мин':'—';
+  const dog=a.filter(r=>r.status==='договор');const sum=dog.reduce((x,r)=>x+(+r.sum||0),0);const mz=S.list.filter(x=>x.kind==='замер'&&a.some(y=>y.id===x.parent)).length;
+  const cons=a.filter(r=>r.kind==='консультация'),came=cons.filter(r=>['пришёл','договор'].includes(r.status)||(r.status==='отказ'&&r.reason!=='Не пришёл на консультацию')).length;
+  return`<tr><td><b>${e(k)}</b></td><td>${a.length}</td><td>${took.length}</td><td>${avg}</td><td>${cons.length} / пришли ${came}</td><td>${mz}</td><td>${dog.length}</td><td>${a.filter(r=>r.status==='отказ').length}</td><td>${sum.toLocaleString('ru-RU')}</td></tr>`};
+ const th='<tr><th></th><th>Получила заявок</th><th>Приняла</th><th>Среднее время до «Принял»</th><th>Консультаций в салон</th><th>Замеров записано</th><th>Договоров</th><th>Отказов</th><th>Сумма, ₽</th></tr>';
+ const tot=lead.filter(r=>r.status==='договор').reduce((x,r)=>x+(+r.sum||0),0);const rs={};lead.filter(r=>r.reason).forEach(r=>rs[r.reason]=(rs[r.reason]||0)+1);
+ return`<div class="kpis"><div class="card kpi"><div class="note">Заявок</div><div class="big2">${lead.length}</div></div><div class="card kpi"><div class="note">Замеров</div><div class="big2">${S.list.filter(r=>r.kind==='замер').length}</div></div><div class="card kpi"><div class="note">Договоров</div><div class="big2">${lead.filter(r=>r.status==='договор').length}</div></div><div class="card kpi"><div class="note">Сумма продаж</div><div class="big2">${tot.toLocaleString('ru-RU')} ₽</div></div></div>
+ <div class="card" style="overflow:auto"><h3>По салонам</h3><table>${th}${Object.entries(by(r=>SALONS[r.salon])).map(([k,a])=>row(k,a)).join('')}</table></div>
+ <div class="card" style="overflow:auto"><h3>По менеджерам (видите только вы)</h3><table>${th}${Object.entries(by(r=>r.mgr||'без менеджера')).map(([k,a])=>row(k,a)).join('')}</table><p class="note">Сколько заявок получила каждая видно здесь: это ваш ответ на претензии, что одним дали больше.</p></div>
+ <div class="card"><h3>Причины отказов</h3>${Object.keys(rs).length?Object.entries(rs).map(([k,v])=>`<span class="tag">${e(k)}: ${v}</span> `).join(''):'<span class="note">пока нет</span>'}</div>`}
+function vSched(){const n=nowD(),y=n.getFullYear(),m=n.getMonth(),days=new Date(y,m+1,0).getDate(),wd=['вс','пн','вт','ср','чт','пт','сб'];
+ const head='<tr><th></th>'+Array.from({length:days},(_,i)=>{const d=new Date(y,m,i+1);return`<th class="${d.getDay()%6===0?'w':''}">${i+1}<br>${wd[d.getDay()]}</th>`}).join('')+'</tr>';
+ const body=MGR.map(g=>`<tr><td class="name"><b>${e(g.n)}</b><br><span class="note">${SALONS[g.s]}${g.sec?', секция '+g.sec:''}</span></td>`+Array.from({length:days},(_,i)=>{const dd=i+1;let c='',t='';if(y===2026&&m===11){if(g.off&&g.off.includes(dd)){c=g.vac&&g.vac.includes(dd)?'O':'N';t=c==='O'?'О':'Н'}else if(g.days&&g.days.includes(dd)){const h=hoursOf(g,new Date(2026,11,dd));c='R';t=h[0]+'–'+h[1]}else if(!g.days)t='?'}return`<td class="${c}" ${c==='R'?`data-a="hrs" data-n="${e(g.n)}" data-d="${dd}" style="cursor:pointer" title="Нажмите, чтобы изменить часы"`:''}>${t}</td>`}).join('')+'</tr>').join('');
+ return`<div class="card" style="overflow:auto"><p class="note">В клетке часы работы человека в этот день. Нажмите на клетку, чтобы изменить (например, 12-18; пусто возвращает часы салона). Программа ставит заявки и записи только в эти часы и только в свободное время. О отпуск, Н центр не работает, пусто выходной, ? график ещё не внесён.</p><table class="sch">${head}${body}</table></div>`}
+
+function vSim(){return`<div class="card"><h3>Имитация записи с сайта</h3>
+ <p class="note">Консультация занимает окно: проект 3 часа, демонстрация материалов 1 час. Запись идёт только в свободное окно. На Василеостровском сначала ищем в секции 128, если там нет свободных, то в секции 114. Попробуйте 9 декабря в 13:00 проект: Наталия занята, запись уйдёт в секцию 114.</p>
+ <form id="sim" class="row"><label>Что выбрал клиент<select name="kind"><option value="заявка">Обратный звонок</option><option value="консультация">Консультация в салоне</option><option value="замер">Замер</option></select></label>
+ <label>Вид консультации<select name="vtype"><option value="демонстрация материалов">Демонстрация материалов (1 час)</option><option value="проект">Проект (до 3 часов)</option></select></label>
+ <label>День и время<input type="datetime-local" name="when" value="2026-12-09T13:00"></label><label>Адрес (для замера)<input name="addr" placeholder="улица, дом"></label>
+ <label>Салон<select name="salon">${Object.entries(SALONS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label>Тема<select name="topic">${TOPICS.map(t=>`<option>${t}</option>`).join('')}</select></label><label>Имя<input name="name" value="Тест Клиент"></label><button class="btn">Отправить</button></form><p id="simres" class="note"></p></div>`}
+document.addEventListener('submit',ev=>{if(ev.target.id!=='sim')return;ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target));let msg='';
+ if(f.kind==='замер'){newLead({kind:'замер',salon:f.salon,topic:'Замер: '+f.topic,name:f.name,addr:f.addr||'не указан',mdate:f.when,mgr:ADMIN});msg='Запись на замер ушла: '+ADMIN+'.'}
+ else if(f.kind==='консультация'){const st=new Date(f.when),dur=VISITS[f.vtype],en=addM(st,dur);const w=pickFree(f.salon,st,en);
+  if(w){S.busy.push({mgr:w.m.n,s:st.toISOString(),e:en.toISOString(),kind:f.vtype,lead:S.seq+1});newLead({kind:'консультация',salon:f.salon,topic:f.topic,name:f.name,mgr:w.m.n,visit:st.toISOString(),vtype:f.vtype});
+   msg=`Записано на ${fmt(st)}-${fmtT(en)} (${f.vtype}). Ведёт: ${w.m.n}${f.salon==='vo'?(w.m.sec===114?', секция 114: в секции 128 на это время нет свободных':', секция 128'):''}.`}
+  else{const nx=nearest(f.salon,st,dur);msg=`На ${fmt(st)} в салоне «${SALONS[f.salon]}» нет свободных окон.`+(nx?` Ближайшее свободное время: ${fmt(nx)}. Клиенту предлагается оно.`:' Свободных окон ближайшие две недели нет, запись уходит Елене.')}}
+ else{const mgr=pickNow(f.salon,nowD());newLead({salon:f.salon,topic:f.topic,name:f.name,mgr});msg=mgr?`Заявка ушла: ${mgr}.`:`В салоне «${SALONS[f.salon]}» сегодня никого нет на смене. Заявка ждёт, вам и Юлии придёт уведомление.`}
+ save();render();$('#simres').textContent=msg});
+render();
+</script></body></html>
