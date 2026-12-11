@@ -139,7 +139,7 @@
   var form = $('#lead');
   $$('[data-topic]').forEach(function (a) {
     a.addEventListener('click', function () {
-      var t = a.dataset.topic, sel = form.topic;
+      if (!form) return; var t = a.dataset.topic, sel = form.topic;
       if (![].some.call(sel.options, function (o) { return o.text === t; })) sel.add(new Option(t, t));
       sel.value = t;
     });
@@ -147,6 +147,8 @@
   // Переход со страницы каталога: index.html?topic=Кухня Юста#request
   var qt = new URLSearchParams(location.search).get('topic');
   if (qt && form) { var sl = form.topic; if (![].some.call(sl.options, function (o) { return o.text === qt; })) sl.add(new Option(qt, qt)); sl.value = qt; }
+  // Модель, выбранная на странице каталога, отмечается среди «понравившихся»; можно добавить ещё
+  if (qt && form) { var mm = qt.replace(/^Кухня\s+/, ''); [].forEach.call(form.querySelectorAll('input[name="models"]'), function (c) { if (c.value === mm) c.checked = true; }); }
   // Скидка на первом экране крутится барабаном до нужной цифры
   $$('.offer.first .deal-num b').forEach(function (el) {
     var txt = el.textContent.trim(); if (!/^\d+$/.test(txt)) return;
@@ -160,7 +162,7 @@
     });
   });
 
-  $$('[data-salon]').forEach(function (a) { a.addEventListener('click', function () { form.salon.value = a.dataset.salon; }); });
+  $$('[data-salon]').forEach(function (a) { a.addEventListener('click', function () { if (form) form.salon.value = a.dataset.salon; }); });
 
   // Откуда пришёл человек (реклама, поиск), запоминаем на время визита
   var q = new URLSearchParams(location.search), src = {};
@@ -172,7 +174,7 @@
 
   // Заявка. Пока это показ: никуда не отправляется.
   var status = $('#status');
-  form.addEventListener('submit', function (ev) {
+  if (form) form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     status.className = ''; status.textContent = '';
     if (form.website.value) return;
@@ -184,6 +186,26 @@
     console.log('Демо: заявка проверена, но не отправлена', Object.fromEntries(data));
     status.className = 'ok';
     status.textContent = 'Демо-режим: заявка проверена, пока никуда не отправляется.';
+  });
+})();
+
+/* Запись на замер: имя, телефон, адрес, желаемая дата и время. Пока демо: никуда не отправляется. */
+(function () {
+  var f = document.getElementById('measureForm'); if (!f) return;
+  var st = document.getElementById('mstatus');
+  var t = new Date(); t.setDate(t.getDate() + 1);
+  f.date.min = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  function bad(m) { st.className = 'err'; st.textContent = m; }
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault(); st.className = ''; st.textContent = '';
+    if (f.website.value) return;
+    if (!f.name.value.trim() || f.phone.value.replace(/\D/g, '').length < 10) return bad('Укажите имя и телефон.');
+    if (f.address.value.trim().length < 5) return bad('Укажите адрес, куда приехать на замер.');
+    if (!f.date.value || f.date.value < f.date.min) return bad('Выберите желаемую дату, начиная с завтрашнего дня.');
+    if (!f.agree.checked) return bad('Нужно согласие на обработку данных.');
+    var d = new FormData(f); d.delete('website'); d.append('kind', 'замер'); d.append('page', location.href); d.append('time', new Date().toISOString());
+    console.log('Демо: запись на замер проверена, но не отправлена', Object.fromEntries(d));
+    st.className = 'ok'; st.textContent = 'Демо-режим: запись проверена, пока никуда не отправляется.';
   });
 })();
 

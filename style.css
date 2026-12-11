@@ -1351,3 +1351,103 @@ a.top-city:hover .tc-full,a.top-city:hover .tc-short{text-decoration:underline;t
 #numbers .af-card b{font-size:clamp(24px,2.4vw,32px);margin-bottom:5px}
 #numbers .af-card>span{font-size:12.5px;line-height:1.38}
 @media(max-width:900px){#numbers .af-card{padding:10px 14px}#numbers .af-card b{font-size:24px}}
+
+/* Просмотр фото: при увеличении прячем стрелки и ленту, чтобы не мешали */
+.slb-zoomed .slb-th,.slb-zoomed .slb-p,.slb-zoomed .slb-n,.slb-zoomed .slb-bot{opacity:0;pointer-events:none}
+.slb-img{transition:none;transform-origin:center center}
+
+/* Запись на замер */
+#mstatus{margin:0;min-height:1.5em;font-size:15px}
+#mstatus.ok{color:#1d7a44}#mstatus.err{color:#b3261e}
+
+/* Цена «от» на карточках моделей и выбор нескольких моделей в заявке */
+.cp-price{margin:2px 0 10px;font:700 18px "Montserrat",sans-serif;color:#C65A22}.cp-price span{display:block;font:400 13px "Montserrat",sans-serif;color:#4c6478;margin-top:2px}
+.cp-pricenote{max-width:760px;margin:0 0 22px;color:#4c6478;font-size:14px;line-height:1.55}
+.models-pick{border:0;padding:0;margin:0;display:grid;gap:8px}.models-pick legend{padding:0;margin-bottom:8px;font-size:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;font-weight:500}.chip input{position:absolute;opacity:0;width:0;height:0}
+.chip span{padding:8px 14px;border:1.5px solid #c9d8e6;border-radius:999px;background:#fff;color:#083c65;font-size:14px;cursor:pointer;transition:.2s}
+.chip input:checked+span{background:#083c65;border-color:#083c65;color:#fff}
+.chip input:focus-visible+span{outline:2px solid #C65A22;outline-offset:2px}
+
+/* Подбор кухни */
+.qz[hidden]{display:none}
+.qz{position:fixed;inset:0;z-index:200;background:rgba(8,30,50,.72);display:flex;align-items:center;justify-content:center;padding:12px}
+.qz-box{position:relative;width:min(680px,100%);max-height:94vh;overflow:auto;background:#16253f;color:#fff;border-radius:18px;padding:0 0 22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.qz-x{position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;z-index:2;padding:6px 12px}
+.qz-top{padding:18px 56px 14px 24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.qz-t{display:block;font-size:14px;opacity:.75;margin-bottom:10px}
+.qz-bar{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden}.qz-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--terra2),var(--terra));transition:width .4s}
+.qz-body{padding:22px 24px 0}
+.qz-body h3{margin:0 0 10px;font:700 clamp(20px,4.5vw,26px)/1.25 "Montserrat",sans-serif}
+.qz-body p{margin:0 0 14px;line-height:1.55;opacity:.9}
+.qz-n{font-size:13px;opacity:.65!important;margin-bottom:6px!important}
+.qz-note{font-size:14px;opacity:.75!important}
+.qz-opts{display:grid;gap:10px;margin:16px 0}
+.qz-chips{display:flex;flex-wrap:wrap}
+.qz-o{font:500 16px "Montserrat",sans-serif;text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:.2s}
+.qz-chips .qz-o{padding:9px 16px;border-radius:999px;font-size:15px}
+.qz-o:hover{border-color:var(--terra2)}.qz-o.on{background:#fff;color:var(--navy);border-color:#fff}
+.qz-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.qz-back{background:none;border:0;color:#fff;opacity:.75;font:600 15px "Montserrat",sans-serif;cursor:pointer;padding:10px 0}
+.qz-f{display:grid;gap:12px;margin-top:14px}.qz-f label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.qz-f input:not([type=checkbox]){padding:13px 14px;border-radius:10px;border:0;font:16px "Montserrat",sans-serif}
+.qz-f .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.qz-f .check a{color:#fff}
+.qz-st{min-height:1.4em;margin:0!important;font-size:14px}.qz-st.err{color:#ffb4a8}
+@media(max-width:560px){.qz{padding:0;align-items:flex-end}.qz-box{border-radius:18px 18px 0 0;max-height:96vh}}
+
+/* Подбор: карточки с фото */
+.qz-grid{grid-template-columns:repeat(2,1fr)}
+.qz-card{position:relative;padding:0!important;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.qz-ph{display:block;aspect-ratio:3/2;overflow:hidden;background:#0c1c30}.qz-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.qz-card:hover .qz-ph img{transform:scale(1.05)}
+.qz-pl{display:block;padding:14px 14px 0;color:#fff}.qz-pl svg{width:100%;height:auto;display:block}
+.qz-tt{display:block;padding:10px 14px 0;font-weight:600}.qz-sub{display:block;padding:2px 14px 0;font-size:13px;opacity:.7;font-weight:400}
+.qz-card{padding-bottom:12px!important}
+.qz-ck{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:rgba(8,30,50,.55);border:2px solid #fff;display:flex;align-items:center;justify-content:center}
+.qz-o.on .qz-ck{background:var(--terra);border-color:var(--terra)}.qz-o.on .qz-ck:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.qz-plans .qz-ck{display:none}
+.qz-card.on{background:#fff;color:var(--navy);box-shadow:0 0 0 3px var(--terra)}.qz-card.on .qz-pl{color:var(--navy)}
+.qz-plans{grid-template-columns:repeat(3,1fr)}
+@media(min-width:700px){.qz-grid:not(.qz-plans){grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.qz-plans{grid-template-columns:repeat(2,1fr)}}
+
+.cp-mat{margin:0 0 6px;font-size:14px;color:#4c6478;line-height:1.4}
+/* Карточка модели: название, материалы, цена, кнопка друг под другом */
+.cp-body{display:block}
+.cp-body h2{margin:0 0 4px}
+.cp-body .cp-price{margin:6px 0 12px}
+.cp-body .btn.small{display:inline-block}
+
+/* Подбор: выравнивание по центру, шрифт сайта */
+.qz-box{font-family:"PT Root UI",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.qz-body h3{font:700 clamp(20px,4.5vw,26px)/1.25 "Montserrat",sans-serif}
+.qz-o{font-family:"PT Root UI",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:400;font-size:17px;text-align:center;justify-content:center;align-items:center}
+.qz-chips .qz-o,.qz-card{text-align:center}
+.qz-tt{font-family:"PT Root UI",system-ui,sans-serif;font-weight:700;font-size:17px;padding:12px 14px 0;text-align:center}
+.qz-sub{text-align:center;font-size:14px}
+.qz-card{align-items:stretch}
+.qz-pl{padding-bottom:4px}
+.qz-f textarea{padding:13px 14px;border-radius:10px;border:0;font:16px "PT Root UI",system-ui,sans-serif;resize:vertical}
+.qz-f input[type=file]{color:#fff;font-size:15px}
+/* Обычные плашки: текст строго по центру, без отступа сверху */
+.qz-o:not(.qz-card){display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 16px}
+.qz-o:not(.qz-card) .qz-tt{padding:0;font-weight:400;line-height:1.3}
+.qz-chips .qz-o .qz-tt{padding:0}
+/* Кнопки разделов и стилей: одинакового размера (по самой широкой) */
+.cp-tabs a,.cp-filter a{box-sizing:border-box;width:152px;height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;white-space:nowrap;border-radius:999px;line-height:1}
+@media(max-width:520px){.cp-tabs,.cp-filter{flex-wrap:nowrap}.cp-tabs a,.cp-filter a{width:calc((100% - 16px)/3);flex:1 1 0;min-width:0;font-size:13px;padding:0 4px}}
+/* Кнопки: текст всегда по центру */
+.btn,.btn.small,.btn.ghost,.btn.ghost-dark{text-align:center;line-height:1.25}
+.cp-cta .btn{white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.cp-mat.cp-model-style{margin-bottom:12px;font-size:13px;opacity:.85}
+/* Все кнопки: один шрифт и один размер текста (как у «Найти салон») */
+.btn,.btn.small,.top-cta .btn.small,.hero-cta .btn,.cookie .btn.small,.cp-body .btn.small,.mbar,button.btn,.qz .btn,.qz-back{font-family:"PT Root UI",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:17px!important;font-weight:600!important;line-height:1.25!important}
+/* Стрелки в списках и значок календаря: чуть левее от края */
+select{-webkit-appearance:none;appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.500-5.500' fill='none' stroke='%23083c65' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 22px center}
+input[type=date]{padding-right:22px}
+input[type=date]::-webkit-calendar-picker-indicator{margin-left:8px;margin-right:6px;cursor:pointer}
+input[type=date]{padding-right:19px}
+input[type=date]::-webkit-calendar-picker-indicator{margin-right:2px}
+
+.faq .fine{font-size:12px;line-height:1.45;color:#7a8794;margin-top:8px}
