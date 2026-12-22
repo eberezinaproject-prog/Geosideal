@@ -25,12 +25,10 @@
     var st = $('#status'); st.className = ''; st.textContent = '';
     if (pf.website.value) return;
     var miss = [];
-    if (!pf.name.value.trim()) miss.push('имя');
+    if (pf.name.value.trim().split(/\s+/).filter(Boolean).length < 2) miss.push('имя и фамилия');
     if (pf.phone.value.replace(/\D/g, '').length < 10) miss.push('телефон');
-    if (!pf.studio.value.trim()) miss.push('студия или компания');
-    if (!pf.portfolio.value.trim()) miss.push('портфолио или сайт');
-    if (!pf.diploma.files.length) miss.push('диплом');
-    if (!pf.requisites.files.length) miss.push('реквизиты');
+    if (!pf.email.value.trim() || !pf.email.checkValidity()) miss.push('электронная почта');
+    if (pf.portfolio.value.trim() && !pf.portfolio.checkValidity()) miss.push('корректная ссылка на портфолио');
     if (miss.length) { st.className = 'err'; st.textContent = 'Заполните: ' + miss.join(', ') + '.'; return; }
     if (!pf.agree.checked) { st.className = 'err'; st.textContent = 'Нужно согласие на обработку данных.'; return; }
     st.className = 'ok'; st.textContent = 'Демо-режим: анкета проверена, пока никуда не отправляется.';
@@ -61,6 +59,7 @@
   }
 
   var ck = $('#cookie');
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (a) { a.addEventListener('click', function (e) { if (!ck) return; e.preventDefault(); ck.hidden = false; var b = $('#cookieOk'); if (b) b.focus(); }); });
   try {
     if (ck && !localStorage.getItem('gs_cookie')) ck.hidden = false;
     var setCk = function (v) { localStorage.setItem('gs_cookie', v); ck.hidden = true; };

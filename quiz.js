@@ -152,7 +152,7 @@
   if (qt || location.hash === '#request') window.addEventListener('load', function () { open({ model: fromTopic(qt) }); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-quiz], a.mbar, a[href="#request"], a[href="index.html#request"], [data-topic], [data-salon]');
-    if (!a) return;
+    if (!a || /^(mailto:|tel:)/i.test(a.getAttribute('href') || '')) return;
     e.preventDefault();
     open({ model: fromTopic(a.dataset && a.dataset.topic), salon: a.dataset && a.dataset.salon });
   });

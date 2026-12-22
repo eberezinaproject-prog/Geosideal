@@ -1451,3 +1451,20 @@ input[type=date]{padding-right:19px}
 input[type=date]::-webkit-calendar-picker-indicator{margin-right:2px}
 
 .faq .fine{font-size:12px;line-height:1.45;color:#7a8794;margin-top:8px}
+
+/* Единая система размеров основных кнопок — 22.12.2026 */
+.btn,.btn.small,.hero-cta .btn,.top-cta .btn.small,.cookie .btn.small{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;font-family:"PT Root UI",system-ui,sans-serif;font-size:17px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none}
+.gs-unified-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));align-items:stretch;gap:12px;margin-top:16px}
+.gs-unified-actions .btn{width:100%;margin:0;white-space:nowrap;min-width:0}
+.gs-unified-actions svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.gs-unified-actions .btn.gs-call-btn{background:linear-gradient(145deg,#1A5A8E 0%,#0B4A7D 50%,#083C65 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(8,60,101,.45);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.gs-unified-actions .btn.gs-call-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(200,225,248,.75) 0%,rgba(200,225,248,0) 55%),linear-gradient(145deg,#2A6FA6 0%,#125488 50%,#083C65 100%)}
+.gs-unified-actions .btn.gs-call-btn:hover,.gs-unified-actions .btn.gs-call-btn:focus-visible{color:#fff;background:linear-gradient(145deg,#2A6FA6 0%,#125488 50%,#083C65 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 0 0 3px rgba(120,170,220,.3),0 0 24px 5px rgba(60,130,200,.5),0 10px 22px rgba(8,60,101,.3)}
+.gs-unified-actions .btn.gs-call-btn:hover::before,.gs-unified-actions .btn.gs-call-btn:focus-visible::before{opacity:1}
+@media(max-width:600px){.hero-cta .btn,.top-cta .btn.small,.cookie .btn.small,.btn,.btn.small{padding:10px 16px;min-height:48px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){.btn,.btn:hover,.btn::before{transition:none!important;transform:none!important}}
+
+/* Equal height and readable single-line first-screen buttons */
+.offer.first .hero-cta .btn{min-height:48px;padding-inline:10px;white-space:nowrap;min-width:0}
+@media(max-width:480px){.offer.first .hero-cta{display:grid;grid-template-columns:1fr;width:min(100%,320px);margin-inline:auto}.offer.first .hero-cta .btn{width:100%}}
+

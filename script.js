@@ -51,6 +51,7 @@
 
   // Сообщение о cookie: выбор запоминается; счётчик посещений подключим только после «Принять»
   var ck = $('#cookie');
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (a) { a.addEventListener('click', function (e) { if (!ck) return; e.preventDefault(); ck.hidden = false; var b = $('#cookieOk'); if (b) b.focus(); }); });
   try {
     if (ck && !localStorage.getItem('gs_cookie')) ck.hidden = false;
     var setCk = function (v) { localStorage.setItem('gs_cookie', v); ck.hidden = true; };
