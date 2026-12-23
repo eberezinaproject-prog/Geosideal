@@ -28,7 +28,7 @@
 
   // Иконки в шапке: свет следует за курсором, кнопка слегка тянется к нему
   if (!reduce && matchMedia('(hover:hover)').matches) {
-    $$('.ico, .btn').forEach(function (a) {
+    $$('.ico').forEach(function (a) {
       a.addEventListener('mousemove', function (e) {
         var r = a.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
         a.style.setProperty('--mx', x + 'px'); a.style.setProperty('--my', y + 'px');
@@ -110,13 +110,7 @@
       });
       c.addEventListener('mouseleave', function () { c.style.transform = ''; });
     });
-    $$('.magnetic').forEach(function (b) {
-      b.addEventListener('mousemove', function (e) {
-        var r = b.getBoundingClientRect();
-        b.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * .15 + 'px,' + (e.clientY - r.top - r.height / 2) * .25 + 'px)';
-      });
-      b.addEventListener('mouseleave', function () { b.style.transform = ''; });
-    });
+
   }
 
   // Лента проектов: перетаскивание мышью
@@ -165,13 +159,9 @@
 
   $$('[data-salon]').forEach(function (a) { a.addEventListener('click', function () { if (form) form.salon.value = a.dataset.salon; }); });
 
-  // Откуда пришёл человек (реклама, поиск), запоминаем на время визита
-  var q = new URLSearchParams(location.search), src = {};
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'yclid'].forEach(function (k) { if (q.get(k)) src[k] = q.get(k); });
-  try {
-    if (Object.keys(src).length) { src.ref = document.referrer || ''; sessionStorage.setItem('gs_src', JSON.stringify(src)); }
-  } catch (e) {}
-  function getSrc() { try { var s = JSON.parse(sessionStorage.getItem('gs_src') || 'null'); if (s) return s; } catch (e) {} return { ref: document.referrer || 'прямой заход' }; }
+  // В тестовом режиме не собираются рекламные идентификаторы или источники.
+  try { sessionStorage.removeItem('gs_src'); } catch (e) {}
+  function getSrc() { return {}; }
 
   // Заявка. Пока это показ: никуда не отправляется.
   var status = $('#status');
@@ -184,7 +174,7 @@
     if (!form.agree.checked) { status.className = 'err'; status.textContent = 'Нужно согласие на обработку данных.'; return; }
     var data = new FormData(form); data.delete('website');
     data.append('source', JSON.stringify(getSrc())); data.append('page', location.href); data.append('time', new Date().toISOString());
-    console.log('Демо: заявка проверена, но не отправлена', Object.fromEntries(data));
+
     status.className = 'ok';
     status.textContent = 'Демо-режим: заявка проверена, пока никуда не отправляется.';
   });
@@ -205,7 +195,7 @@
     if (!f.date.value || f.date.value < f.date.min) return bad('Выберите желаемую дату, начиная с завтрашнего дня.');
     if (!f.agree.checked) return bad('Нужно согласие на обработку данных.');
     var d = new FormData(f); d.delete('website'); d.append('kind', 'замер'); d.append('page', location.href); d.append('time', new Date().toISOString());
-    console.log('Демо: запись на замер проверена, но не отправлена', Object.fromEntries(d));
+
     st.className = 'ok'; st.textContent = 'Демо-режим: запись проверена, пока никуда не отправляется.';
   });
 })();
@@ -305,3 +295,14 @@
 
 /* Вопросы: смена фото в галереях */
 (function(){document.querySelectorAll('[data-faq-gal]').forEach(function(g){var im=g.querySelectorAll('img');if(im.length<2)return;var i=0;setInterval(function(){if(!g.closest('details[open]'))return;im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');},3000);});})();
+
+
+/* Measure form is presented only on request, never in the main page flow. */
+(function(){
+ var dialog=document.getElementById('measure-dialog');if(!dialog)return;var form=dialog.querySelector('form'),prior=null,overflow='';
+ function open(trigger){if(dialog.open)return;prior=trigger;overflow=document.body.style.overflow;dialog.showModal();document.body.style.overflow='hidden';form.elements.namedItem('name').focus();}
+ document.querySelectorAll('[data-measure-open],a.gs-hero-measure').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});
+ dialog.querySelector('.consult-close').addEventListener('click',function(){dialog.close();});
+ dialog.addEventListener('close',function(){document.body.style.overflow=overflow;if(prior&&prior.isConnected)prior.focus();prior=null;});
+ dialog.addEventListener('click',function(e){if(e.target!==dialog)return;var r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
+})();

@@ -69,40 +69,18 @@
 })();
 
 // Кнопки на странице дизайнерам: свет следует за курсором, кнопка слегка тянется к нему
-(function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover:hover)').matches) return;
-  document.querySelectorAll('.btn').forEach(function (a) {
-    if (a.dataset.glow) return; a.dataset.glow = '1';
-    a.addEventListener('mousemove', function (e) {
-      var r = a.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      a.style.setProperty('--mx', x + 'px'); a.style.setProperty('--my', y + 'px');
-      a.style.setProperty('--tx', ((x - r.width / 2) * .22) + 'px'); a.style.setProperty('--ty', ((y - r.height / 2) * .22) + 'px');
-    });
-    a.addEventListener('mouseleave', function () {
-      a.style.setProperty('--tx', '0px'); a.style.setProperty('--ty', '0px'); a.style.setProperty('--mx', '50%'); a.style.setProperty('--my', '50%');
-    });
-  });
-})();
+
 
 // Анкета партнёра: скрыта, открывается по кнопке «Стать партнёром»
 (function () {
-  var sec = document.getElementById('partner');
-  if (!sec) return;
-  function open(scroll) {
-    if (sec.classList.contains('pf-closed')) {
-      sec.classList.remove('pf-closed'); sec.classList.add('pf-opening');
-      sec.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
-    }
-    if (scroll) {
-      var top = sec.getBoundingClientRect().top + window.pageYOffset - 80;
-      window.scrollTo({ top: top, behavior: 'smooth' });
-    }
-  }
-  document.querySelectorAll('a[href="#partner"]').forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); open(true); });
-  });
-  if (location.hash === '#partner') setTimeout(function () { open(true); }, 50);
-})();
+    var sec=document.getElementById('partner');if(!sec)return;
+    var prior=null,overflow='';
+    function open(trigger){if(sec.open)return;prior=trigger;overflow=document.body.style.overflow;sec.showModal();document.body.style.overflow='hidden';sec.querySelector('input[name=name]').focus();}
+    document.querySelectorAll('a[href="#partner"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});
+    sec.querySelector('.consult-close').addEventListener('click',function(){sec.close();});
+    sec.addEventListener('close',function(){document.body.style.overflow=overflow;if(prior&&prior.isConnected)prior.focus();prior=null;});
+    sec.addEventListener('click',function(e){if(e.target!==sec)return;var r=sec.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sec.close();});
+  })();
 
 /* Меню на телефоне: открывается сразу под шапкой, не заходит под ряд значков */
 (function () {

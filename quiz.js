@@ -22,10 +22,30 @@
     { k: 'models', q: 'Какие модели вам понравились?', note: 'Можно выбрать несколько или пропустить.', multi: true, o: MODELS, skip: true, grid: true },
     { k: 'chat', q: 'Как удобнее общаться?', o: ['Telegram','WhatsApp','MAX','Электронная почта','Только звонки'] }
   ];
-  var ans = {}, i = 0, box, body, bar, pre;
+  var ans = {}, i = 0, box, body, bar, pre, priorFocus = null, priorInert = [];
   function $(s, r) { return (r || document).querySelector(s); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  function focusStep() {
+    var title = $('h3', body);
+    if (title) { title.tabIndex = -1; title.focus({preventScroll:true}); }
+    else { var first = $('button:not([disabled]), input:not([disabled])', body); if (first) first.focus(); }
+  }
+  function dialogControls() {
+    return Array.from(box.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el) {
+      return el.tabIndex >= 0 && el.getClientRects().length > 0 && !el.closest('[hidden]') && el.name !== 'website';
+    });
+  }
+  function trapKey(e) {
+    if (box.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    var list = dialogControls();
+    if (!list.length) { e.preventDefault(); focusStep(); return; }
+    var a = document.activeElement, first = list[0], last = list[list.length-1];
+    if (e.shiftKey && (a === first || !list.includes(a))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (a === last || !list.includes(a))) { e.preventDefault(); first.focus(); }
+  }
   function build() {
     box = document.createElement('div');
     box.className = 'qz'; box.hidden = true;
@@ -37,20 +57,22 @@
     body = $('.qz-body', box); bar = $('.qz-bar i', box);
     $('.qz-x', box).onclick = close;
     box.addEventListener('click', function (e) { if (e.target === box) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+    document.addEventListener('keydown', trapKey);
   }
   var SALONS = { '1': 'Мебельный Континент (Варшавская)', '2': 'Гранд Каньон (Шостаковича)', '3': 'Василеостровский (Уральская)' };
-  function open(pre) {
+  function open(pre, trigger) {
     if (!box) build();
+    if (box.hidden) { priorFocus = trigger || document.activeElement; priorInert = Array.from(document.body.children).filter(function(el){return el!==box;}).map(function(el){var old=el.inert;el.inert=true;return [el,old];}); }
     ans = {}; i = 0; pre = pre || {};
     if (pre.model && MODELS.some(function (m) { return m.t === pre.model; })) ans.models = [pre.model];
     if (pre.salon && SALONS[pre.salon]) ans.salon = SALONS[pre.salon]; box.hidden = false; document.documentElement.style.overflow = 'hidden'; start();
   }
-  function close() { box.hidden = true; document.documentElement.style.overflow = ''; }
+  function close() { box.hidden = true; document.documentElement.style.overflow = ''; priorInert.forEach(function(pair){pair[0].inert=pair[1];}); priorInert=[]; if(priorFocus && priorFocus.isConnected && priorFocus.getClientRects().length){priorFocus.focus({preventScroll:true});} priorFocus=null; }
   function start() {
     bar.style.width = '0%';
     body.innerHTML = '<h3>Узнайте стоимость кухни</h3><p>Ответьте на несколько вопросов, и дизайнер позвонит с расчётом и бесплатным дизайн-проектом.</p><button class="btn qz-go" type="button">Начать</button>';
     $('.qz-go', body).onclick = function () { i = 0; step(); };
+    focusStep();
   }
   function step() {
     var s = STEPS[i]; bar.style.width = Math.round(i / (STEPS.length + 1) * 100) + '%';
@@ -64,6 +86,7 @@
     });
     h += '</div><div class="qz-nav">' + (i ? '<button type="button" class="qz-back">Назад</button>' : '<span></span>') + (s.multi ? '<button type="button" class="btn qz-next">' + (s.skip ? 'Далее' : 'Далее') + '</button>' : '') + '</div>';
     body.innerHTML = h;
+    focusStep();
     var sel = ans[s.k] || (s.multi ? [] : null);
     [].forEach.call(body.querySelectorAll('.qz-o'), function (b) {
       if (s.multi ? sel.indexOf(b.dataset.v) > -1 : sel === b.dataset.v) b.classList.add('on');
@@ -87,13 +110,14 @@
     var min = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
     bar.style.width = '70%';
     body.innerHTML = '<h3>Запишем вас на замер</h3><p>Мастер приедет по вашему адресу и снимет размеры. День и время ориентировочные: администратор позвонит и подтвердит.</p>' +
-      '<form class="qz-f" novalidate><label>Имя<input name="name" autocomplete="name"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7"></label>' +
+      '<form class="qz-f" method="post" novalidate><p role="note" class="test-note">Тестовый режим. Введите только вымышленные сведения. Заявка не отправляется.</p><label>Имя<input name="name" autocomplete="name"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7"></label>' +
       '<label>Адрес, куда приехать<input name="address" autocomplete="street-address" placeholder="Улица, дом, квартира"></label>' +
       '<label>Желаемая дата<input name="date" type="date" min="' + min + '"></label>' +
       '<label>Желаемое время<select name="time"><option value="">Любое время</option><option>10:00 - 13:00</option><option>13:00 - 16:00</option><option>16:00 - 19:00</option><option>После 19:00</option></select></label>' +
       '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
-      '<label class="check"><input type="checkbox" name="agree"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="politika.html" target="_blank">политикой</a></span></label>' +
+      '<label class="check"><input type="checkbox" name="agree"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a></span></label><p class="test-policy">Подробнее: <a href="politika.html" target="_blank" rel="noopener">политика обработки персональных данных</a>.</p>' +
       '<p class="qz-st" aria-live="polite"></p><div class="qz-nav"><button type="button" class="qz-back">Назад</button><button class="btn" type="submit">Записаться на замер</button></div></form>';
+    focusStep();
     var f = $('.qz-f', body), st = $('.qz-st', body);
     $('.qz-back', body).onclick = function () { step(); };
     f.addEventListener('submit', function (e) {
@@ -103,19 +127,21 @@
       if (f.address.value.trim().length < 5) { st.textContent = 'Укажите адрес, куда приехать на замер.'; return; }
       if (!f.date.value || f.date.value < min) { st.textContent = 'Выберите желаемую дату, начиная с завтрашнего дня.'; return; }
       if (!f.agree.checked) { st.textContent = 'Нужно согласие на обработку данных.'; return; }
-      if (window.console) console.log('Запись на замер из подбора (демо):', { name: f.name.value.trim(), phone: f.phone.value.trim(), address: f.address.value.trim(), date: f.date.value, time: f.time.value, answers: ans });
+
       bar.style.width = '100%';
       body.innerHTML = '<h3>Спасибо!</h3><p>Демо-режим: запись на замер проверена, пока никуда не отправляется. В рабочей версии замерщик позвонит, чтобы подтвердить день и время.</p><button class="btn qz-go" type="button">Закрыть</button>';
       $('.qz-go', body).onclick = close;
+      focusStep();
     });
   }
   function sizeDetail(withText) {
     bar.style.width = Math.round((i + .5) / (STEPS.length + 1) * 100) + '%';
     body.innerHTML = '<p class="qz-n">Вопрос ' + (i + 1) + ' из ' + STEPS.length + '</p><h3>' + (withText ? 'Укажите размеры кухни' : 'Приложите проект') + '</h3>' +
       '<p class="qz-note">' + (withText ? 'Длина стен, у которых встанет кухня, и высота потолков. Можно приблизительно.' : 'Эскиз, чертёж или проект дизайнера: фото, PDF или документ.') + '</p>' +
-      '<form class="qz-f qz-sz" novalidate>' + (withText ? '<label>Размеры<textarea name="dims" rows="4" placeholder="Например: левая стена 3,2 м, правая 2,4 м, потолок 2,6 м"></textarea></label>' : '') +
-      '<label>Файл (по желанию)<input type="file" name="file" accept="image/*,.pdf,.doc,.docx,.dwg"></label>' +
+      '<form class="qz-f qz-sz" method="post" novalidate>' + (withText ? '<label>Размеры<textarea name="dims" rows="4" placeholder="Например: левая стена 3,2 м, правая 2,4 м, потолок 2,6 м"></textarea></label>' : '') +
+      '<label>Файл (по желанию)<input type="file" disabled name="file" accept="image/*,.pdf,.doc,.docx,.dwg"></label>' +
       '<div class="qz-nav"><button type="button" class="qz-back">Назад</button><button type="submit" class="btn">Далее</button></div></form>';
+    focusStep();
     var f = $('.qz-sz', body);
     $('.qz-back', body).onclick = function () { step(); };
     f.addEventListener('submit', function (e) {
@@ -128,11 +154,12 @@
   function contact() {
     bar.style.width = '92%';
     body.innerHTML = '<h3>Все данные собраны. Как с вами связаться?</h3><p>Дизайнер позвонит, уточнит детали и пришлёт расчёт и дизайн-проект бесплатно.</p>' +
-      '<form class="qz-f" novalidate><label>Имя<input name="name" autocomplete="name"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7"></label>' +
+      '<form class="qz-f" method="post" novalidate><p role="note" class="test-note">Тестовый режим. Введите только вымышленные сведения. Заявка не отправляется.</p><label>Имя<input name="name" autocomplete="name"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7"></label>' +
       '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
-      '<label class="check"><input type="checkbox" name="agree"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="politika.html" target="_blank">политикой</a></span></label>' +
+      '<label class="check"><input type="checkbox" name="agree"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a></span></label><p class="test-policy">Подробнее: <a href="politika.html" target="_blank" rel="noopener">политика обработки персональных данных</a>.</p>' +
       '<p class="qz-st" aria-live="polite"></p><div class="qz-nav"><button type="button" class="qz-back">Назад</button><button class="btn" type="submit">Получить расчёт</button></div></form>';
     $('.qz-back', body).onclick = function () { i = STEPS.length - 1; step(); };
+    focusStep();
     var f = $('.qz-f', body), st = $('.qz-st', body);
     f.addEventListener('submit', function (e) {
       e.preventDefault(); st.className = 'qz-st err';
@@ -140,10 +167,11 @@
       if (!f.name.value.trim() || f.phone.value.replace(/\D/g, '').length < 10) { st.textContent = 'Укажите имя и телефон.'; return; }
       if (!f.agree.checked) { st.textContent = 'Нужно согласие на обработку данных.'; return; }
       var data = { name: f.name.value.trim(), phone: f.phone.value.trim(), answers: ans };
-      if (window.console) console.log('Подбор кухни (демо):', data);
+
       bar.style.width = '100%';
       body.innerHTML = '<h3>Спасибо!</h3><p>Демо-режим: ответы проверены, пока никуда не отправляются. В рабочей версии дизайнер салона позвонит и пришлёт расчёт.</p><button class="btn qz-go" type="button">Закрыть</button>';
       $('.qz-go', body).onclick = close;
+      focusStep();
     });
   }
   window.openQuiz = open;
@@ -154,6 +182,6 @@
     var a = e.target.closest && e.target.closest('[data-quiz], a.mbar, a[href="#request"], a[href="index.html#request"], [data-topic], [data-salon]');
     if (!a || /^(mailto:|tel:)/i.test(a.getAttribute('href') || '')) return;
     e.preventDefault();
-    open({ model: fromTopic(a.dataset && a.dataset.topic), salon: a.dataset && a.dataset.salon });
+    open({ model: fromTopic(a.dataset && a.dataset.topic), salon: a.dataset && a.dataset.salon }, a);
   });
 })();

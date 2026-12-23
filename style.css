@@ -399,8 +399,8 @@ input:focus,select:focus{border-color:var(--terra);background:#fff}
 .logo-anim{background:radial-gradient(circle at 50% 35%,#1a78c2 0%,#0b4a7d 55%,#052b4b 100%);box-shadow:0 0 0 2px #fff,0 0 0 3.500px #E0773F,0 0 18px 3px rgba(240,138,91,.55),0 6px 16px rgba(8,60,101,.3)}
 /* кнопки в шапке: как значки, медный свет следует за курсором */
 .top-cta .btn{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;z-index:0;overflow:hidden;transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s;
-  background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
-.top-cta .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,228,.95) 0%,rgba(255,240,228,0) 55%),linear-gradient(145deg,#FFC19F 0%,#EE8548 50%,#D0622B 100%)}
+  background:linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
+.top-cta .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(185,85,40,.95) 0%,rgba(185,85,40,0) 55%),linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%)}
 .top-cta .btn:hover,.top-cta .btn:focus-visible{transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
 .top-cta .btn:hover::before,.top-cta .btn:focus-visible::before{opacity:1}
 .top-cta .btn.ghost-dark{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(214,229,243,.6));color:var(--navy);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 1px #fff,inset 0 -6px 12px rgba(8,60,101,.1),0 6px 18px rgba(8,60,101,.2)}
@@ -511,8 +511,8 @@ input:focus,select:focus{border-color:var(--terra);background:#fff}
 @media(max-width:900px){.offer.first::after{background:linear-gradient(180deg,rgba(5,36,64,.7),rgba(5,36,64,.35) 70%,rgba(5,36,64,.1))}}
 /* кнопки первого экрана: та же медная анимация, что и у кнопок в шапке */
 .hero-cta .btn{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;z-index:0;overflow:hidden;transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s;
-  background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
-.hero-cta .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,228,.95) 0%,rgba(255,240,228,0) 55%),linear-gradient(145deg,#FFC19F 0%,#EE8548 50%,#D0622B 100%)}
+  background:linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
+.hero-cta .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(185,85,40,.95) 0%,rgba(185,85,40,0) 55%),linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%)}
 .hero-cta .btn:hover,.hero-cta .btn:focus-visible{transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
 .hero-cta .btn:hover::before,.hero-cta .btn:focus-visible::before{opacity:1}
 .offer.first .hero-cta .btn.ghost{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border:1.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 1px rgba(255,255,255,.4)}
@@ -793,7 +793,7 @@ input:focus,select:focus{border-color:var(--terra);background:#fff}
 .dz-steps{list-style:none;counter-reset:dz;display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:0 0 28px}
 .dz-steps li{counter-increment:dz;display:flex;align-items:center;gap:10px;font-size:14.5px;color:rgba(255,255,255,.9)}
 .dz-steps li::before{content:counter(dz);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #F6A582;color:#F6A582;font:700 13px "Montserrat",sans-serif}
-.dz .btn{background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9)}
+.dz .btn{background:linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9)}
 @media(max-width:1000px){.dz-grid{grid-template-columns:1fr;gap:34px}.dz-ph{aspect-ratio:16/10}}
 @media(max-width:700px){.dz{padding:60px 0}.dz-cards{grid-template-columns:1fr}}
 
@@ -860,7 +860,7 @@ input:focus,select:focus{border-color:var(--terra);background:#fff}
 .pf-card input,.pf-card select,.pf-card textarea{background:#f6f9fc}
 .pf-card input:focus,.pf-card select:focus,.pf-card textarea:focus{background:#fff;border-color:#E0773F;outline:0}
 .pf-card input[type=file]{padding:10px 12px;font-size:13px;border-style:dashed;cursor:pointer}
-.pf-card input[type=file]::file-selector-button{font:600 13px "Montserrat",sans-serif;margin-right:10px;padding:8px 14px;border:0;border-radius:999px;color:#fff;background:linear-gradient(145deg,#F8B08C,#E0773F 50%,#C65A22);cursor:pointer}
+.pf-card input[type=file]::file-selector-button{font:600 13px "Montserrat",sans-serif;margin-right:10px;padding:8px 14px;border:0;border-radius:999px;color:#fff;background:linear-gradient(145deg,#B95528,#AF5027 50%,#A3461E);cursor:pointer}
 .pf-send{margin-top:24px;display:grid;grid-template-columns:1fr auto;gap:14px 28px;align-items:center;padding:22px 26px;border-radius:18px;background:var(--cream)}
 .pf-send #status{grid-column:1/-1;min-height:0}
 .pf-send #status:empty{display:none}
@@ -1034,15 +1034,15 @@ input:focus,select:focus{border-color:var(--terra);background:#fff}
 
 /* «Стать партнёром» на странице дизайнерам: загорается при наведении, как «Запись на консультацию» */
 .dz .btn{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;z-index:0;overflow:hidden;transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
-.dz .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,228,.95) 0%,rgba(255,240,228,0) 55%),linear-gradient(145deg,#FFC19F 0%,#EE8548 50%,#D0622B 100%)}
-.dz .btn:hover,.dz .btn:focus-visible{background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
+.dz .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(185,85,40,.95) 0%,rgba(185,85,40,0) 55%),linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%)}
+.dz .btn:hover,.dz .btn:focus-visible{background:linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%);transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
 .dz .btn:hover::before,.dz .btn:focus-visible::before{opacity:1}
 
 /* Все кнопки страницы «Дизайнерам» (партнёр, анкета) — как «Запись на консультацию» в шапке */
 .dzp-sec .btn,.dzp-form .btn{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;z-index:0;overflow:hidden;transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s;
-  background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
-.dzp-sec .btn::before,.dzp-form .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,228,.95) 0%,rgba(255,240,228,0) 55%),linear-gradient(145deg,#FFC19F 0%,#EE8548 50%,#D0622B 100%)}
-.dzp-sec .btn:hover,.dzp-sec .btn:focus-visible,.dzp-form .btn:hover,.dzp-form .btn:focus-visible{background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
+  background:linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
+.dzp-sec .btn::before,.dzp-form .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(185,85,40,.95) 0%,rgba(185,85,40,0) 55%),linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%)}
+.dzp-sec .btn:hover,.dzp-sec .btn:focus-visible,.dzp-form .btn:hover,.dzp-form .btn:focus-visible{background:linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%);transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
 .dzp-sec .btn:hover::before,.dzp-sec .btn:focus-visible::before,.dzp-form .btn:hover::before,.dzp-form .btn:focus-visible::before{opacity:1}
 
 /* Анкета партнёра скрыта, открывается по кнопке «Стать партнёром» */
@@ -1095,7 +1095,7 @@ input:focus,select:focus{border-color:var(--terra);background:#fff}
 /* Просмотр: миниатюры и «Хочу такую же» */
 .slb-bot{display:flex;align-items:center;gap:18px;margin-top:12px;flex-wrap:wrap;justify-content:center}
 .slb-bot .slb-cap{margin:0}
-.slb-want{color:#fff;background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);border:1.5px solid rgba(255,255,255,.9);border-radius:30px;padding:9px 20px;font:600 14px "Montserrat",sans-serif;text-decoration:none}
+.slb-want{color:#fff;background:linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%);border:1.5px solid rgba(255,255,255,.9);border-radius:30px;padding:9px 20px;font:600 14px "Montserrat",sans-serif;text-decoration:none}
 .slb-th{display:flex;gap:8px;margin-top:14px;max-width:92vw;overflow-x:auto;padding:4px;scrollbar-width:none}
 .slb-th button{flex:0 0 auto;width:72px;height:52px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
 .slb-th button img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1111,9 +1111,9 @@ input:focus,select:focus{border-color:var(--terra);background:#fff}
 
 /* Все кнопки сайта как «Запись на консультацию» в шапке: медный градиент, белая кромка, свет за курсором */
 .btn{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;z-index:0;overflow:hidden;transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s;
-  background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
-.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,228,.95) 0%,rgba(255,240,228,0) 55%),linear-gradient(145deg,#FFC19F 0%,#EE8548 50%,#D0622B 100%)}
-.btn:hover,.btn:focus-visible{background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
+  background:linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(185,85,40,.95) 0%,rgba(185,85,40,0) 55%),linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%)}
+.btn:hover,.btn:focus-visible{background:linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%);color:#fff;transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
 .btn:hover::before,.btn:focus-visible::before{opacity:1}
 .btn.ghost,.btn.ghost-dark,.cookie .btn.ghost-dark{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(214,229,243,.6));color:var(--navy);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 1px #fff,inset 0 -6px 12px rgba(8,60,101,.1),0 6px 18px rgba(8,60,101,.2)}
 .btn.ghost:hover,.btn.ghost:focus-visible,.btn.ghost-dark:hover,.btn.ghost-dark:focus-visible,.cookie .btn.ghost-dark:hover{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(214,229,243,.6));color:#fff;border-color:rgba(246,165,130,.95)}
@@ -1322,12 +1322,12 @@ a.top-city:hover .tc-full,a.top-city:hover .tc-short{text-decoration:underline;t
 .bl-cta .btn:hover{color:#fff}
 
 /* Единый вид основных кнопок на всём сайте: оранжевая, белый текст (перебивает цвет ссылок в текстах) */
-.btn:not(.ghost):not(.ghost-dark){background:linear-gradient(145deg,#F8B08C 0%,#E0773F 50%,#C65A22 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
+.btn:not(.ghost):not(.ghost-dark){background:linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%);color:#fff;border:1.5px solid rgba(255,255,255,.9);text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 18px rgba(208,98,43,.35)}
 .btn:not(.ghost):not(.ghost-dark):hover,.btn:not(.ghost):not(.ghost-dark):focus-visible{color:#fff;filter:brightness(1.07)}
 
 /* Единый эффект при наведении на все кнопки: свет за курсором, свечение, лёгкое увеличение */
 .btn:not(.ghost):not(.ghost-dark),.lp-acts .btn.ghost-dark,.lp-band .btn.ghost-dark{--mx:50%;--my:50%;--tx:0px;--ty:0px;position:relative;z-index:0;overflow:hidden;transform:translate(var(--tx),var(--ty));transition:transform .18s ease-out,box-shadow .3s,color .3s,border-color .3s,filter .25s}
-.btn:not(.ghost):not(.ghost-dark)::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,228,.95) 0%,rgba(255,240,228,0) 55%),linear-gradient(145deg,#FFC19F 0%,#EE8548 50%,#D0622B 100%)}
+.btn:not(.ghost):not(.ghost-dark)::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:-1;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(185,85,40,.95) 0%,rgba(185,85,40,0) 55%),linear-gradient(145deg,#B95528 0%,#AF5027 50%,#A3461E 100%)}
 .btn:not(.ghost):not(.ghost-dark):hover,.btn:not(.ghost):not(.ghost-dark):focus-visible{filter:none;transform:translate(var(--tx),var(--ty)) scale(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 3px rgba(246,165,130,.3),0 0 24px 5px rgba(240,138,91,.55),0 10px 22px rgba(8,60,101,.22)}
 .btn:not(.ghost):not(.ghost-dark):hover::before,.btn:not(.ghost):not(.ghost-dark):focus-visible::before{opacity:1}
 /* Синяя кнопка («Адреса салонов») в лендингах, как «Найти салон» на главной */
@@ -1468,3 +1468,165 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-right:2px}
 .offer.first .hero-cta .btn{min-height:48px;padding-inline:10px;white-space:nowrap;min-width:0}
 @media(max-width:480px){.offer.first .hero-cta{display:grid;grid-template-columns:1fr;width:min(100%,320px);margin-inline:auto}.offer.first .hero-cta .btn{width:100%}}
 
+
+.test-note{font-size:15px;line-height:1.55;border-left:3px solid #d86f36;padding:8px 12px;margin:10px 0;color:inherit;background:rgba(216,111,54,.09)}.test-policy{font-size:14px;line-height:1.4;margin:8px 0}
+
+/* Keyboard-only focus, accessibility review 23.12.2026 */
+.qz-box :focus-visible{outline:2px solid #FFD9C2;outline-offset:3px}
+
+/* Согласованная акция: две короткие строки, читаемый кегль. */
+.offer.first .deal-list{gap:4px;margin-bottom:14px}
+.offer.first .deal-list li{font-size:15px;line-height:1.28;font-weight:600}
+.offer.first .deal-tag{font-size:12px;line-height:1.25}
+@media(max-width:480px){.offer.first .deal-list li{font-size:14px}.offer.first .deal-tag{font-size:12px}}
+
+.offer.first .deal-list .deal-detail::before{visibility:hidden}
+
+/* Только блок салонов: крупнее на больших мониторах, без обрезки снимков. */
+#salons > .wrap{max-width:1640px;padding-inline:clamp(24px,3vw,54px)}
+#salons .fl-grid{gap:clamp(18px,1.3vw,24px);align-items:stretch}
+#salons .fl:not(.fl-contact){display:flex;flex-direction:column;min-width:0}
+#salons .fl{min-width:0}
+#salons .fl-ph{height:auto;aspect-ratio:4/3;flex:0 0 auto;background:#eeeae4}
+#salons .fl-ph img{object-fit:contain}
+#salons .fl h3{line-height:1.2}
+#salons .fl-ico{margin-top:auto;padding-top:16px}
+@media(min-width:1180px){
+  #salons .fl-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #salons .fl:not(.fl-contact) h3{min-height:2.4em}
+}
+@media(min-width:601px) and (max-width:1179px){
+  #salons .fl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  #salons > .wrap{padding-inline:20px}
+  #salons .fl-grid{grid-template-columns:1fr}
+  #salons .fl h3{min-height:0}
+}
+
+/* Согласованное увеличение плашек преимуществ: тот же стеклянный стиль. */
+#advantages .af-cards4{width:100%;max-width:1640px;padding-inline:clamp(24px,3vw,54px);gap:clamp(18px,1.3vw,24px);padding-bottom:32px}
+#advantages .af-cards4 .af-card{padding:22px 24px;border-radius:16px;background:linear-gradient(145deg,rgba(11,74,125,.52),rgba(8,60,101,.44));-webkit-backdrop-filter:blur(8px) saturate(1.15);backdrop-filter:blur(8px) saturate(1.15)}
+#advantages .af-cards4 .af-card b{font-size:clamp(18px,1.45vw,23px);line-height:1.2;margin-bottom:10px}
+#advantages .af-cards4 .af-card>span{display:block;font-size:16px;line-height:1.5;color:rgba(255,255,255,.97)}
+@media(min-width:1180px){#advantages .af-cards4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:601px) and (max-width:1179px){#advantages .af-cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#advantages .af-cards4{grid-template-columns:1fr;padding-inline:20px;gap:12px}#advantages .af-cards4 .af-card{padding:18px 20px}#advantages .af-cards4 .af-card b{font-size:20px}#advantages .af-cards4 .af-card>span{font-size:15px}}
+
+/* Плашки фабрики в той же системе масштаба и стекла. */
+#numbers .af-cards{width:100%;max-width:1640px;padding-inline:clamp(24px,3vw,54px);gap:clamp(18px,1.3vw,24px);padding-bottom:32px}
+#numbers .af-card{padding:22px 24px;border-radius:16px;background:linear-gradient(145deg,rgba(11,74,125,.52),rgba(8,60,101,.44));-webkit-backdrop-filter:blur(8px) saturate(1.15);backdrop-filter:blur(8px) saturate(1.15)}
+#numbers .af-card b{font-size:clamp(26px,2.4vw,40px);line-height:1.2;margin-bottom:10px}
+#numbers .af-card>span{display:block;font-size:16px;line-height:1.5;color:rgba(255,255,255,.97)}
+@media(min-width:901px){#numbers .af-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){#numbers .af-cards{grid-template-columns:1fr;padding-inline:20px;gap:12px}#numbers .af-card{padding:18px 20px}#numbers .af-card b{font-size:28px}#numbers .af-card>span{font-size:15px}}
+@media(min-width:1450px){#salons .fl:not(.fl-contact) h3{min-height:1.2em}}
+
+/* Единый размер стеклянных карточек на обоих экранах, выравнивание по центру. */
+#advantages .af-cards4,#numbers .af-cards{width:100%;max-width:1640px;padding-inline:clamp(24px,3vw,54px);gap:clamp(18px,1.3vw,24px)}
+#advantages .af-cards4 .af-card,#numbers .af-card{box-sizing:border-box;min-width:0;min-height:278px;padding:22px 24px}
+@media(min-width:1180px){
+  #advantages .af-cards4,#numbers .af-cards{grid-template-columns:repeat(8,minmax(0,1fr))}
+  #advantages .af-cards4 .af-card,#numbers .af-card{grid-column:span 2}
+  #numbers .af-card:first-child{grid-column:2 / span 2}
+}
+@media(min-width:1180px) and (max-width:1449px){
+  #advantages .af-cards4 .af-card,#numbers .af-card{min-height:328px}
+}
+@media(min-width:601px) and (max-width:1179px){
+  #advantages .af-cards4,#numbers .af-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #advantages .af-cards4 .af-card,#numbers .af-card{grid-column:span 2;min-height:278px}
+  #numbers .af-card:last-child{grid-column:2 / span 2}
+}
+@media(max-width:600px){
+  #advantages .af-cards4,#numbers .af-cards{grid-template-columns:1fr;padding-inline:20px;gap:12px}
+  #advantages .af-cards4 .af-card,#numbers .af-card{grid-column:auto;min-height:258px;padding:18px 20px}
+}
+
+/* Акцентные цифры остаются крупными, но не ломают единую высоту плашек. */
+#numbers .af-card b{font-size:clamp(24px,1.9vw,32px)}
+@media(max-width:900px){#numbers .af-card b{font-size:28px}}
+@media(min-width:1450px){#advantages .af-cards4 .af-card,#numbers .af-card{min-height:320px}}
+@media(min-width:1180px) and (max-width:1449px){#advantages .af-cards4 .af-card,#numbers .af-card{min-height:352px}}
+
+/* Review: slightly wider catalog, original proportions and design. */
+#catalog>.wrap{max-width:1320px;padding-inline:clamp(20px,3vw,42px)}
+#cstatus{margin:0;min-height:1.5em;font-size:15px}
+#cstatus.ok{color:#1d7a44}#cstatus.err{color:#b3261e}
+#consultation{scroll-margin-top:100px}
+
+/* Consultation is a modal, never a separate visible section. */
+.consult-dialog{box-sizing:border-box;width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 32px);max-width:100%;margin:auto;border:0;border-radius:18px;padding:0;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.consult-dialog:not([open]){display:none!important}
+.consult-dialog::backdrop{background:rgba(8,30,50,.72)}
+.consult-inner{position:relative;padding:28px 30px 20px}
+.consult-inner h2{font-size:clamp(23px,3vw,30px);line-height:1.2;padding-right:34px;margin:0 0 12px}
+.consult-inner>p{margin:0;font-size:17px;line-height:1.5}
+.consult-close{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:transparent;color:var(--navy);font-size:30px;cursor:pointer}
+.consult-dialog form{margin-top:16px;gap:12px}
+.consult-dialog label{font-size:16px}
+.consult-dialog .check{font-size:14px}
+.consult-dialog :focus-visible{outline:2px solid #083c65;outline-offset:3px}
+@media(max-width:560px){.consult-inner{padding:24px 18px 14px}.consult-dialog{width:calc(100% - 20px);max-height:calc(100dvh - 20px)}}
+
+/* Single horizontal axis: salon grid and both video-section headings. */
+#advantages .af-top,#numbers .af-top{width:100%;max-width:1640px;margin-inline:auto;padding-inline:clamp(24px,3vw,54px)}
+@media(max-width:600px){#advantages .af-top,#numbers .af-top{padding-inline:20px}}
+
+/* Match the approved section heading scale on the first screen. */
+.offer.first h1{font-size:clamp(30px,4.4vw,52px);line-height:1.15;font-weight:700;width:min(600px,calc(100vw - 96px));max-width:none}
+@media(max-width:600px){.offer.first h1{font-size:25px;width:100%;max-width:100%}}
+
+/* Shared main-page content axis; keep the project folder centered and forms narrow. */
+#offer.offer.first>.wrap.offer-grid,#catalog>.wrap,#projects>.wrap:first-child,#process>.wrap,#faq>.wrap,#request>.wrap,#measure>.wrap{width:100%;max-width:1640px;margin-inline:auto;padding-inline:clamp(24px,3vw,54px)}
+/* Keep the existing hero video stacking order. */
+#request>.wrap>p:not(.eyebrow),#measure>.wrap>p:not(.eyebrow),#measureForm{max-width:592px}
+#catalog .cat{min-height:clamp(230px,15vw,280px)}
+@media(max-width:600px){#offer.offer.first>.wrap.offer-grid,#catalog>.wrap,#projects>.wrap:first-child,#process>.wrap,#faq>.wrap,#request>.wrap,#measure>.wrap{padding-inline:20px}#catalog .cat{min-height:170px}}
+
+/* Designer application: modal only, original agreed fields preserved. */
+.partner-dialog{box-sizing:border-box;width:min(1140px,calc(100% - 32px));max-width:100%;max-height:calc(100dvh - 32px);margin:auto;border:0;border-radius:18px;padding:0;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.partner-dialog:not([open]){display:none!important}.partner-dialog::backdrop{background:rgba(8,30,50,.72)}
+.partner-dialog .partner-inner{position:relative;padding:28px 30px 24px}.partner-dialog h2{font-size:clamp(23px,3vw,30px);padding-right:36px}
+.partner-dialog .pf-card label{min-width:0;font-size:15px}.partner-dialog input,.partner-dialog textarea,.partner-dialog select{min-width:0;max-width:100%}
+.partner-dialog form{margin-top:16px;gap:14px}.partner-dialog .pf-send{margin:0}.partner-dialog :focus-visible{outline:2px solid #083c65;outline-offset:3px}
+@media(max-width:1000px){.partner-dialog .pf-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.partner-dialog{width:calc(100% - 20px);max-height:calc(100dvh - 20px)}.partner-dialog .partner-inner{padding:24px 18px 16px}.partner-dialog .pf-send{padding:18px}}
+
+/* Restore the first screen's original independent left inset. */
+#offer.offer.first>.wrap.offer-grid{max-width:none;width:100%;margin-inline:auto;padding-left:clamp(24px,4vw,72px);padding-right:24px}
+@media(max-width:900px){#offer.offer.first>.wrap.offer-grid{padding-left:20px;padding-right:24px}}
+
+/* The original first-screen inset is the reference for all main sections. */
+#offer.offer.first>.wrap.offer-grid,#salons>.wrap,#advantages .af-top,#numbers .af-top,#advantages .af-cards4,#numbers .af-cards,#catalog>.wrap,#projects>.wrap:first-child,#process>.wrap,#faq>.wrap,#request>.wrap,#measure>.wrap{width:100%;max-width:none;margin-inline:auto;padding-inline:clamp(24px,4vw,72px)}
+@media(max-width:900px){#offer.offer.first>.wrap.offer-grid,#salons>.wrap,#advantages .af-top,#numbers .af-top,#advantages .af-cards4,#numbers .af-cards,#catalog>.wrap,#projects>.wrap:first-child,#process>.wrap,#faq>.wrap,#request>.wrap,#measure>.wrap{padding-inline:20px}}
+
+/* The entire first desktop screen belongs to the offer, without the next section peeking in. */
+@media(min-width:901px){#offer.offer.first{min-height:100vh;min-height:100svh}}
+
+/* Show the upper part of the original kitchen frame below the fixed desktop header. */
+@media(min-width:901px){#offer.offer.first .reel{top:90px}#offer.offer.first .reel video,#offer.offer.first .reel .slides img{object-position:center top}}
+
+/* One motion system for every CTA: same scale, glow geometry, pointer response and timing. */
+.btn{--gs-hover-bg:linear-gradient(145deg,#B95528,#AF5027 50%,#A3461E);--gs-hover-spot:rgba(255,218,191,.18);--gs-hover-glow:rgba(240,138,91,.55);--gs-hover-ring:rgba(246,165,130,.3);--gs-hover-text:#fff;--gs-hover-border:rgba(255,255,255,.9);transform:translate(var(--tx,0px),var(--ty,0px))!important;transition:transform .18s ease-out,box-shadow .3s ease,color .3s ease,border-color .3s ease,filter .25s ease!important;filter:none!important}
+.btn:is(.ghost,.ghost-dark){--gs-hover-bg:linear-gradient(145deg,#fff,#d6e5f3);--gs-hover-spot:rgba(255,255,255,.75);--gs-hover-glow:rgba(60,130,200,.38);--gs-hover-ring:rgba(120,170,220,.3);--gs-hover-text:#083c65;--gs-hover-border:rgba(255,255,255,.95)}
+.offer.first .hero-cta .btn.ghost,.steps-cta .btn.ghost-dark,.gs-unified-actions .btn.gs-call-btn,.lp-acts .btn.ghost-dark,.lp-band .btn.ghost-dark{--gs-hover-bg:linear-gradient(145deg,#2A6FA6,#125488 50%,#083C65);--gs-hover-spot:rgba(200,225,248,.26);--gs-hover-glow:rgba(60,130,200,.5);--gs-hover-ring:rgba(120,170,220,.3);--gs-hover-text:#fff;--gs-hover-border:rgba(160,200,236,.8)}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--gs-hover-spot) 0%,transparent 55%),var(--gs-hover-bg)!important;opacity:0;transition:opacity .25s ease!important}
+.btn:is(:hover,:focus-visible){transform:translate(var(--tx,0px),var(--ty,0px)) scale(1.05)!important;background:var(--gs-hover-bg)!important;color:var(--gs-hover-text)!important;border-color:var(--gs-hover-border)!important;filter:none!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 0 0 3px var(--gs-hover-ring),0 0 24px 5px var(--gs-hover-glow),0 10px 22px rgba(8,60,101,.22)!important}
+.btn:is(:hover,:focus-visible)::before{opacity:1!important}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce),(hover:none){.btn,.btn:is(:hover,:focus-visible){transform:none!important;transition:none!important}.btn::before{transition:none!important}}
+
+/* A larger photo stack in the centered completed-projects folder. */
+#projects .pfold{max-width:980px}
+#projects .pf-stack img{object-fit:contain;background:#fff}
+@media(min-width:701px){#projects .pf-stack{flex:0 0 clamp(300px,38vw,420px);height:auto;aspect-ratio:4/3}#projects .pf-info{min-width:0}}
+
+/* Unified booking: center only the two labels. */
+#salons .fl-contact > .fl-n,#salons .fl-contact > p:first-of-type{display:block;text-align:center}
+
+/* Keep the folder label clear of the fanned-out photos. */
+@media(min-width:701px){#projects .pfold{gap:clamp(76px,7vw,96px)}}
+
+/* Programmatically focused step headings are announcements, not interactive controls. */
+.qz-box .qz-body h3[tabindex='-1']:focus{outline:none}

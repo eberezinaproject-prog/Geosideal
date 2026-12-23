@@ -27,7 +27,7 @@
       <a class="ico-item" href="tel:+79062677135"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><em>Контакты</em></a>
       <a class="ico-item" href="index.html#faq"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 1-1 1.700"/><path d="M12 17h.01"/></svg></span><em>Вопросы</em></a>
     </div>
-    <div class="top-cta"><a class="btn small" href="index.html#request">Запись на консультацию</a></div>
+    <div class="top-cta"><a class="btn small" href="index.html#consultation">Запись на консультацию</a></div>
     <a class="top-city" href="index.html#salons" aria-label="Адреса салонов в Санкт-Петербурге"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="tc-full">Санкт-Петербург</span><span class="tc-short">СПб</span></a>
     <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
   </div>
@@ -102,12 +102,15 @@
       </div>
     </div>
   </section>
-  <section class="block form-block dzp-form pf-closed" id="partner">
-    <div class="wrap">
-      <p class="eyebrow dark reveal">Заявка дизайнера</p>
-      <h2 class="reveal">Стать партнёром GEOS ideal</h2>
-      <p class="dzp-lead reveal">Заполните анкету: мы свяжемся с вами и обсудим условия сотрудничества.</p>
-      <form id="partnerForm" method="post" novalidate class="reveal">
+  
+</main>
+<dialog class="block form-block dzp-form partner-dialog" id="partner" aria-labelledby="partner-heading">
+    <div class="wrap partner-inner"><button type="button" class="consult-close" aria-label="Закрыть">&times;</button>
+      <p class="eyebrow dark">Заявка дизайнера</p>
+      <h2 id="partner-heading">Стать партнёром GEOS ideal</h2>
+      <p class="dzp-lead">Заполните анкету: мы свяжемся с вами и обсудим условия сотрудничества.</p>
+      <form id="partnerForm" method="post" novalidate>
+<p role="note" class="test-note">Тестовый режим. Используйте только вымышленные сведения. Заявка не отправляется.</p>
         <div class="pf-grid">
           <fieldset class="pf-card">
             <legend><span>01</span>О вас</legend>
@@ -123,8 +126,8 @@
           </fieldset>
           <fieldset class="pf-card">
             <legend><span>03</span>Документы и условия (необязательно)</legend>
-            <label>Диплом или сертификат дизайнера<input name="diploma" type="file" multiple accept="image/*,.pdf"></label>
-            <label>Реквизиты (ИП, самозанятый или компания)<input name="requisites" type="file" multiple accept="image/*,.pdf,.doc,.docx"></label>
+            <label>Диплом или сертификат дизайнера<input name="diploma" type="file" disabled multiple accept="image/*,.pdf"></label>
+            <label>Реквизиты (ИП, самозанятый или компания)<input name="requisites" type="file" disabled multiple accept="image/*,.pdf,.doc,.docx"></label>
             <label>Ближайший салон
               <select name="salon">
                 <option value="">Любой удобный</option>
@@ -134,15 +137,14 @@
           </fieldset>
         </div>
         <div class="pf-send">
-          <label class="check"><input type="checkbox" name="agree" required><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="politika.html" target="_blank">политикой</a></span></label>
+          <label class="check"><input type="checkbox" name="agree" required><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a></span></label><p class="test-policy">Подробнее: <a href="politika.html" target="_blank" rel="noopener">политика обработки персональных данных</a>.</p>
           <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn" type="submit">Отправить анкету</button>
           <p id="status" role="status"></p>
         </div>
       </form>
     </div>
-  </section>
-</main>
+  </dialog>
 
 <footer class="foot">
   <div class="wrap foot-cols">
@@ -161,5 +163,7 @@
 </div>
 
 <script src="cat.js"></script>
+<script src="consultation.js"></script>
+<script src="button-motion.js"></script>
 </body>
 </html>
