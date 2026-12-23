@@ -96,33 +96,36 @@
 
 // Просмотр фото модели: нажатие на карточку с data-gal
 (function () {
-  var cards = document.querySelectorAll('.cp-card[data-gal]');
+  var cards = document.querySelectorAll('.cp-card[data-gal], .cp-card[data-photo], .cp-card[data-photos]');
   if (!cards.length) return;
   var box = document.createElement('div');
   box.className = 'slb';
   box.innerHTML = '<div class="slb-top"><span class="slb-t"></span><span class="slb-c"></span><button class="slb-x" aria-label="Закрыть">&times;</button></div><img class="slb-img" alt=""><div class="slb-bot"><a class="slb-want" href="index.html#request">Узнать цену</a></div><div class="slb-th"></div><button class="slb-p" aria-label="Предыдущее фото">&#8249;</button><button class="slb-n" aria-label="Следующее фото">&#8250;</button>';
   document.body.appendChild(box);
   var img = box.querySelector('.slb-img'), cnt = box.querySelector('.slb-c'), ttl = box.querySelector('.slb-t'), want = box.querySelector('.slb-want'), th = box.querySelector('.slb-th');
-  var list = [], k = 0;
+  var list = [], k = 0, priorPhoto = null, baseTitle = '';
   function show(n) {
     k = (n + list.length) % list.length;
-    img.src = list[k].full; img.alt = ttl.textContent; cnt.textContent = (k + 1) + ' / ' + list.length;
+    ttl.textContent = baseTitle + (list[k].label ? ' — ' + list[k].label : ''); img.src = list[k].full; img.alt = ttl.textContent; cnt.textContent = (k + 1) + ' / ' + list.length;
     [].forEach.call(th.children, function (t, j) { t.classList.toggle('on', j === k); if (j === k) t.scrollIntoView({ block: 'nearest', inline: 'center' }); });
   }
-  function close() { box.classList.remove('on'); document.body.style.overflow = ''; }
+  function close() { box.classList.remove('on'); document.body.style.overflow = ''; if (priorPhoto && priorPhoto.isConnected) priorPhoto.focus(); priorPhoto = null; }
   function open(card) {
     var base = card.dataset.gal, n = +card.dataset.n, a = card.querySelector('a.btn');
-    list = []; for (var i = 1; i <= n; i++) list.push({ thumb: base + i + '.jpg', full: base + i + '-full.jpg' });
-    ttl.textContent = card.querySelector('h2').textContent;
-    want.href = a ? a.getAttribute('href') : 'index.html#request';
+    list = []; if (card.dataset.photos) { try { list = JSON.parse(card.dataset.photos).map(function (p) {return {thumb:p.src,full:p.src,label:p.label};}); } catch (e) {return;} } else if (card.dataset.photo) list.push({thumb:card.dataset.photo,full:card.dataset.photo}); else for (var i = 1; i <= n; i++) list.push({ thumb: base + i + '.jpg', full: base + i + '-full.jpg' });
+    if (!list.length) return;
+    priorPhoto = card.querySelector('.cp-ph');
+    box.classList.toggle('slb-single', list.length === 1);
+    baseTitle = card.querySelector('h2').textContent;
+    want.href = a ? a.getAttribute('href') : 'index.html#request'; want.textContent = a ? a.textContent : 'Узнать цену';
     th.innerHTML = '';
-    list.forEach(function (it, j) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Фото ' + (j + 1)); b.innerHTML = '<img src="' + it.thumb + '" alt="">'; b.onclick = function () { show(j); }; th.appendChild(b); });
-    box.classList.add('on'); document.body.style.overflow = 'hidden'; show(0);
+    list.forEach(function (it, j) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', it.label || 'Фото ' + (j + 1)); b.innerHTML = '<img src="' + it.thumb + '" alt="">'; b.onclick = function () { show(j); }; th.appendChild(b); });
+    box.classList.add('on'); document.body.style.overflow = 'hidden'; show(0); box.querySelector('.slb-x').focus();
   }
   [].forEach.call(cards, function (c) {
     var ph = c.querySelector('.cp-ph');
     ph.addEventListener('click', function () { open(c); });
-    ph.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(c); });
+    ph.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });
   });
   box.querySelector('.slb-x').onclick = close;
   box.querySelector('.slb-p').onclick = function () { show(k - 1); };

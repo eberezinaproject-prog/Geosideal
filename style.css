@@ -1630,3 +1630,22 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-right:2px}
 
 /* Programmatically focused step headings are announcements, not interactive controls. */
 .qz-box .qz-body h3[tabindex='-1']:focus{outline:none}
+
+/* Desktop phone reveal, matched to the established common dialog design. */
+.gs-phone-dialog{width:min(440px,calc(100% - 32px))}
+.gs-phone-dialog .consult-inner{text-align:center;padding:32px 28px 20px}
+.gs-phone-dialog h2{padding:0 28px}
+.gs-phone-number{display:block;color:var(--navy);font:700 clamp(25px,4vw,32px)/1.3 Montserrat,sans-serif; text-decoration:none;margin:18px 0 20px;white-space:nowrap;user-select:text}
+.gs-email-dialog{width:min(520px,calc(100% - 32px))}
+.gs-email-dialog .gs-email-address{font-weight:700;font-size:clamp(18px,4vw,25px);color:var(--navy);margin:14px 0 7px;overflow-wrap:anywhere;user-select:text}
+.gs-email-dialog .gs-email-copyto{font-size:14px;color:#516b81;overflow-wrap:anywhere}
+.gs-email-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}.gs-email-actions .btn{min-height:48px;flex:1 1 160px}
+.gs-email-dialog .gs-email-status{min-height:1.5em;margin-top:12px;font-size:14px}
+/* Client review: compact matched glass cards, keep readable content and original horizontal alignment. */
+@media(min-width:1450px){#advantages .af-cards4 .af-card,#numbers .af-card{min-height:clamp(232px,calc(520px - 18vw),260px);padding:18px 22px}}
+@media(min-width:1180px) and (max-width:1449px){#advantages .af-cards4 .af-card,#numbers .af-card{min-height:clamp(278px,calc(560px - 22vw),310px);padding:16px 20px}}
+@media(min-width:601px) and (max-width:1179px){#advantages .af-cards4 .af-card,#numbers .af-card{min-height:230px}}
+@media(max-width:600px){#advantages .af-cards4 .af-card,#numbers .af-card{min-height:0}}
+.slb.slb-single .slb-p,.slb.slb-single .slb-n,.slb.slb-single .slb-th,.slb.slb-single .slb-c{display:none!important}
+
+@media(min-width:601px){#advantages .af-cards4 .af-card>span,#numbers .af-card>span{line-height:1.4}}
